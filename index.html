@@ -226,15 +226,20 @@
   </div>
 
   <div class="epnav" id="epnav">
-    <div class="epbtn latest on" data-ep="8">
+    <div class="epbtn latest on" data-ep="9">
       <div class="lt-body">
-        <div class="no">最新一集 · EP.08 <span class="newpill">NEW</span></div>
-        <div class="tt">客戶丟來一長串 AI 意見，編輯該怎麼接招？</div>
+        <div class="no">最新一集 · EP.09 <span class="newpill">NEW</span></div>
+        <div class="tt">AI 寫得很像你要的樣子，是學會了，還是抄來的？</div>
       </div>
       <div class="lt-go">閱讀本集 →</div>
     </div>
-    <button type="button" class="eplabel" id="pasttoggle" aria-expanded="false">📚 往期回顧（7 集）<span class="arr">▾</span></button>
+    <button type="button" class="eplabel" id="pasttoggle" aria-expanded="false">📚 往期回顧（8 集）<span class="arr">▾</span></button>
     <div class="pastlist" id="pastlist">
+      <div class="epbtn" data-ep="8">
+        <div class="no">EP.08</div>
+        <div class="tt">客戶丟來一長串 AI 意見，編輯該怎麼接招？</div>
+      </div>
+
       <div class="epbtn" data-ep="7">
         <div class="no">EP.07</div>
         <div class="tt">AI 產出和預期不一樣？用 3 個測試找出可以優化的地方</div>
@@ -1664,7 +1669,7 @@
   </div>
 
   <!-- ============ EP8 ============ -->
-  <div class="episode on" data-ep="8">
+  <div class="episode" data-ep="8">
     <div class="ephead">
       <div class="epk">第八集</div>
       <h2>客戶丟來一長串 AI 意見，編輯該怎麼接招？</h2>
@@ -2029,6 +2034,303 @@
       <p style="margin-top:10px"><b>如果你遇過客戶的 AI 審稿挑戰，可以分享實際經驗：</b><br>客戶曾提出哪些讓你印象深刻的 AI 修改意見？當時怎麼處理？最後結果如何？</p>
       <p style="margin-top:10px"><b>如果你還沒遇過，可以分享你的想法：</b><br>「我覺得最難處理的會是＿＿＿＿這種意見，如果是我的話，可能會＿＿＿＿（判斷方式、應對辦法）。」</p>
       <p style="margin-top:10px">不一定要有標準答案～無論是實際處理過的案例，還是目前想到的應對方式，都歡迎提出來交流，說不定你的想法，剛好就能幫助其他夥伴解決下一次遇到的問題！</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP9 ============ -->
+  <div class="episode on" data-ep="9">
+    <div class="ephead">
+      <div class="epk">第九集</div>
+      <h2>AI 寫得很像你要的樣子，是學會了，還是抄來的？</h2>
+      <div class="date">🗓️ 11 月 16 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>AI 讀起來很像，<b>不等於學會</b>。交稿前並排比對，重複的地方<b>由編輯重組</b>。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>arXiv</b> 研究（Gupta、Ishihara，2026）、<b>Google Search Central</b> 垃圾內容政策、<b>Anthropic</b> 官方文件，以及團隊產架構、產文章 Skill 的抄襲查核規則整理。</div>
+
+    <div class="introlead">
+      <p>我們常把一篇範例丟給 AI，請它「照這個感覺寫」，範例可能是競品段落、客戶指定的參考文，或團隊以前的舊文。</p>
+      <p>你可能也遇過這種情況。AI 交出來的推薦段句子順、語氣對，但讀到第三句覺得似曾相識，並排一看，有幾句幾乎一模一樣。這時最直覺的反應可能是「換幾個詞就好了吧！」，或者因為太對味，乾脆直接用。</p>
+      <p>但問題是，換詞不等於原創。有編輯分享過，叫 AI 改寫之後，段落順序、列點和舉例還是跟 SERP 一樣。Google 的垃圾內容政策，也把稍微改動別人的內容再發布，列為搬運內容的做法之一。</p>
+      <div class="quote">💬 那麼，<b>當 AI 寫得很像參考文，編輯該怎麼分辨它是真的學會了寫法，還是直接把句子搬過來？交稿前又該多做哪些檢查？</b></div>
+      <p>這集主要參考 2026 年 11 月發表在 arXiv 的一項研究（Harshit Gupta、Shunichi Ishihara）。研究者請 6 個模型模仿真人作者的文風，結果看起來模仿得最像的那個，和範例一字不差的句子也最多。研究用的是英文商品評論，和我們寫的 SEO 文章不完全一樣，限制會在文中說明。</p>
+      <p>這集會依照以下順序，帶大家一步步拆解：</p>
+      <ul>
+        <li><b>先看情境：</b>盤點 3 種「AI 稿很像參考文」的編輯狀況</li>
+        <li><b>再看原因：</b>了解「像」和「抄」為什麼很難從感覺分辨</li>
+        <li><b>編輯怎麼做：</b>交稿前 3 個步驟，加上 2 個可以直接複製的 Prompt</li>
+      </ul>
+    </div>
+
+    <section>
+      <h2 class="sec"><span class="bar"></span>🧩 當 AI 稿「很對味」，卻讓人不太敢交</h2>
+      <p class="sec-sub">（以下情境為示意，並非實際案例）</p>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">1</div><h3>推薦段的競品介紹，句子和範例幾乎一樣</h3></div>
+        <div class="qa">
+          <p>編輯在寫推薦評比文，把 SERP 前幾名裡寫得最好的一段競品介紹貼給 AI，請它「用這段的風格，寫我們這篇的 5 個推薦品項」。</p>
+          <p>AI 交出來的稿子很順，每個品項的介紹都有一樣的節奏，先講特色、再講適合誰、最後補一句價格。乍看之下完全符合需求。</p>
+          <p>但仔細並排比對會發現兩件事。第一，有幾句話和範例段落幾乎一樣，只是把品牌名換掉。第二，有編輯分享過，AI 寫完第一個品項就定好了公式，後面只換名詞，所以整個推薦段讀起來像同一句話重複 5 次。</p>
+        </div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">2</div><h3>叫 AI 改寫 SERP 段落，只是換了說法</h3></div>
+        <div class="qa">
+          <p>某個原因段落，編輯覺得競品寫得很完整，於是請 AI「改寫成我們的版本，避免跟 SERP 太像」。</p>
+          <p>AI 很快回傳一段新文字。用詞不一樣了，連接詞也換了，讀起來像是另一個人寫的。</p>
+          <p>但把兩段放在一起看，段落順序一樣、列了同樣 3 點、舉的例子也一樣。換句話說，AI 改的是表面的詞，沒有動到切角、順序和因果。如果審稿時對照 SERP，這一段依然會被認為太像。</p>
+        </div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">3</div><h3>丟舊文當範例，連舊文的數字和產品名都帶進來</h3></div>
+        <div class="qa">
+          <p>編輯想請 AI 照團隊以前寫得不錯的一篇文章，產出另一個題目的段落，於是把整篇舊文貼進去，說「參考這篇」。</p>
+          <p>新段落的結構確實跟舊文很接近，這正是我們想要的。但問題是，裡面有一個數字和一個產品名，其實是舊文那個題目才有的內容，被 AI 一起搬了過來。如果沒有逐句核對，很容易就這樣交出去。</p>
+        </div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>照單全收，可能帶來哪些影響？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>照單全收的做法</th><th>可能的影響</th></tr></thead>
+          <tbody>
+            <tr><th>只換詞，不動切角和順序</th><td>段落結構仍與 SERP 相同，審稿時被認為相似度太高</td></tr>
+            <tr><th>因為讀起來很順就直接用</th><td>幾乎一樣的句子沒被發現，有抄襲疑慮</td></tr>
+            <tr><th>整篇舊文丟進去說「參考這篇」</th><td>舊文的數字、產品名、客戶資訊被帶到新文章</td></tr>
+            <tr><th>每個競品都套同一個句型</th><td>推薦段讀起來像公式，缺乏差異化</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec"><span class="bar"></span>🔍 為什麼「像」和「抄」這麼難分辨？先認識 3 個特性</h2>
+      <p class="sec-sub">在決定怎麼處理之前，先看看 AI 在「模仿」這件事上，實際上是怎麼運作的。有些現象跟我們的直覺不太一樣。</p>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">1</div><h3>看起來「最像」的，可能是「抄最多」的</h3></div>
+        <div class="qa">
+          <p>這項研究從 Amazon 商品評論資料庫中，挑出 100 位寫法很穩定的作者。每次給模型 3 篇同一位作者的評論當範例，請它換一個商品類別，寫一篇 600 到 900 字（英文單字）的新評論。參加測試的 6 個模型包含 Gemini 3 Pro、Claude Opus 4.5、GPT 5.2 等。</p>
+          <p>如果只看「像不像」的分數，Gemini 3 Pro 表現最突出，約 3 成的稿子被判定為同一位作者寫的，其他模型都只有 0～3%。但研究者接著把 AI 稿和範例逐句比對，發現 Gemini 3 Pro 和範例一字不差的句子有 690 到 743 句。</p>
+          <p>作為對照，同一位真人作者自己寫的兩組評論之間，一字不差的句子只有 58 句。研究者因此認為，Gemini 3 Pro 之所以看起來最像，主要是直接搬了範例的句子，而不是真的學會了作者的寫法。</p>
+          <p>第三集接力時，也有編輯提醒 Gemini 文字自然，但要留意抄襲問題，和這項研究的方向一致。不過一次研究加上一則經驗，還不足以推論 Gemini 寫 SEO 文章一定會搬句子。</p>
+          <p>這項研究有一定的限制，因為它測的是英文商品評論的文風模仿，模型版本也停留在 2025 年 12 月到 2026 年 1 月，和我們現在用中文寫 SEO 文章的情境不完全相同。</p>
+          <p>另外，Claude Opus 4.5 和範例一字不差的句子是 11 到 17 句，研究者認為它比較接近真的在學文風，但它的模仿成功率也只有 2.5%，換了版本或換了任務，結果都可能不同。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>讀起來很像，不能當作 AI 學會了的證據。越覺得「剛好是我要的感覺」，越要多檢查一次有沒有搬句子。</span></div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">2</div><h3>多數 AI 換不掉自己的口頭禪</h3></div>
+        <div class="qa">
+          <p>同一項研究也發現，除了 Gemini 3 Pro，其他模型的模仿成功率都很低，寫出來的文字和真人作者的文字明顯分成兩群。研究者推測，每個模型都有自己偏好的用詞和句型，即使被要求模仿別人，也很難完全擺脫。</p>
+          <p>這也呼應了第七集接力的經驗。有編輯分享過，推薦段的競品介紹句型都很像，AI 寫完第一個就定好公式，後面只換名詞；也有人遇過同一段引言裡，句型和轉折詞高度重複。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>別期待一句「請模仿某某風格」就能改掉 AI 的口頭禪，交稿前要自己檢查全篇的句型有沒有重複。</span></div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">3</div><h3>只換同義詞，不算改寫</h3></div>
+        <div class="qa">
+          <p>美國賓州州立大學等研究者在 2022 年發表〈Do Language Models Plagiarize?〉，把抄襲分成逐字照抄、改寫式搬運、只借想法三種，發現 GPT-2 的輸出三種都有，而且模型越大，抄襲程度可能越明顯。</p>
+          <p>這項研究測的是舊模型和它的訓練資料，不能直接套到現在的工具，但它說明了一件事，抄襲不只是一字不差，換了同義詞、保留原本的順序和想法，一樣算搬運。</p>
+          <p>Google 的垃圾內容政策也把「複製其他網站的內容，只稍微修改，例如替換同義詞」列為搬運內容的例子。不過這是針對整個網站的政策，不是單篇文章的相似度標準，不能解讀成 Google 規定相似度多少才算抄。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>改寫的重點是重組切角、順序和因果，不是換詞。</span></div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>整理：3 個特性，對應 3 個檢查方向</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>特性</th><th>常見表現</th><th>編輯應對方向</th></tr></thead>
+          <tbody>
+            <tr><th>最像的可能抄最多</th><td>稿子很順、很對味，但有幾乎一樣的句子</td><td>交稿前並排比對，不靠感覺判斷</td></tr>
+            <tr><th>換不掉口頭禪</th><td>推薦段每項句型一樣、引言轉折詞重複</td><td>全篇檢查句型，不只看單段</td></tr>
+            <tr><th>只換詞不算改寫</th><td>順序、列點、舉例跟 SERP 一樣</td><td>重組切角、順序和因果</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec"><span class="bar"></span>🛠️ 編輯怎麼做？交稿前 3 個步驟</h2>
+      <p class="sec-sub">知道原因之後，接下來是做法。</p>
+      <div class="quote" style="margin-top:12px">💬 <b>為什麼要照這個順序？</b>最先要做的是從源頭控制，也就是在給 AI 範例時，就講清楚它「只能學什麼」。但研究也發現，同一句「不要照抄」，有些模型會照做，有些不會，所以接著還要事後比對，把仍然被搬過來的句子找出來。最後，針對比對出來的重複，由編輯人工重組，因為比對只抓得到字面上的重複，抓不到切角和順序的雷同。</div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">1</div><h3>給範例時，先講明「只學什麼」（最優先）</h3></div>
+        <div class="qa">
+          <p>第七集提過，AI 產出和預期不一樣時，可以先判斷是指令、資料還是 Skill 的問題。照抄範例的狀況，很多時候就出在「範例怎麼給、怎麼交代」這一層，所以最先從這裡處理。</p>
+          <p>這項研究其實做了一個很實用的對照。研究者準備了兩種指令，其中一種加上「不要照抄範例中的任何句子或片語」。加了這句之後，GPT 5.2 Pro 一字不差的句子從 13 句降到 1 句，Grok 4.1 Fast 從 38 句降到 2 句；但 Gemini 3 Pro 只從 743 句降到 690 句，幾乎沒有改善。換句話說，明講「不要照抄」是有用的，但不保證每個模型都會照做。</p>
+          <p>Anthropic 官方文件也指出，範例是引導 Claude 輸出格式、語氣和結構最可靠的方法之一，建議放 3 到 5 個，而且要夠多樣，避免 Claude 學到不想要的模式。套用到寫稿，與其只給 1 篇範例，不如給 2 到 3 篇寫法不同的文章，AI 比較不會整篇照著同一篇寫。</p>
+        </div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 給範例前 4 題檢查（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">範例有 2 篇以上、寫法不同嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有說清楚只學結構、語氣，還是兩者都學嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有說明數字和產品名要從哪裡來嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有明講不要使用範例中的句子嗎？</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p><b>可直接複製的 Prompt 1：只學結構，不搬句子</b></p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>我會提供 2 篇參考文章，只用來學習【段落安排／語氣／資訊呈現順序】，請從中選擇你需要的部分。
+請注意以下 3 點。
+1. 參考文章只是結構樣板，不是事實來源。請不要直接使用參考文章中的句子，也不要把參考文章的句子換掉幾個詞就拿來用。
+2. 本篇的數字、產品名和服務內容，只能使用【我提供的資料／客戶訪談表】中的內容。找不到的資訊，請標示「需編輯確認」。
+3. 寫完之後，請另外列出你從參考文章學了哪些結構，以及哪幾句話可能和參考文章太像。
+
+【參考文章 1】＿＿＿＿
+【參考文章 2】＿＿＿＿
+【本篇要寫的內容與資料】＿＿＿＿</div>
+        <div class="takeaway"><span>📌</span><span>使用時機是任何要 AI「照這篇寫」之前。研究已經顯示，這類指令不保證每個模型都會遵守，AI 自己列的「可能太像」清單也不一定完整，所以最後仍要由編輯並排核對。</span></div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">2</div><h3>交稿前，把 AI 稿和參考文並排比對</h3></div>
+        <div class="qa">
+          <p>指令控制得再好，也不能保證 AI 完全不搬句子，所以交稿前還是要比對。比對對象除了你貼的參考文，也建議加上 SERP 前幾名中內容最接近的 2 到 3 篇，因為 2022 年那項研究也提醒，相似內容可能來自 AI 的訓練資料，不一定只來自你貼的範例。</p>
+          <p>2024 年的 PlagBench 研究發現，用 GPT-4 來偵測抄襲，表現比其他模型和商用抄襲檢查工具高出約 20%，代表請 AI 協助比對是可行的。但這項研究的測試資料是 AI 生成的，所以 AI 標出來的結果，只當作「幫你找位置」，太不太像要由編輯判斷。</p>
+          <p>比對時可以照這個順序看，先找幾乎一樣的句子，再看句型，最後看段落順序和舉例是不是一一對應。</p>
+          <p><b>可直接複製的 Prompt 2：並排標出重複</b></p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下有 2 份文字，分別是【AI 稿】和【參考文】。請幫我並排比對，並依照下面的格式整理。
+1. 和參考文一字不差，或幾乎一樣（只換了品牌名或一兩個詞）的句子，請逐一列出「AI 稿原句」和「參考文原句」。
+2. 句型高度相似的段落，請列出段落位置，並說明相似的地方是什麼（例如開頭都是先講特色，再講適合誰）。
+3. 順序和舉例完全對應的地方，請標示出來。
+4. 不要自己改寫，只負責標示。
+
+【AI 稿】＿＿＿＿
+【參考文】＿＿＿＿</div>
+        <div class="takeaway"><span>📌</span><span>使用時機是初稿完成後、送審前。這個 Prompt 只負責標示，不判斷算不算抄襲；客戶文章或法規敏感內容有疑慮時，先和資深編輯或 PM 討論。</span></div>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">▶︎</div><h3>團隊的產架構、產文章 Skill，已經內建抄襲檢查</h3></div>
+        <div class="qa">
+          <p>團隊的兩個 Skill 都已經設了抄襲查核的規則，而且會在固定的關卡自動檢查。了解它們檢查什麼、沒檢查什麼，就知道編輯自己還要補哪一塊。</p>
+          <p><b>產架構 Skill（welly-needfirst-writer）：連架構都不能和單一篇競品同型</b></p>
+          <p>這個 Skill 的規則寫得很清楚，架構稿不能有任何抄襲嫌疑。判斷的方式是看「像的是誰」，和 SERP 上別人的文章像，就是嫌疑；和附上出處的權威原文、客戶自己的官網，或 PM 指定的內容像，則算是忠實引用，可以保留。</p>
+          <ul>
+            <li><b>比對範圍不只字面：</b>列點內容、列點數量、順序、分類方式、標題句式、語句結構和用詞，任何一項和某一篇競品同型都算嫌疑。</li>
+            <li><b>逐篇比，不看平均：</b>抄襲的特徵常常集中在某一篇，所以會拿架構和 SERP 每一篇競品分別比對。</li>
+            <li><b>自動擋、自己改：</b>架構稿（Step 2）和定稿（Step 4）都會檢查，有嫌疑就擋下，由 Skill 自己換寫法、參考其他篇加入不同列點，或改變切入點，改到通過才交。</li>
+            <li><b>也看參考資料的組成：</b>如果參考資料幾乎都是競品，Skill 會直接擋下，要求補上權威來源或客戶提供的第一手資料。規則裡的說法是，輸入全是競品，結構相似就是必然的結果。</li>
+          </ul>
+          <p>這一條和這集講的「範例只學結構」是同一個道理，AI 讀到的只有競品，寫出來就很難不像競品。</p>
+          <p><b>產文章 Skill（welly-seo-article-writer）：交付前和 SERP 前 10 篇逐字比對</b></p>
+          <p>產文章 Skill 在交付前，會把稿子和 SERP 前 10 篇競品的全文比對，有人工完稿時也會一起比。比對前會先遮掉目標關鍵字，避免關鍵字、文獻名稱、法規核可用字這些本來就會相同的字被誤判。</p>
+          <ul>
+            <li><b>整段照搬，直接擋：</b>有一長串文字一模一樣，或整句高度重疊，交付檢查就不會通過，一定要重寫。</li>
+            <li><b>打碎再重排，交給編輯看：</b>把競品句子剪成小塊、換幾個詞再拼回去，雖然沒有一長串相同，但骨架沒動。這類段落不會自動擋下，而是列進「人工審稿必看」，由編輯對照競品判斷要不要重寫。</li>
+          </ul>
+          <p>規則裡也舉了一組例子，說明什麼是真改寫：</p>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>寫法</th><th>範例</th></tr></thead>
+            <tbody>
+              <tr><th>競品原句</th><td>許多人會因空腹血糖沒有異常就掉以輕心</td></tr>
+              <tr><th>只換詞（骨架沒動）</th><td>不少人因為空腹血糖沒有異常而疏忽大意</td></tr>
+              <tr><th>真改寫（重組句構與切角）</th><td>「空腹血糖正常，就等於沒有胰島素阻抗嗎？」改成問句開頭，再用數據重新組織論點</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa">
+          <p><b>Skill 檢查不到的地方，還是要靠編輯</b></p>
+          <p>這兩個 Skill 擋得住的，是競品照搬和架構同型。但有幾種情況，不在它們的檢查範圍裡：</p>
+          <ul>
+            <li>自己另外丟給 AI「照這篇寫」或「幫我改寫」的段落，沒有經過 Skill。</li>
+            <li>客戶回稿後的修改、潤飾，通常也是直接請 AI 處理。</li>
+            <li>產文章 Skill 列進「人工審稿必看」的段落，本來就需要編輯判斷。</li>
+            <li>換了說法，但論點和舉例的安排還是一樣，產架構 Skill 的規則也寫明這一類機器抓不到，要靠人自問。</li>
+          </ul>
+          <p>另外，產文章 Skill 需要 SERP 競品全文才能比對，抓不到競品語料時這一關會跳過，所以準備材料時，SERP 前 10 篇的網址記得給齊。至於送審前的格式初審 Skill（format-check），只檢查錯字、標點、關鍵字置入這類格式問題，不判斷抄襲。</p>
+          <p>頻道裡也有編輯分享，平常會請 Claude「檢查以下段落的正確性、抄襲問題，並給我可用的版本」。如果請 AI 直接給「可用的版本」，記得把新版本再和參考文比一次，因為 AI 的改寫常常只是換詞。比較穩的做法是先用 Prompt 2 標出位置，再由自己決定怎麼改。</p>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>階段</th><th>誰在檢查</th><th>檢查什麼</th></tr></thead>
+            <tbody>
+              <tr><th>架構（Step 2、Step 4）</th><td>產架構 Skill 自動擋</td><td>列點、數量、順序、切法、句式是否和單一篇競品同型；參考資料是否幾乎都是競品</td></tr>
+              <tr><th>完稿交付前</th><td>產文章 Skill 自動擋或標示</td><td>和 SERP 前 10 篇的逐字照搬、打碎重排</td></tr>
+              <tr><th>Skill 以外的 AI 改寫</th><td>編輯用 Prompt 1、Prompt 2</td><td>給範例的方式、幾乎一樣的句子、句型和順序</td></tr>
+              <tr><th>送審</th><td>格式初審 Skill、正式審稿</td><td>格式初審只看格式，抄襲嫌疑由正式審稿把關</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上依產架構 Skill v3.18、產文章 Skill 2026-11-09 版整理，內部流程以最新版操作手冊為準）</p>
+      </div>
+
+      <div class="skillcard">
+        <div class="sh"><div class="num">3</div><h3>重複的地方，重組切角、順序和因果，不要只換字</h3></div>
+        <div class="qa">
+          <p>比對出重複之後，最容易犯的錯誤，是又回頭請 AI「再改寫一次」。但前面已經看過，AI 的改寫常常只是換詞，所以這一步要由編輯來主導，重點是動到切角、順序和因果。</p>
+          <p>可以參考頻道裡編輯分享過的做法，這些做法都和第六集講的「觀點＋第一手素材」是同一個方向：</p>
+          <ul>
+            <li>補上「為什麼」的因果層。AI 寫得長，常常只是把同一句講長，少了原因，補上來就和競品不一樣了。</li>
+            <li>把競品共有的內容，用自己的觀點重新分類，提供不同的切角。</li>
+            <li>換呈現形式，例如把列點改成表格，把純敘述加上列點，或讓表格比競品多一個比較項目。</li>
+            <li>站在外行讀者的角度，列出會卡住的地方，再把這些疑問轉成獨有的段落。</li>
+            <li>加上客戶確認過的經驗描述或第一手資訊。</li>
+          </ul>
+        </div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 重組後 5 題確認（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">這一段的切角，和參考文一樣嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">段落順序，和參考文是一一對應的嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">舉例是不是同一組？</span></li>
+            <li><span class="box"></span><span class="lbl">有沒有一段是只有我們才寫得出來的內容（客戶的資料、實測、經驗）？</span></li>
+            <li><span class="box"></span><span class="lbl">全篇讀過一次，有沒有句型重複的地方？</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p>下面這張表，整理了不同類型的重複，建議怎麼處理：</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>比對發現</th><th>建議處理方式</th></tr></thead>
+            <tbody>
+              <tr><th>幾乎一樣的句子</th><td>用自己的話重寫，並重新安排句子順序</td></tr>
+              <tr><th>句型一樣的公式</th><td>換呈現形式，或讓每一項的資訊順序不同</td></tr>
+              <tr><th>順序和舉例對應</th><td>重組切角，補上因果，或換成客戶的實際案例</td></tr>
+              <tr><th>範例中的數字、產品名</th><td>回到客戶資料確認，找不到就不寫</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上為示意整理）</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="sec"><span class="bar"></span>📌 最後整理：像，不等於學會</h2>
+      <p class="sec-sub">下次請 AI「照這篇的感覺寫」時，先別急著因為讀起來很順就直接用！可以照著以下 3 個步驟處理：</p>
+      <div class="callout">🔸 1. <b>給範例時，先講明只學什麼：</b>範例只學結構和語氣，事實另外從客戶資料取得，並且盡量給 2 篇以上寫法不同的範例。<br>🔸 2. <b>交稿前，並排比對：</b>把 AI 稿和參考文、SERP 前幾名一起比，找出幾乎一樣的句子、重複的句型和對應的順序。<br>🔸 3. <b>重複的地方，由編輯重組：</b>動到切角、順序和因果，補上第一手素材，而不是再請 AI 換一次詞。</div>
+      <div class="takeaway"><span>📌</span><span>這集的研究提醒我們，AI 讀起來很像的時候，我們很難光靠感覺分辨它是學會了，還是搬過來的。就連明講「不要照抄」，也不是每個模型都會照做。也正因為如此，編輯交稿前多做的這一次比對，才有它的價值。比對本身不複雜，但它讓我們很清楚地知道，這份稿子裡哪些是 AI 整理出來的，哪些是自己真正加進去的。<br><br>AI 可以幫我們加速，但最後那份稿子是不是原創、是不是站得住腳，仍然需要編輯判斷。這也呼應了第六集提到的，把 AI 給不了的觀點和第一手素材放進去，文章才會真正屬於我們自己。</span></div>
+    </section>
+
+    <section>
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://arxiv.org/abs/2611.05771" target="_blank" rel="noopener"><span class="dot">▸</span>How Well Can Large Language Models Impersonate Individual Authors? A Comparative Evaluation（Harshit Gupta、Shunichi Ishihara，2026-11-04；已讀全文 PDF，測試期間 2025-12～2026-01，英文 Amazon 評論）<span class="site">arXiv</span></a>
+        <a href="https://arxiv.org/abs/2203.07618" target="_blank" rel="noopener"><span class="dot">▸</span>Do Language Models Plagiarize?（Jooyoung Lee、Thai Le、Jinghui Chen、Dongwon Lee，2022-03-15，2023-02-13 更新版）<span class="site">arXiv</span></a>
+        <a href="https://arxiv.org/abs/2406.16288" target="_blank" rel="noopener"><span class="dot">▸</span>PlagBench: Exploring the Duality of Large Language Models in Plagiarism Generation and Detection（Jooyoung Lee 等，2024-06-24，2025-02-15 更新版）<span class="site">arXiv</span></a>
+        <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener"><span class="dot">▸</span>Spam policies for Google web search（頁面標示更新 2026-08-28）<span class="site">Google Search Central</span></a>
+        <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting" target="_blank" rel="noopener"><span class="dot">▸</span>Use examples (multishot prompting)（頁面未標日期；截至 2026 年 11 月，以官方最新說明為準）<span class="site">Anthropic</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:14px"><b>內部依據（需由團隊確認最新版）</b><br>第三、四、六、七集頻道接力留言（編輯經驗，已匿名）<br>產架構 Skill（welly-needfirst-writer v3.18）：抄襲嫌疑判準、檢查關卡與來源組成規則<br>產文章 Skill（welly-seo-article-writer，2026-11-09 版）：抄襲風險檢查規則與交付檢查<br>格式初審 Skill（format-check）的檢查範圍說明，以最新版操作手冊為準</p>
+    </section>
+
+    <a class="poll pollcta" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：你怎麼檢查 AI 稿有沒有抄襲、結構太像 SERP？</h2>
+      <p>前面整理了不少「像」和「抄」的判斷方式，最後想請大家分享，你平常會用什麼方式檢查 AI 稿有沒有抄襲，或結構和 SERP 太像？不一定要是完整流程，平常真的有在做就可以。</p>
+      <p style="margin-top:10px">句型：<b>「我會用＿＿＿＿的方式，在＿＿＿＿的時候檢查 AI 稿有無抄襲疑慮。」</b></p>
+      <p style="margin-top:10px">例如：「我會把架構的 H2、H3 和 SERP 前 3 名的目錄並排，在架構確認後、開始產文前看列點數量和順序有沒有一樣。」</p>
+      <p style="margin-top:10px">一句話就好，一個比對步驟、一句常用的檢查指令、一個固定會看的地方都可以。大家的做法收集起來，就是一份團隊自己的「交稿前防抄襲清單」～</p>
       <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
     </a>
   </div>
