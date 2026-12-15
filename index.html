@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><meta name="google-site-verification" content="LWZOLDAQa_UrQPnalNxj3BEzBPqy6wrTCPgMJ4pj--U" />
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ai-yoyo-tv 知識庫｜AI × 行銷知識交流站</title>
@@ -240,15 +240,20 @@
   </div>
 
   <div class="epnav" id="epnav">
-    <div class="epbtn latest on" data-ep="10">
+    <div class="epbtn latest on" data-ep="11">
       <div class="lt-body">
-        <div class="no">最新一集 · EP.10 <span class="newpill">NEW</span></div>
-        <div class="tt">AI 會刪掉形容詞、優先推大品牌：推薦文怎麼寫，客戶的特色才留得住？</div>
+        <div class="no">最新一集 · EP.11 <span class="newpill">NEW</span></div>
+        <div class="tt">AI 沒有幻覺，文章還是可能寫錯？</div>
       </div>
       <div class="lt-go">閱讀本集 →</div>
     </div>
-    <button type="button" class="eplabel" id="pasttoggle" aria-expanded="false">📚 往期回顧（9 集）<span class="arr">▾</span></button>
+    <button type="button" class="eplabel" id="pasttoggle" aria-expanded="false">📚 往期回顧（10 集）<span class="arr">▾</span></button>
     <div class="pastlist" id="pastlist">
+      <div class="epbtn" data-ep="10">
+        <div class="no">EP.10</div>
+        <div class="tt">AI 會刪掉形容詞、優先推大品牌：推薦文怎麼寫，客戶的特色才留得住？</div>
+      </div>
+
       <div class="epbtn" data-ep="9">
         <div class="no">EP.09</div>
         <div class="tt">AI 寫得很像你要的樣子，是學會了，還是抄來的？</div>
@@ -2576,7 +2581,7 @@
   </div>
 
   <!-- ============ EP10 ============ -->
-  <div class="episode on" data-ep="10">
+  <div class="episode" data-ep="10">
     <div class="ephead">
       <div class="epk">第十集</div>
       <h2>AI 會刪掉形容詞、優先推大品牌：推薦文怎麼寫，客戶的特色才留得住？</h2>
@@ -2873,6 +2878,309 @@
         <a href="https://arxiv.org/abs/2509.08919" target="_blank" rel="noopener"><span class="dot">▸</span>Generative Engine Optimization: How to Dominate AI Search（Mahe Chen 等，2025-09-10）<span class="site">arXiv</span></a>
       </div>
       <p class="sec-sub" style="margin-top:14px"><b>內部依據（需由團隊確認最新版）</b><br>第六、七集頻道接力留言（編輯經驗，已匿名）<br>法規文案 Skill 的使用方式，以最新版操作手冊為準<br>產架構 Skill（welly-needfirst-writer v3.19f，2026-11-20）references/recommendation-article-rules.md：規則 9（與選購要點同維度）、16（規格卡）、17（特色介紹＋遮名測試）、19／21（查不到的欄位列「需要你確認的事」）</p>
+    </section>
+  </div>
+
+  <div class="episode on" data-ep="11">
+    <div class="ephead">
+      <div class="epk">第十一集</div>
+      <h2>AI 沒有幻覺，文章還是可能寫錯？</h2>
+      <p class="sec-sub">從論壇業配、AI 摘要到 SERP 競品分析，學會判斷哪些資料值得參考、哪些說法能寫進文章。</p>
+      <div class="date">🗓️ 12 月 15 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>參考 AI 摘要或網友心得時，少用「多數使用者」這類概括說法，<b>多確認來源是誰、實際有幾則、最初出處在哪</b>，讓寫進文章的每一句話都找得到對應的資料。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>Peec AI</b> AI 搜尋引用來源分析、<b>Graphite</b> 論壇推廣研究、<b>arXiv</b> AI 搜尋引用假內容實驗（復旦大學，2026），以及團隊產架構、產文章、法規文案 Skill 的現行規則整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep11-s1">AI 找到的資料都是真的，為什麼文章還是可能寫錯？</a>
+          <ul>
+            <li><a href="#ep11-s1-1">情境 1：Google AI 摘要說「多數使用者都給好評」</a></li>
+            <li><a href="#ep11-s1-2">情境 2：Dcard 上好幾篇推薦文，讀起來都很像</a></li>
+            <li><a href="#ep11-s1-3">情境 3：SERP 深度表顯示「有 8 篇競品都這樣寫」</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s2">為什麼參考論壇和社群心得時，要多看一眼？</a>
+          <ul>
+            <li><a href="#ep11-s2-1">原因 1：你看到的網友推薦，可能是品牌在推廣產品</a></li>
+            <li><a href="#ep11-s2-2">原因 2：一篇文章才剛發布，就有可能被 AI 引用</a></li>
+            <li><a href="#ep11-s2-3">AI 整理資料時，還容易出現哪 4 種問題？</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s3">編輯怎麼做？引用社群評價、使用心得前的 3 個步驟</a>
+          <ul>
+            <li><a href="#ep11-s3-1">Step 1：看到 AI 摘要的評價，先點開來源看看是誰說的</a></li>
+            <li><a href="#ep11-s3-2">Step 2：看到很多篇文章都這樣寫，往回找找最初的出處</a></li>
+            <li><a href="#ep11-s3-3">Step 3：回頭看看，手上的資料真的能佐證這句話嗎？</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s4">實際改一次！保養品的「網友評價」可以怎麼寫？</a></li>
+        <li><a href="#ep11-final">最後整理：AI 幫我們整理好資料後，還要確認什麼？</a></li>
+        <li><a href="#ep11-relay">本週接力：你有沒有遇過「資料找得到來源，卻不能直接參考使用」的情況？</a></li>
+        <li><a href="#ep11-refs">參考資料</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>寫產品介紹、推薦文時，我們常會先用 Google 查一下，看看搜尋結果最上方的 AI 摘要怎麼說，再到 Dcard、@cosme 看使用者心得。而 AI 摘要最常引用的，剛好就是這類社群內容。AI 搜尋分析工具 Peec AI 在 2026 年 3 月分析了 3,000 萬筆 AI 搜尋的引用來源，發現論壇 Reddit 是整體最常被引用的網站，在 Google 的 AI 摘要裡也排在第二。</p>
+      <p>前幾集我們聊過 AI 會編造資料，這集要往下看一層。你可能也遇過這種情況：AI 摘要寫著「多數使用者認為保濕效果好」，點開來源，都是真的 Dcard 貼文和 @cosme 心得，看起來資料已經查過了。</p>
+      <p>這時最直覺的反應可能是：「連結都打得開，這次 AI 沒有幻覺，可以放心用了吧！」但問題是，資料存在不代表可信。那幾則心得可能是品牌試用或業配，「多數使用者」背後也可能只有 5 則留言。</p>
+      <div class="quote">💬 <b>當 AI 引用的資料確實存在，我們該怎麼判斷它可不可信？又有哪些內容可以寫進文章？</b></div>
+      <p>這集會參考 AI 搜尋優化代理商 Graphite 在 2026 年 11 月發表的論壇推廣研究、一項探討 AI 如何引用虛假資訊的實驗，以及團隊目前的 Skill 操作規則，帶大家一起看看：</p>
+      <ul>
+        <li>寫稿時，有哪 3 種情況容易讓我們誤用資料？</li>
+        <li>為什麼參考論壇心得時需要多留意？AI 整理資料時又容易出現哪些問題？</li>
+        <li>編輯可以透過哪 3 個步驟確認資料的可信度？附上 2 個可以直接使用的 Prompt。</li>
+        <li>實際寫一段保養品的網友評價，修改前後會差在哪裡？</li>
+      </ul>
+    </div>
+
+    <section id="ep11-s1">
+      <h2 class="sec"><span class="bar"></span>🧩 AI 找到的資料都是真的，為什麼文章還是可能寫錯？</h2>
+      <p class="sec-sub">先來看看 3 個我們在寫稿時可能遇到的情況。（以下情境皆為示意，並非實際案例）</p>
+
+      <div class="skillcard" id="ep11-s1-1">
+        <div class="sh"><div class="num">1</div><h3>Google AI 摘要說「多數使用者都給好評」</h3></div>
+        <div class="qa"><p>編輯正在寫某款精華液的介紹，搜尋產品名稱後，看到 AI 摘要寫著「多數使用者認為質地清爽、保濕效果好」，旁邊也附上幾個 Dcard 和 @cosme 的連結。</p>
+        <p style="margin-top:12px">逐一點開後才發現，符合這段描述的心得總共只有 5 則，其中 2 則還在文末註明「本次使用品牌提供的產品」。光看這 5 則心得，我們真的能確定大部分使用者都喜歡這款產品嗎？</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s1-2">
+        <div class="sh"><div class="num">2</div><h3>Dcard 上好幾篇推薦文，讀起來都很像</h3></div>
+        <div class="qa"><p>為了多看一些使用心得，編輯到 Dcard 搜尋同一款產品，發現好幾篇推薦文都在同一週發布。仔細一看，這幾篇的開頭都是「最近皮膚很乾，朋友推薦我試試看」，內文也都特別強調同一個成分。</p>
+        <p style="margin-top:12px">每篇單獨看都很像一般的心得分享，放在一起看，就會讓人好奇，這些推薦文會不會來自同一波品牌合作？</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s1-3">
+        <div class="sh"><div class="num">3</div><h3>SERP 深度表顯示「有 8 篇競品都這樣寫」</h3></div>
+        <div class="qa"><p>產文章架構時，Skill 整理的 SERP 深度表顯示，排名前 15 篇的文章中，有 8 篇都提到同一個數字。既然這麼多篇都有寫，這個數字應該滿可靠的吧？</p>
+        <p style="margin-top:12px">沒想到逐篇確認後，才發現這 8 篇都沒有附上原始資料。一路往回找，最早能找到的是一篇品牌部落格，其他文章則陸續轉述了它的內容。</p></div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>這 3 種情況，分別容易讓我們誤判什麼？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>撰文情境</th><th>參考的資料</th><th>容易忽略的問題</th></tr></thead>
+          <tbody>
+            <tr><th>產品介紹、推薦文</th><td>Google AI 摘要整理的評價</td><td>少數人的心得被寫成大多數人的看法</td></tr>
+            <tr><th>產品介紹、推薦文</th><td>Dcard、@cosme 使用心得</td><td>品牌試用、業配和自費購買的心得混在一起</td></tr>
+            <tr><th>競品分析</th><td>Skill 整理的 SERP 深度表</td><td>看似有 8 篇文章佐證，實際上可能都來自同一份資料</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>這 3 個情境有一個共同點。每一篇文章、每一則心得都找得到，但我們很容易在整理的過程中，下了超出原始資料能證明的結論。<b>確認 AI 有沒有捏造資料，只是查證的第一步。接下來，還要看這些資料本身值不值得相信。</b></p>
+    </section>
+
+    <section id="ep11-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 為什麼參考論壇和社群心得時，要多看一眼？</h2>
+      <p class="sec-sub">想知道一款精華液擦起來黏不黏、上妝前使用會不會起屑，直接看網友的使用心得，往往比看品牌官網更有幫助。不過，當我們透過 AI 摘要閱讀這些心得時，有兩件事特別值得留意。</p>
+
+      <div class="skillcard" id="ep11-s2-1">
+        <div class="sh"><div class="num">1</div><h3>你看到的網友推薦，可能是品牌在推廣產品</h3></div>
+        <div class="qa"><p>Graphite 在 2026 年 11 月進行了一項研究，分析 Reddit 上 54 個討論 AI 搜尋優化工具的社群。在 2,365 位曾經發表意見的使用者中，有 1,299 位（約 55%）被模型判定為疑似產品推廣者。研究團隊進一步人工抽查其中 43 位，發現有 62% 的人在推薦產品時，沒有說明自己和產品之間的關係。</p>
+        <p style="margin-top:12px">這裡要特別注意，研究只針對特定類型的工具討論，而且部分結果來自模型判斷。我們不能因此推論 Reddit 上有 55% 的使用者都在業配，更不能直接把這個比例套用到其他論壇。</p>
+        <p style="margin-top:12px">不過，這項研究提醒了我們一件事。當你看到很多人都在推薦同一款產品時，可以先看看這些推薦是誰寫的。像我們平常會參考的 Dcard 美妝版、@cosme，就可能同時出現品牌試用、團購分享和自費購買的心得。AI 在整理評價時，未必會保留這些資訊。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>所以，看到一則推薦時，除了看對方說了什麼，也要留意他是在什麼情況下使用這款產品的。</b></span></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s2-2">
+        <div class="sh"><div class="num">2</div><h3>一篇文章才剛發布，就有可能被 AI 引用</h3></div>
+        <div class="qa"><p>如果一段資訊已經出現在 Google AI 摘要裡，你會不會下意識覺得，這應該是網路上已經討論一段時間、也有一定可信度的內容？</p>
+        <p style="margin-top:12px">復旦大學的研究團隊在 2026 年 10 月發表了一項有趣的實驗。研究人員先虛構了一個概念，再到一般人都能註冊發文的平台，發布幾篇介紹這個概念的文章，觀察 AI 搜尋平台會不會引用。結果，在受測的 10 個平台中，有 8 個在短短 7 天內就引用了這些內容，包括 ChatGPT、Perplexity 和 Google 的 AI 搜尋。</p>
+        <p style="margin-top:12px">這項實驗有特定的測試條件，無法代表 AI 搜尋平常的出錯機率。不過，它讓我們看到，即使一段資訊才剛出現在網路上、還沒經過其他人查證，也有機會被 AI 引用。</p>
+        <p style="margin-top:12px">想像一下，如果今天要寫一款剛上市的新品，網路上還沒有太多使用心得，AI 摘要引用的幾篇文章，就有可能大多來自品牌提供的資訊。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>這時候，我們更需要留意文章的發布時間和資料來源，看看有沒有其他獨立的資料可以佐證。</b></span></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s2-3">
+        <div class="sh"><div class="num">3</div><h3>AI 整理資料時，還容易出現哪 4 種問題？</h3></div>
+        <div class="qa"><p>原始資料的可信度本來就有差異，經過 AI 摘要、分類和改寫後，有些重要的資訊又可能被省略。實際寫稿時，可以特別留意以下 4 種情況。</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>常見問題</th><th>AI 可能怎麼整理</th><th>編輯可以怎麼確認</th></tr></thead>
+            <tbody>
+              <tr><th>來源混淆</th><td>把品牌文案、試用文都整理成網友心得</td><td>這段內容是誰發布的？有沒有合作關係？</td></tr>
+              <tr><th>過度概括</th><td>把幾則留言寫成「多數使用者都認同」</td><td>實際上有幾個人這麼說？</td></tr>
+              <tr><th>證據重複</th><td>把多篇轉述同一份資料的文章當成多方佐證</td><td>這幾篇文章引用的是同一份資料嗎？</td></tr>
+              <tr><th>情境遺失</th><td>省略使用者的膚質、使用季節或產品取得方式</td><td>原本的心得是在什麼條件下成立的？</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa"><p>其中，「證據重複」特別容易被忽略。假設一份品牌調查被 10 家媒體報導，我們搜尋時可能會看到 10 篇內容相似的文章，但回到原始資料，其實還是只有那一份品牌調查。</p></div>
+        <div class="takeaway"><span>📌</span><span>所以，<b>在不同網站看到相同的說法，還不能算是完成了交叉查證。</b></span></div>
+      </div>
+    </section>
+
+    <section id="ep11-s3">
+      <h2 class="sec"><span class="bar"></span>🛠️ 編輯怎麼做？引用社群評價、使用心得前的 3 個步驟</h2>
+      <div class="quote" style="margin-top:12px">💬 了解問題後，接下來回到我們平常的寫稿流程。從搜尋資料、分析競品，到最後把內容寫進文章，我們可以在哪些地方多做一點確認？</div>
+
+      <div class="skillcard" id="ep11-s3-1">
+        <div class="sh"><div class="num">1</div><h3>看到 AI 摘要的評價，先點開來源看看是誰說的</h3></div>
+        <div class="qa"><p>假設 Google AI 摘要寫著「多數使用者認為這款精華液清爽、好吸收」，而你剛好想把這段評價放進文章，可以先點開它附上的來源連結，確認 3 件事。</p></div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 點開來源後確認 3 件事（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl"><b>這段評價來自哪裡？</b>是 Dcard、@cosme、PTT 上的使用心得，還是品牌官網、電商頁面或媒體介紹？如果是品牌自己提供的產品描述，就不能直接當成網友評價。</span></li>
+            <li><span class="box"></span><span class="lbl"><b>實際上有幾個人這麼說？</b>如果 AI 寫著「多數使用者」，點開後卻只找到幾則相關心得，寫稿時就先避開「多數」「普遍」這類用詞。</span></li>
+            <li><span class="box"></span><span class="lbl"><b>有沒有註明合作或試用？</b>可以留意文章開頭、內文和文末，有沒有出現「品牌提供」「合作」「試用」等說明。沒有標示合作，也不一定代表是自費購買。</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p>除了這 3 點，也別忘了看看分享心得的人，和這篇文章的目標讀者是否相近。例如，@cosme 的會員資料會標示膚質和年齡。如果你正在寫一篇給乾性肌膚讀者看的精華液推薦文，找到的好評卻大多來自油性肌膚的使用者，那麼這些心得能提供的參考就比較有限。</p>
+        <p style="margin-top:12px"><b>怎麼看出一篇心得可能有推廣目的？</b></p>
+        <p style="margin-top:12px">Graphite 的研究也整理出幾個值得留意的現象：</p>
+        <ul>
+          <li>不同帳號使用幾乎一模一樣的句子推薦產品。</li>
+          <li>短時間內，突然出現多篇推薦同一款產品的貼文。</li>
+          <li>介紹知名品牌時，反覆把某個較少人知道的產品放在一起推薦。</li>
+        </ul>
+        <p style="margin-top:12px">研究中就有一個例子，38 個帳號在 6 週內留下了 52 則留言，全都用「from what I've read」（據我看到的資料）這句話來推薦同一款產品。</p>
+        <p style="margin-top:12px">當然，寫稿時不用逐一點開每位網友的帳號，研究他過去發過哪些文章。看到這些現象時，先保留一點疑問，多找幾個不同來源來參考就好。如果手邊已經蒐集了不少心得，想快速確認 AI 摘要有沒有說得太滿，也可以請 AI 幫忙比對。</p>
+        <p style="margin-top:12px"><b>💡 Prompt 1：對照 AI 摘要和使用心得原文</b></p>
+        <p style="margin-top:12px"><b>適合使用的時機：</b>寫產品介紹或推薦文時，想確認 AI 摘要整理的評價，有哪些能在網友的原始心得中找到對應內容。</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是 Google AI 摘要對【產品名稱】的評價，以及我在社群上找到的使用心得原文。
+
+請幫我逐項比對：
+
+1. 將 AI 摘要拆成一項一項的說法。
+2. 每一項說法分別有哪些心得提到？請列出對應的原文和則數。
+3. 這些心得中，有幾則註明品牌提供、合作或試用？未標示的請列為「未說明」。
+4. AI 摘要有沒有把原本的說法寫得更肯定？例如原文是「我覺得還算保濕」，摘要卻寫成「保濕效果好」。
+5. 有沒有哪一項說法，在我提供的心得中完全找不到對應內容？
+
+請以表格整理，只根據我提供的資料進行比對，不要自行補充資訊，也不要替產品下結論。
+
+【Google AI 摘要內容】
+
+＿＿＿＿
+
+【使用心得原文，請附上平台與日期】
+
+＿＿＿＿</div>
+        <div class="qa"><p>透過這個 Prompt，我們可以比較快看出 AI 摘要和原始心得之間的差異。至於哪些內容適合採用、要怎麼寫進文章，最後還是由編輯判斷。</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s3-2">
+        <div class="sh"><div class="num">2</div><h3>看到很多篇文章都這樣寫，往回找找最初的出處</h3></div>
+        <div class="qa"><p>這一步在做 SERP 競品分析時特別實用。目前團隊的產架構、產文章 Skill，都會自動從 Google 台灣搜尋結果中，抓取前 15 篇可讀的資訊型文章，保存全文並整理成 SERP 深度表，同仁不需要再自己貼上搜尋結果。</p>
+        <p style="margin-top:12px">透過深度表，我們可以很快知道某個主題有哪些重點，以及各有幾篇競品提到。不過，深度表裡的「8 篇有寫」，只能告訴我們這個說法出現了 8 次。至於這 8 篇文章各自參考了什麼資料，還需要進一步確認。</p>
+        <p style="margin-top:12px">舉例來說，假設有 8 篇競品都寫著「85% 的使用者在兩週後感受到改善」，我們就可以多問幾個問題：</p>
+        <ul>
+          <li>這個 85% 是哪一份調查或研究的結果？</li>
+          <li>調查是誰做的？總共有多少人參加？</li>
+          <li>這 8 篇文章引用的是不同研究，還是同一份品牌調查？</li>
+        </ul>
+        <p style="margin-top:12px">當然，不用每個競品重點都花時間追查。像產品質地、使用步驟等描述性內容，可以視情況略過。比較需要優先確認的，是<b>數字、比例、研究結論，以及「專家建議」這類讀者容易直接當成事實的說法。</b></p>
+        <p style="margin-top:12px">看到有 5 篇以上的競品都提到同一個重點時，就可以請 AI 從 Skill 已經保存的競品全文中，幫忙整理各篇文章的出處。即使只有一兩篇提到，只要準備把它寫成事實，也記得確認來源。</p>
+        <p style="margin-top:12px"><b>💡 Prompt 2：找出 SERP 競品中常見說法的原始出處</b></p>
+        <p style="margin-top:12px"><b>適合使用的時機：</b>查看 SERP 深度表時，發現多篇競品都提到同一個數字、研究結果或專家建議，想確認這些文章的資料來自哪裡。</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是 SERP 競品文章中，多篇都提到的一項說法，以及相關文章的全文。
+
+請幫我整理：
+
+1. 每篇文章提到這個說法時，有沒有附上出處？如果有，請列出原始連結、研究名稱或機構名稱。
+2. 每篇文章的發布日期和更新日期，兩者請分開標示。
+3. 哪幾篇文章引用了相同的資料？哪些可能互相轉述？請說明判斷依據，例如句子高度相似、引用同一份研究等。
+4. 按照發布日期排序，在目前提供的文章中，最早出現這個說法的是哪一篇？
+
+請以表格整理，找不到的資訊標示為「未提供」，不要自行推測，也不用判斷這個說法是否正確。
+
+【想確認的說法】
+
+＿＿＿＿
+
+【競品文章全文】
+
+＿＿＿＿</div>
+        <div class="qa"><p>拿到整理結果後，記得親自點開相關文章和引用連結確認。最早發布的那篇文章可以當作追查的起點，但它也可能引用了更早的資料。如果能一路找到原始研究、政府公告或文獻，就直接回到原文確認並引用。</p>
+        <p style="margin-top:12px">如果最後只找到一篇沒有附出處的部落格文章，也找不到其他可靠資料，就先不要把這個說法寫成事實。</p></div>
+        <p class="sec-sub">（本段依產架構 Skill welly-needfirst-writer v1.1.8、產文章 Skill welly-seo-article-writer v1.1.1 整理，實際操作以團隊最新版手冊為準）</p>
+      </div>
+
+      <div class="skillcard" id="ep11-s3-3">
+        <div class="sh"><div class="num">3</div><h3>回頭看看，手上的資料真的能佐證這句話嗎？</h3></div>
+        <div class="qa"><p>確認了資料來源，也找過原始出處，最後還有一件事要決定。這些資料適合怎麼用在文章裡？</p>
+        <p style="margin-top:12px">假設你在 Dcard 上看到幾位網友分享，冬天使用某款精華液時，還需要另外擦一層乳霜。從這幾則心得中，我們可以發現，乾性肌膚的讀者可能會在意這款精華液的滋潤度，也會想知道冬天該怎麼搭配其他保養品。這就很適合延伸成文章裡的一個小標題，例如「乾性肌膚冬天使用這款精華液，還需要搭配乳霜嗎？」</p>
+        <p style="margin-top:12px">但如果直接寫成「這款精華液的保濕力不足，不適合乾性肌膚」，就超出了這幾則心得能證明的範圍。</p>
+        <p style="margin-top:12px">依照團隊目前的產架構 Skill，正式引用的來源限於文獻、政府、衛生局及研究資料，論壇和社群心得不在可引用的來源清單內，不能直接掛上連結當作佐證。法規文案 Skill 也有相關規定，使用者的個人經驗不能直接寫成普遍效果，產品本身不能宣稱的功效，也不能透過引用網友心得來表達。</p>
+        <p style="margin-top:12px"><b>簡單來說，社群心得很適合幫我們了解讀者在意什麼，但光靠這些心得，還不足以證明產品功效或整體評價。</b></p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>社群心得可以幫我們做什麼？</th><th>光靠社群心得，還無法證明什麼？</th></tr></thead>
+            <tbody>
+              <tr><th>找出讀者在意的細節，例如質地、價格、使用感受</th><td>產品功效，例如淡斑、消痘、改善體質</td></tr>
+              <tr><th>蒐集常見疑問，延伸成 FAQ 或 H3</th><td>整體評價，例如「多數使用者都認同」</td></tr>
+              <tr><th>了解不同膚質、季節和搭配方式下的使用經驗</th><td>產品排名，或「最值得推薦」等比較結論</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa"><p>如果手上的資料還不夠，可以先把它整理成讀者可能會有的疑問，再透過客戶提供的資料、官方資訊或實測結果來回答。美妝、保健類文章寫完後，也記得搭配法規文案 Skill 檢查，實際規則以最新版操作手冊為準。</p></div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 交稿前問自己 3 個問題（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">明明只有幾位網友這麼說，我有沒有不小心寫成「大家」或「多數人」？</span></li>
+            <li><span class="box"></span><span class="lbl">這句話有沒有透過網友的經驗，替產品宣稱原本不能宣稱的功效？</span></li>
+            <li><span class="box"></span><span class="lbl">如果客戶或審稿的同事問我「這句話是根據什麼寫的」，我找得到對應的資料嗎？</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep11-s4">
+      <h2 class="sec"><span class="bar"></span>✍️ 實際改一次！保養品的「網友評價」可以怎麼寫？</h2>
+      <p class="sec-sub">最後，我們用一段參考 AI 摘要寫出來的保養品介紹，看看實際修改前後有什麼差別。</p>
+      <p class="sec-sub">（以下為示意範例，品牌、心得與數字皆為虛構）</p>
+      <p><b>改寫前</b></p>
+      <div class="case">這款「霧光精華」在網路上評價很好，多數網友認同用了兩週後細紋明顯變淡。有網友說「擦完隔天痘痘就消了」，也有人說「保濕力是我用過最好的」。</div>
+      <p>假設這幾句話都能在網友的心得中找到，我們就可以直接這樣寫嗎？這段話有 3 個地方需要調整：</p>
+      <ul>
+        <li><b>「多數網友認同」：</b>沒有交代參考了多少則心得，也無法確認這些心得能不能代表整體使用者。</li>
+        <li><b>「擦完隔天痘痘就消了」：</b>即使是網友的原話，放進產品介紹裡，仍可能涉及化粧品不能宣稱的醫療效能。</li>
+        <li><b>「保濕力是我用過最好的」：</b>這是個人的主觀感受，也涉及絕對化用語，不適合直接拿來強調產品表現。</li>
+      </ul>
+      <p><b>改寫後</b></p>
+      <div class="case">我們整理了近 3 個月 Dcard 和 @cosme 上提到「霧光精華」的 12 則使用心得，其中有 4 則註明是品牌試用。<br><br>有網友分享，這款精華液質地清爽，上妝前也很好推開。不過，也有幾位乾性肌膚的使用者提到，冬天單擦會覺得不夠滋潤，還需要再搭配一層乳霜。<br><br>如果你比較在意細紋，建議先看看品牌公開的使用測試說明，了解測試方式和結果，再評估是否符合自己的需求。</div>
+      <p class="sec-sub" style="margin-top:22px"><b>這段話改了哪些地方？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>步驟</th><th>實際調整</th></tr></thead>
+          <tbody>
+            <tr><th>Step 1：確認心得來源</th><td>交代參考的平台、時間範圍、心得則數，以及其中有幾則是品牌試用。</td></tr>
+            <tr><th>Step 2：追查原始資料</th><td>針對「兩週後細紋明顯變淡」的說法，回頭找相關測試資料。尚未確認前，先不寫成產品效果。</td></tr>
+            <tr><th>Step 3：判斷哪些內容可以寫</th><td>刪除消痘、效果最好等說法，保留質地、膚質、季節和保養品搭配方式等使用經驗。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>改寫後，讀者除了知道網友喜歡這款產品的哪些地方，也能了解哪些人在什麼情況下，會覺得它不夠滋潤。比起一句「網路上評價很好」，這些資訊更能幫助讀者判斷產品適不適合自己。</p>
+    </section>
+
+    <section id="ep11-final">
+      <h2 class="sec"><span class="bar"></span>📌 最後整理：AI 幫我們整理好資料後，還要確認什麼？</h2>
+      <p class="sec-sub">下次看到 Google AI 摘要整理的評價、社群上的使用心得，或是 SERP 深度表裡很多篇競品都提到的重點，可以先花一點時間做這 3 件事。</p>
+      <div class="callout">🔸 1. <b>點開來源，看看是誰說的：</b>確認資料來自哪裡、實際有多少人這麼說，以及有沒有品牌合作或試用的情況。<br>🔸 2. <b>往回找，看看資料最初來自哪裡：</b>即使有很多篇文章都提到同一個數字，也要確認它們是不是引用了同一份資料。<br>🔸 3. <b>寫進文章前，看看自己有沒有說得太滿：</b>幾則心得可以幫我們了解讀者在意的問題，但要進一步說明產品功效或整體評價，就需要更充分的證據。</div>
+      <div class="takeaway"><span>📌</span><span>以前我們談到 AI 查證，最常問的是：「這筆資料是不是 AI 編出來的？」現在，當 AI 能附上來源連結、引述原文，甚至幫我們把十幾篇文章整理成一張表格時，我們還需要多問一句：<b>「看完這些資料，我真的可以這樣寫嗎？」</b><br><br>AI 可以幫我們省下不少搜尋、分類和比對資料的時間。至於哪些資訊值得採用、哪些說法需要再查證，以及一句話可以寫到什麼程度，仍然需要編輯來判斷。</span></div>
+    </section>
+
+    <a class="poll pollcta" id="ep11-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：你有沒有遇過「資料找得到來源，卻不能直接參考使用」的情況？</h2>
+      <p>平常看 Google AI 摘要、社群心得或競品文章時，有沒有哪一次，你原本覺得某個說法滿合理的，仔細查過資料後，才發現好像不能這樣寫？</p>
+      <p style="margin-top:10px">可以用一句話分享你當時的經驗，例如：<b>「原本想寫『多數網友都推薦』，結果點開來源才發現只有 3 則留言，最後改成整理網友提到的使用感受。」</b></p>
+      <p style="margin-top:10px">如果還沒遇過，也可以分享你平常會怎麼判斷一篇心得是不是業配。不用想得太複雜，一句話就好，分享完記得 Tag 下一位～</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+
+    <section id="ep11-refs">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://peec.ai/blog/top-domains-cited-by-ai-search-analysis-based-on-30m-sources" target="_blank" rel="noopener"><span class="dot">▸</span>Top domains cited by AI search: Analysis based on 30M sources（Tomek Rudzki，2026-03-31，以美國搜尋為對象）<span class="site">Peec AI</span></a>
+        <a href="https://graphite.io/research/aeo-tools" target="_blank" rel="noopener"><span class="dot">▸</span>AEO Tools（Ethan Smith 等，2026-11-20）<span class="site">Graphite</span></a>
+        <a href="https://www.searchenginejournal.com/check-whos-posting-before-you-trust-reddit-on-aeo-tools/598641/" target="_blank" rel="noopener"><span class="dot">▸</span>Report Flags Most Reddit Users Rating AEO Tools As Likely Promoters（Matt G. Southern，2026-11-23）<span class="site">Search Engine Journal</span></a>
+        <a href="https://arxiv.org/html/2610.11932v1" target="_blank" rel="noopener"><span class="dot">▸</span>From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search（Qi Liu 等，復旦大學，2026-10-08，預印本）<span class="site">arXiv</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:14px"><b>內部依據</b><br>產架構 Skill（welly-needfirst-writer v1.1.8）：可引用來源白名單、資料來源規範。<br>產架構 Skill（welly-needfirst-writer v1.1.8）、產文章 Skill（welly-seo-article-writer v1.1.1）：SERP 競品資料蒐集與深度表操作流程。<br>法規文案 Skill（regulation-copywriter v1.0.0）：使用心得廣告、業配揭露及化粧品功效宣稱規範。</p>
     </section>
   </div>
 
