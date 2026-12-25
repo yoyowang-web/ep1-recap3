@@ -1,0 +1,3240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>[測試頁] ai-yoyo-tv 知識庫｜AI × 行銷知識交流站</title>
+<style>
+  :root{
+    --bg:#eef8f6; --bg2:#f7fcfb; --card:#ffffff; --card2:#eaf6f4; --line:#cfe6e2;
+    --ink:#143a3f; --muted:#5f7d82; --accent:#0d9488; --accent2:#0891b2;
+    --chat:#0f9d8f; --cowork:#0891b2; --code:#2f74c0; --warn:#b45309;
+    --radius:16px; --maxw:820px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:radial-gradient(1100px 560px at 50% -8%,#dff2ee 0,var(--bg) 45%,var(--bg2) 100%);
+    color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:99;
+    background:linear-gradient(90deg,var(--chat),var(--accent),var(--accent2));transition:width .1s}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px 100px}
+  a{color:var(--accent)}
+
+  /* hero */
+  .hero{text-align:center;padding:56px 20px 20px}
+  .badge{display:inline-block;font-size:13px;letter-spacing:2px;color:var(--accent);
+    background:#e2f4f0;border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin-bottom:20px;font-weight:600}
+  h1{font-size:clamp(24px,4.6vw,36px);margin:.2em 0;line-height:1.25;
+    background:linear-gradient(90deg,#0d5c5f,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:560px;margin:14px auto 0;font-size:15px}
+  .keyline{margin:30px auto 0;max-width:640px;background:linear-gradient(120deg,#e2f4f0,#dcf0f4);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px;font-size:clamp(15px,2.4vw,19px);font-weight:700;color:var(--ink)}
+  .keyline b{color:var(--accent)}
+  .src-note{font-size:13px;color:var(--muted);max-width:600px;margin:22px auto 0;
+    border-left:3px solid var(--accent);text-align:left;padding:4px 14px;background:#f0f9f7;border-radius:0 8px 8px 0}
+  .src-note b{color:var(--accent)}
+
+  /* episode nav */
+  .epnav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:34px 0 8px}
+  .epbtn{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:14px;
+    padding:12px 16px 14px;text-align:left;transition:.15s;display:flex;flex-direction:column;gap:4px;min-width:0}
+  .epbtn:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,148,136,.08)}
+  .epbtn .no{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--muted)}
+  .epbtn .tt{font-weight:700;font-size:14px;line-height:1.5;color:var(--ink);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .epbtn.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(13,148,136,.25);background:#f1fbf9}
+  .epbtn.on .no{color:var(--accent)}
+  .epbtn.latest{grid-column:1/-1;order:-2;flex-direction:row;align-items:center;gap:16px;padding:16px 20px;
+    background:linear-gradient(135deg,#f1fbf9,#e8f6fb);border-color:var(--accent)}
+  .epbtn.latest .lt-body{flex:1;min-width:0}
+  .epbtn.latest .tt{font-size:17px;font-weight:800;-webkit-line-clamp:3;margin-top:4px}
+  .epbtn.latest .lt-go{flex:none;font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap}
+  .eplabel{grid-column:1/-1;order:-1;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--muted);margin:10px 2px 0}
+  @media(max-width:620px){
+    .epnav{grid-template-columns:repeat(2,1fr)}
+    .epbtn.latest{flex-direction:column;align-items:flex-start;gap:6px}
+    .epbtn.latest .tt{font-size:16px}
+  }
+  .newpill{display:inline-block;font-size:10px;font-weight:800;color:#fff;background:var(--accent2);
+    border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+  .episode{display:none;animation:fade .3s}
+  .episode.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .ephead{text-align:center;margin:26px 0 6px}
+  .ephead .epk{font-size:13px;letter-spacing:2px;color:var(--accent);font-weight:700}
+  .ephead h2{font-size:clamp(20px,3.6vw,27px);margin:.3em 0 .1em;line-height:1.35;color:var(--ink)}
+  .ephead .date{color:var(--muted);font-size:13px}
+
+  /* tabs */
+  .tabs{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap;justify-content:center}
+  .tab{flex:1;min-width:150px;cursor:pointer;border:1px solid var(--line);background:var(--card);
+    border-radius:14px;padding:12px 14px;text-align:center;transition:.15s}
+  .tab:hover{transform:translateY(-2px)}
+  .tab .n{font-size:18px}
+  .tab .t{font-weight:800;font-size:15px;margin-top:2px}
+  .tab .d{font-size:12px;color:var(--muted)}
+  .tab.on{border-color:var(--accent);box-shadow:0 0 0 2px rgba(13,148,136,.22);background:#f1fbf9}
+  .panel{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;margin-top:14px;box-shadow:0 4px 20px rgba(13,148,136,.06);animation:fade .25s}
+  .panel.on{display:block}
+  .panel.plain{background:none;border:none;box-shadow:none;padding:0;margin-top:6px}
+  .panel .plabel{font-size:12px;letter-spacing:1px;color:var(--accent);font-weight:700}
+  .panel h3{margin:.25em 0 .5em;font-size:19px}
+  .panel p{margin:.2em 0 .8em}
+  .panel ul{margin:8px 0;padding-left:20px}
+  .panel li{margin:6px 0;font-size:14.5px}
+  .panel h4{margin:16px 0 4px;font-size:14px;color:var(--accent);letter-spacing:.5px}
+
+  .callout{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0 18px;font-size:13.5px;color:var(--muted)}
+  .case{border-left:3px solid var(--code);background:#eaf2fb;padding:12px 16px;border-radius:0 10px 10px 0;margin:10px 0 4px;font-size:14px}
+  .case b{color:var(--code)}
+
+  /* section */
+  section{margin-top:48px}
+  h2.sec{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  h2.sec .bar{width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent2))}
+  .sec-sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+
+  .introlead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:0 4px 20px rgba(13,148,136,.06);margin-top:26px}
+  .introlead p{margin:.2em 0 .8em}
+  .introlead ul{margin:6px 0 6px;padding-left:20px;color:var(--ink)}
+  .introlead li{margin:4px 0}
+  .quote{border-left:3px solid var(--accent);background:#f0f9f7;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:14px;color:var(--muted)}
+  .quote b{color:var(--accent)}
+
+  /* direction cards */
+  .dircards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px;box-shadow:0 2px 10px rgba(13,148,136,.05)}
+  .dcard .dh{font-weight:800;font-size:15px;color:var(--accent);margin-bottom:4px}
+  .dcard p{margin:0;font-size:13px;color:var(--muted);line-height:1.6}
+  @media(max-width:620px){.dircards{grid-template-columns:1fr}}
+
+  /* pipeline flow */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center;
+    background:linear-gradient(120deg,#e2f4f0,#dcf0f4);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-top:16px}
+  .flow .step{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap}
+  .flow .arr{color:var(--accent);font-weight:800}
+
+  /* skill / myth cards */
+  .skillcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:0 4px 20px rgba(13,148,136,.06);margin-top:16px}
+  .skillcard .sh{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+  .skillcard .num{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-weight:800;font-size:15px}
+  .skillcard .sh h3{margin:2px 0 0;font-size:18px;line-height:1.4}
+  .qa{margin:12px 0}
+  .qa .q{font-weight:800;color:var(--accent);font-size:14px;margin:12px 0 2px;display:flex;gap:7px;align-items:baseline}
+  .qa .q .i{font-size:13px}
+  .qa p{margin:0;font-size:14px}
+  .qa ul{margin:6px 0;padding-left:20px}
+  .qa li{margin:3px 0;font-size:14px}
+  .reflink{display:inline-flex;gap:8px;align-items:center;margin-top:12px;text-decoration:none;
+    background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:13px;color:var(--ink);transition:.15s}
+  .reflink:hover{border-color:var(--accent);transform:translateX(3px)}
+  .reflink .dot{color:var(--accent);font-weight:700}
+  .reflink .site{color:var(--muted);margin-left:4px}
+  .tip{margin-top:12px;background:#f0f9f7;border:1px dashed var(--line);border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--muted)}
+  .prompt{margin-top:10px;background:#0f2f33;color:#d7f2ec;border-radius:12px;padding:14px 16px;
+    font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+  .prompt .pl{display:block;font-size:11px;letter-spacing:1px;color:#7fd8c8;margin-bottom:6px;font-weight:700}
+  .qa p a,.qa li a,.introlead p a,.introlead li a,.panel p a,.sec-sub a{
+    color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;font-weight:600}
+  .qa p a:hover,.qa li a:hover,.introlead p a:hover,.panel p a:hover{background:#e2f4f0;border-radius:4px}
+  .takeaway{margin-top:14px;display:flex;gap:8px;align-items:flex-start;background:linear-gradient(120deg,#e2f4f0,#dcf0f4);
+    border:1px solid var(--line);border-radius:12px;padding:11px 15px;font-size:14px;font-weight:700;color:var(--ink)}
+
+  /* table */
+  .tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 20px rgba(13,148,136,.06)}
+  table{border-collapse:collapse;width:100%;background:var(--card);font-size:14px;min-width:520px}
+  th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  thead th{background:#e7f5f2;font-size:13px;letter-spacing:.5px}
+  thead th:nth-child(2){color:var(--cowork)}
+  thead th:nth-child(3){color:var(--code)}
+  tbody th{background:#f4faf9;color:var(--ink);font-weight:700;white-space:nowrap}
+  tr:last-child td,tr:last-child th{border-bottom:none}
+  td b{color:var(--accent)}
+  .warn{margin-top:16px;background:#fdf6ec;border:1px solid #f0d9b5;
+    border-radius:12px;padding:14px 16px;font-size:14px;color:#7a5216}
+  .warn b{color:var(--warn)}
+
+  /* skill box */
+  .skillbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:0 4px 20px rgba(13,148,136,.06)}
+  .skillbox code{background:#e4f3f0;padding:1px 6px;border-radius:5px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--card2);border:1px solid var(--line);
+    padding:5px 12px;border-radius:8px;color:var(--accent);font-weight:600}
+  .checks{list-style:none;padding:0;margin:16px 0 0}
+  .checks li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);cursor:pointer}
+  .checks li:last-child{border-bottom:none}
+  .checks .box{flex:none;width:19px;height:19px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;transition:.15s}
+  .checks li.done .box{background:var(--chat);border-color:var(--chat)}
+  .checks li.done .box:after{content:"✓";color:#fff;font-weight:800;font-size:13px}
+  .checks li.done .lbl{color:var(--muted);text-decoration:line-through}
+  .checks .lbl{font-size:14px}
+  .checkgroup{font-weight:800;font-size:14px;color:var(--accent);margin:18px 0 2px}
+
+  /* sources */
+  .srcs{display:grid;gap:8px}
+  .srcs a,.srcs .nolink{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;transition:.15s}
+  .srcs a:hover{border-color:var(--accent);transform:translateX(3px);background:#f4faf9}
+  .srcs .nolink{color:var(--muted)}
+  .srcs .dot{color:var(--accent);font-weight:700}
+  .srcs .site{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
+  .srcgroup{font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 6px;letter-spacing:.5px}
+
+  /* poll / slack cta */
+  .poll{background:linear-gradient(120deg,#e2f4f0,#dcf0f4);
+    border:1px solid var(--line);border-radius:20px;padding:26px 24px;text-align:center}
+  .pollcta{display:block;text-decoration:none;color:inherit;cursor:pointer;transition:.15s}
+  .pollcta:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(13,148,136,.14)}
+  .poll h2{margin:0 0 8px;font-size:19px}
+  .poll p{margin:0 auto;max-width:560px;font-size:14.5px;color:var(--muted)}
+  .slackcta{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:var(--accent);
+    color:#fff;font-weight:700;font-size:14px;border-radius:999px;padding:10px 20px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0 10px}
+
+  /* 往期回顧：點擊展開＋可上下捲動 */
+  button.eplabel{all:unset;grid-column:1/-1;order:-1;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+    font-size:13px;font-weight:700;letter-spacing:2px;color:var(--muted);margin:10px 0 0;padding:12px 16px;
+    border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.15s}
+  button.eplabel:hover{border-color:var(--accent);color:var(--accent)}
+  button.eplabel .arr{transition:transform .2s;font-size:12px}
+  .epnav.open button.eplabel .arr{transform:rotate(180deg)}
+  .pastlist{grid-column:1/-1;display:none;grid-template-columns:repeat(3,1fr);gap:10px;
+    max-height:300px;overflow-y:auto;padding:4px 4px 6px;margin-top:-2px;overscroll-behavior:contain}
+  .epnav.open .pastlist{display:grid}
+  @media(max-width:620px){.pastlist{grid-template-columns:repeat(2,1fr)}}
+  /* 表格：表頭欄可換行，避免短欄撐大 */
+  table.wrapth{min-width:0}
+  table.wrapth tbody th{white-space:normal}
+  table.col-wide2 th:first-child,table.col-wide2 tbody th{width:34%}
+
+  /* 每集目錄（可展開／收合） */
+  .toc{max-width:640px;margin:18px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;font-size:14px}
+  .toc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:800;color:var(--accent)}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::after{content:"展開 ▾";font-size:12px;font-weight:600;color:var(--muted)}
+  .toc[open] summary::after{content:"收合 ▴"}
+  .toc ol{margin:0 0 14px;padding-left:22px}
+  .toc ul{margin:4px 0 6px;padding-left:18px;list-style:circle}
+  .toc li{margin:5px 0;line-height:1.6}
+  .toc ul li{font-size:13px}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent);text-decoration:underline}
+  .episode section[id],.episode .skillcard[id],.episode .poll[id]{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<div style="background:#c0392b;color:#fff;text-align:center;padding:8px;font-size:14px;position:sticky;top:0;z-index:9999">測試頁｜發布流程測試用，正式版請看 <a href="../" style="color:#fff;text-decoration:underline">ai-yoyo-tv 網頁版</a></div>
+<div class="progress" id="prog"></div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge">📺 ai-yoyo-tv【AI × 行銷知識交流站】</div>
+    <h1>AI × 行銷編輯用知識庫</h1>
+    <p class="sub">每月上架 2 集 · 本頁為「知識庫」，每集完整版都收在這裡，隨時可回頭參考。</p>
+    <div class="src-note">資料優先取自國外權威 SEO／AI-SEO 部落格（Ahrefs、SE Ranking、Search Engine Land、Semrush）與 GitHub 高討論度 skill repo，並扣合團隊正在導入的 <b>Cowork skill</b> 與 <b>Claude Code</b>。</div>
+  </div>
+
+  <div class="epnav" id="epnav">
+    <div class="epbtn latest on" data-ep="11">
+      <div class="lt-body">
+        <div class="no">最新一集 · EP.11 <span class="newpill">NEW</span></div>
+        <div class="tt">AI 沒有幻覺，文章還是可能寫錯？</div>
+      </div>
+      <div class="lt-go">閱讀本集 →</div>
+    </div>
+    <button type="button" class="eplabel" id="pasttoggle" aria-expanded="false">📚 往期回顧（10 集）<span class="arr">▾</span></button>
+    <div class="pastlist" id="pastlist">
+      <div class="epbtn" data-ep="10">
+        <div class="no">EP.10</div>
+        <div class="tt">AI 會刪掉形容詞、優先推大品牌：推薦文怎麼寫，客戶的特色才留得住？</div>
+      </div>
+
+      <div class="epbtn" data-ep="9">
+        <div class="no">EP.09</div>
+        <div class="tt">AI 寫得很像你要的樣子，是學會了，還是抄來的？</div>
+      </div>
+
+      <div class="epbtn" data-ep="8">
+        <div class="no">EP.08</div>
+        <div class="tt">客戶丟來一長串 AI 意見，編輯該怎麼接招？</div>
+      </div>
+
+      <div class="epbtn" data-ep="7">
+        <div class="no">EP.07</div>
+        <div class="tt">AI 產出和預期不一樣？用 3 個測試找出可以優化的地方</div>
+      </div>
+      <div class="epbtn" data-ep="6">
+        <div class="no">EP.06</div>
+        <div class="tt">AI 越來越會寫 SEO 文章，內容還能怎麼做出差異？</div>
+      </div>
+      <div class="epbtn" data-ep="5">
+        <div class="no">EP.05</div>
+        <div class="tt">Claude Tag 怎麼用、怎麼玩</div>
+      </div>
+      <div class="epbtn" data-ep="4">
+        <div class="no">EP.04</div>
+        <div class="tt">跟 AI 寫 SEO 文章的 11 個誤會</div>
+      </div>
+      <div class="epbtn" data-ep="3">
+        <div class="no">EP.03</div>
+        <div class="tt">ChatGPT／Claude／Gemini 怎麼選？</div>
+      </div>
+      <div class="epbtn" data-ep="2">
+        <div class="no">EP.02</div>
+        <div class="tt">SEO 編輯的第一批 Skill</div>
+      </div>
+      <div class="epbtn" data-ep="1">
+        <div class="no">EP.01</div>
+        <div class="tt">Claude 的 3 種打開方式</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ EP1 ============ -->
+  <div class="episode" data-ep="1">
+    <div class="ephead">
+      <div class="epk">第一集</div>
+      <h2>Claude 的 3 種打開方式，SEO 編輯都用得到</h2>
+      <div class="date">🗓️ 7 月 6 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住三者差別<br>chat 幫你<b>寫一篇</b> · Cowork 幫你<b>跑一批</b> · Code 幫你<b>顧一整站</b></div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep1-s1">Cowork vs Code：差在哪、何時用哪個</a></li>
+        <li><a href="#ep1-s2">架構、用戶需求、文章初稿，也能自動產嗎？</a></li>
+        <li><a href="#ep1-s3">補充：什麼是「Skill」？</a></li>
+        <li><a href="#ep1-s4">參考資料</a></li>
+        <li><a href="#ep1-relay">互動區：下一集你最想看什麼？</a></li>
+      </ol>
+    </details>
+
+    <div class="tabs" data-tabs="ep1">
+      <div class="tab on" data-t="1"><div class="n">1️⃣</div><div class="t">Claude chat</div><div class="d">寫一篇</div></div>
+      <div class="tab" data-t="2"><div class="n">2️⃣</div><div class="t">Claude Cowork</div><div class="d">跑一批 · 導入中</div></div>
+      <div class="tab" data-t="3"><div class="n">3️⃣</div><div class="t">Claude Code</div><div class="d">顧一整站 · 導入中</div></div>
+    </div>
+
+    <div class="panel on" data-p="ep1-1">
+      <div class="plabel">一次一篇</div>
+      <h3>隨身寫作＋改稿夥伴</h3>
+      <p>打開就能用的對話介面，適合「單篇、當下」的任務。</p>
+      <ul>
+        <li><b>改稿濾鏡：</b>貼一段稿，請它抓 AI 腔、贅字，順便調整整體語氣。</li>
+        <li><b>長文改寫：</b>千字以上的文章，也能維持前後語氣一致。</li>
+        <li><b>關鍵字分群＋搜尋意圖：</b>丟一串關鍵字，請它依搜尋意圖分類，再整理出文章架構。</li>
+        <li><b>E-E-A-T 體檢：</b>請它從「經驗、專業、權威、可信」角度檢查內容是否完整。</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-p="ep1-2">
+      <div class="plabel">一次一批 · 團隊導入中</div>
+      <h3>不用寫程式的桌面 AI 助手</h3>
+      <p>Claude 的桌面版，能直接讀電腦裡的資料夾、操作檔案、產出成品，全程用中文操作，不需要寫程式。</p>
+      <div class="callout">Anthropic 官方把它定位成「給知識工作者的 Claude Code」。</div>
+      <ul>
+        <li><b>產架構（大綱）：</b>丟目標關鍵字＋10+ 篇競品連結，請它產出帶有 H 標籤的架構與每段要點。</li>
+        <li><b>抓用戶需求（搜尋意圖）：</b>貼上 SERP 前幾名或 People Also Ask，讓它整理「讀者真正想知道什麼、文章該回答哪些問題」。</li>
+        <li><b>出文章初稿：</b>架構確認後，把參考資料丟給它，就能產出符合團隊語氣的初稿，再由編輯精修。</li>
+        <li><b>定時任務：</b>例如每週整理 AI 趨勢、每月提醒發布下一集，都可以排程自動完成。</li>
+        <li><b>批次整理：</b>指定一個資料夾，就能批次改檔名、分類、去重、整理重點。</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-p="ep1-3">
+      <div class="plabel">一次一整站 · 團隊導入中</div>
+      <h3>把整個內容庫的重複流程自動化</h3>
+      <p>雖然名字叫 Code，但目前（2026）已進化成「非工程師也能用的自動化執行層」。Search Engine Land 稱它為「SEO 指揮中心」，Semrush 則定義成「SEO 分析師」。</p>
+      <div class="case">案例：Ahrefs 內容總監 Ryan Law 分享，他用 <b>23 個 Skill</b> 串成 Claude Code Pipeline，只要 <b>6～12 分鐘</b>就能完成一篇可發布的 SEO 初稿。</div>
+      <ul>
+        <li><b>批次產架構＋用戶需求：</b>一次處理一批主題，直接結合 SERP 與 GSC 數據整理搜尋意圖，再依同一份 Brief 模板批次產出標準化架構。</li>
+        <li><b>可重跑的產稿流程：</b>把「研究 → 用戶需求 → 架構 → 初稿 → 稽核」串成一條 Pipeline，每次都能用同一套流程完成。</li>
+        <li><b>全站內容稽核：</b>一次掃描整個 Sitemap（上百個 URL），找出過時內容、內容缺口、內鏈問題、重複內容與品牌語氣不一致，最後整理出更新優先順序。</li>
+        <li><b>結合真實數據做決策：</b>串接 Google Search Console、Ahrefs 或 Semrush 匯出的資料，讓選題與改稿建議都有數據依據。</li>
+        <li><b>定期自動報表：</b>每月自動整理 GSC 成效報表，以及 AI 引用能見度追蹤。</li>
+      </ul>
+    </div>
+
+    <section id="ep1-s1">
+      <h2 class="sec"><span class="bar"></span>🆚 Cowork vs Code：差在哪、何時用哪個</h2>
+      <p class="sec-sub">同樣是自動化，選錯工具會事倍功半。一張表看懂該用哪個。</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>面向</th><th>Claude Cowork</th><th>Claude Code</th></tr></thead>
+          <tbody>
+            <tr><th>簡介</th><td>桌面小幫手，處理眼前這批檔案</td><td>建立 SEO 生產線，把整站流程自動化</td></tr>
+            <tr><th>範圍</th><td>單機、當下、一批檔案</td><td>整站／整個內容庫、可重複執行</td></tr>
+            <tr><th>門檻</th><td>全中文、圖形介面、幾乎不用設定</td><td>初次需建立 Skill、串接資料來源</td></tr>
+            <tr><th>資料來源</th><td>你電腦裡的資料夾與檔案</td><td>GSC、Ahrefs／Semrush、CSV、API</td></tr>
+            <tr><th>編輯應用</th><td>把一篇文章做好</td><td>把同一套流程套用到一整批主題（研究 → 需求 → 架構 → 初稿 → 稽核 串成 pipeline）</td></tr>
+            <tr><th>誰先上手</th><td>每位編輯都能直接開始</td><td>團隊先建立流程，之後大家一起用</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep1-s2">
+      <h2 class="sec"><span class="bar"></span>❓ 架構、用戶需求、文章初稿，也能自動產嗎？</h2>
+      <p class="sec-sub"><b>能，而且是編輯最有感的部分。</b>差別在「規模」——同樣三件事，Cowork 適合「這一篇」，Code 適合「整批主題」。</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>要產的東西</th><th>Cowork（一次一篇）</th><th>Code（一次一批／一整站）</th></tr></thead>
+          <tbody>
+            <tr><th>架構（大綱）</th><td>丟關鍵字＋競品連結，產出這一篇的 H2／H3 與每段要點</td><td>對一批主題套同一份 Brief 模板，批次產、架構標準一致</td></tr>
+            <tr><th>用戶需求（意圖）</th><td>貼 SERP 前幾名或 People Also Ask，讓它歸納讀者想知道什麼</td><td>直接接 GSC／SERP 數據，意圖分析有數據撐腰、不靠猜</td></tr>
+            <tr><th>文章初稿</th><td>架構定稿＋參考資料丟給它，一篇一篇出團隊語氣的初稿</td><td>把「研究 → 需求 → 架構 → 初稿 → 稽核」串成 pipeline，一鍵跑、品質一致</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="warn">⚠️ <b>提醒：</b>AI 負責出初稿與架構，<b>事實查證、E-E-A-T、法規用字仍要編輯把關</b>。工具加速產出，判斷還是人做。</div>
+    </section>
+
+    <section id="ep1-s3">
+      <h2 class="sec"><span class="bar"></span>💡 補充：什麼是「Skill」？</h2>
+      <p class="sec-sub">我們正在導入的核心概念。</p>
+      <div class="skillbox">
+        <p>Ahrefs 的解釋很直白：Skill 就像一份<b>可以重複使用的工作 SOP</b>，把你每次都要交代的規則（語氣、格式、檢查清單）寫成一份 <code>SKILL.md</code>。之後只要用自然語言描述需求，Claude 就會自動套用，不需要每次重新貼 Prompt。</p>
+        <p>建立 Skill 也不用寫程式，透過官方 <b>Skill Creator</b> 就能一步步完成。除了我們編輯團隊正在不斷優化的 Skill，Claude Code 也內建不少常用 Skill：</p>
+        <div class="chips"><span class="chip">/batch</span><span class="chip">/debug</span><span class="chip">/loop</span><span class="chip">/simplify</span></div>
+        <p style="margin-top:18px">✅ <b>編輯後續可嘗試的基礎 Skill</b>（點一下打勾試試）</p>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">改稿濾鏡：抓被動語態、AI 腔、贅字</span></li>
+          <li><span class="box"></span><span class="lbl">把內容簡報改寫成特定語氣</span></li>
+          <li><span class="box"></span><span class="lbl">用固定 QA 清單檢查一篇草稿</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ep1-s4">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://ahrefs.com/blog/claude-skills/" target="_blank" rel="noopener"><span class="dot">▸</span>Claude Skills for SEO and Marketing<span class="site">Ahrefs</span></a>
+        <a href="https://ahrefs.com/blog/how-i-do-content-engineering-with-claude-code/" target="_blank" rel="noopener"><span class="dot">▸</span>How I Do Content Engineering with Claude Code<span class="site">Ahrefs</span></a>
+        <a href="https://searchengineland.com/claude-code-seo-work-470668" target="_blank" rel="noopener"><span class="dot">▸</span>How to turn Claude Code into your SEO command center<span class="site">Search Engine Land</span></a>
+        <a href="https://searchengineland.com/content-audit-workflows-claude-481099" target="_blank" rel="noopener"><span class="dot">▸</span>6 content audit workflows to build in Claude<span class="site">Search Engine Land</span></a>
+        <a href="https://www.semrush.com/blog/claude-code-seo/" target="_blank" rel="noopener"><span class="dot">▸</span>How to turn Claude Code into your SEO analyst (with Semrush data)<span class="site">Semrush</span></a>
+        <a href="https://www.anthropic.com/product/claude-cowork" target="_blank" rel="noopener"><span class="dot">▸</span>Claude Cowork<span class="site">Anthropic</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep1-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🗳️ 互動區：下一集你最想看什麼？</h2>
+      <p>如果有一件編輯工作最想交給 AI，你最希望它先幫你處理哪一件？貼圖互動最多的主題，有機會成為下一集專題～～</p>
+      <span class="slackcta"><span class="ico">💬</span> 直接在底下留言</span>
+    </a>
+  </div>
+
+  <!-- ============ EP2 ============ -->
+  <div class="episode" data-ep="2">
+    <div class="ephead">
+      <div class="epk">第二集</div>
+      <h2>SEO 編輯的第一批 Skill，把每次重講的規則變成 AI 記得住的工作流程</h2>
+      <div class="date">🗓️ 7 月 20 日上架</div>
+    </div>
+
+    <div class="src-note" style="margin-top:18px">本集資料優先取自國外權威 SEO／AI-SEO 部落格（Ahrefs、SE Ranking、Search Engine Land）與 GitHub 高討論度 skill repo，並扣合我們正在導入的 <b>Cowork</b> 與 <b>Claude Code</b>。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep2-s1">先看趨勢：2026 年 SEO 已經不是只有「排名」了</a></li>
+        <li><a href="#ep2-s2">一套符合我們產線的 6 個 Skill 方向</a>
+          <ul>
+            <li><a href="#ep2-s2-1">1. 產用戶需求分析：搜尋意圖 Skill</a></li>
+            <li><a href="#ep2-s2-2">2. 產架構：內容規劃 Skill</a></li>
+            <li><a href="#ep2-s2-3">3. 產文章：初稿 Skill</a></li>
+            <li><a href="#ep2-s2-4">4. 修文章第一關：幫文章洗掉 AI 味 Skill</a></li>
+            <li><a href="#ep2-s2-5">5. 修文章第二關：把審稿標準固定下來（E-E-A-T QA）</a></li>
+            <li><a href="#ep2-s2-6">6. 讓文章被 AI 引用：GEO／AEO 優化 Skill ⭐（加分題）</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep2-s3">最後整理：一套 Skill = 一條 SEO 內容產線</a></li>
+        <li><a href="#ep2-s4">參考資料</a></li>
+        <li><a href="#ep2-relay">本週接力</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>上集聊完 Claude 的 3 種打開方式後，這集想跟大家分享一個更貼近日常工作的應用：如果 AI 已經可以幫我們寫文章，那我們後續真正要訓練的，絕不能僅限於「怎麼下更長的 Prompt」，更要學會<b>「把自己的工作方法變成 Skill」</b>。</p>
+      <p>因為很多時候，我們不是不會寫，而是每天都在重複講同樣的事：</p>
+      <ul>
+        <li>「這篇要先拆搜尋意圖」</li>
+        <li>「H2 不要只是列關鍵字，要回答使用者問題」</li>
+        <li>「不要有 AI 味」</li>
+        <li>「這邊要補 E-E-A-T」</li>
+        <li>「GEO 要讓 AI 找得到重點」</li>
+      </ul>
+      <p>講久了會發現……欸？這些其實就是我們自己的 SOP 啊 😂 而 Skill 的概念，就是把這些「腦袋裡的經驗值」整理成一套可以重複使用的工作流程。</p>
+    </div>
+
+    <section id="ep2-s1">
+      <h2 class="sec"><span class="bar"></span>📈 先看趨勢：2026 年 SEO 已經不是只有「排名」了</h2>
+      <p class="sec-sub">如果最近覺得 SEO 工作變複雜、每篇文章都多了很多要求，其實不是錯覺。國內外 SEO 圈普遍認為，SEO 正在拆成 3 個方向。</p>
+      <div class="dircards">
+        <div class="dcard"><div class="dh">傳統排名</div><p>讓文章在 Google 搜尋結果中排名更前面。這是我們一直在做的事。</p></div>
+        <div class="dcard"><div class="dh">GEO 生成引擎優化</div><p>讓 AI 回答問題時，願意引用你的內容。例如使用者問 ChatGPT「眼下細紋怎麼改善？」，AI 引用你的文章當來源，就是 GEO 成功。</p></div>
+        <div class="dcard"><div class="dh">AEO 答案引擎優化</div><p>讓內容更容易出現在 AI 答案區，例如 ChatGPT、Perplexity、Google AI Overviews 直接整理答案的地方。</p></div>
+      </div>
+      <p style="margin-top:16px">簡單說：以前我們寫文章是服務「搜尋的人」；現在要同時服務 👤 人類使用者 與 🤖 AI 助理。Skill 的價值，就是幫我們把 SEO、GEO、AEO 這些要求變成固定流程。</p>
+      <div class="quote">💬 網路上有很多號稱「SEO 全自動化、一鍵完成」的超完整 Skill 包，但 Ahrefs 和 SE Ranking 給了同一個忠告：對多數團隊而言，<b>4～6 個 skill 就夠了</b>。太多反而會規則打架、QA 變複雜、流程變慢。</div>
+    </section>
+
+    <section id="ep2-s2">
+      <h2 class="sec"><span class="bar"></span>🧭 一套符合我們產線的 6 個 Skill 方向</h2>
+      <p class="sec-sub">剛好對應 PM 給關鍵字後，編輯會經歷的每一步。</p>
+      <div class="flow">
+        <span class="step">1 用戶需求分析</span><span class="arr">→</span>
+        <span class="step">2 架構</span><span class="arr">→</span>
+        <span class="step">3 產文章</span><span class="arr">→</span>
+        <span class="step">4 去 AI 感</span><span class="arr">→</span>
+        <span class="step">5 E-E-A-T 把關</span><span class="arr">→</span>
+        <span class="step">6 GEO 優化</span>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-1">
+        <div class="sh"><div class="num">1</div><h3>產用戶需求分析：搜尋意圖 Skill</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>PM 給了關鍵字，但要自己把「使用者到底想知道什麼、卡在哪、有什麼疑慮」拆清楚，很花時間又容易漏。</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>把關鍵字丟給它，先整理主要搜尋目的、使用者痛點、常見疑問、競品沒回答的資訊缺口，直接變成後面架構的素材。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>把你平常「拆一個關鍵字會問自己的那幾件事」寫成固定清單（主要意圖、各階段疑問、常見誤解、對手沒答到的），讓 AI 每次固定幫你跑一次。</p>
+        </div>
+        <a class="reflink" href="https://infranodus.com/skills/seo" target="_blank" rel="noopener"><span class="dot">▸</span>Search Intent &amp; Content Gap Analysis skill<span class="site">InfraNodus</span></a>
+        <div class="tip">📌 這一步做扎實，後面架構和文章都會又快又準。</div>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-2">
+        <div class="sh"><div class="num">2</div><h3>產架構：內容規劃 Skill</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>拿到關鍵字和使用者需求後，最考驗編輯功力的就是「排出好的文章架構」。好的架構不只是把 SERP 的 H2 全整理起來，而是要同時符合搜尋意圖、解決使用者問題、資訊順序合理，又不漏掉重要疑慮。常常排到一半才發現前面少拆一個需求，後面又要重調。</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>把「關鍵字」＋前一步的「使用者需求分析」丟給它，先產出一份完整內容簡報：H2／H3 架構建議、每段要回答的問題、建議內容深度與字數比例、可補充的內部連結方向，等於先幫你把骨架搭起來。拿到初版後，再依 SEO 經驗調整順序、補角度，速度快很多。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>把每個編輯排架構時默默在檢查的判斷標準寫成規則：</p>
+          <ul>
+            <li>這篇有沒有完整回答搜尋意圖？</li>
+            <li>使用者常見問題有沒有涵蓋？</li>
+            <li>段落順序是否符合使用者理解流程？</li>
+            <li>有沒有補足競品沒回答的資訊？</li>
+          </ul>
+        </div>
+        <a class="reflink" href="https://seranking.com/claude-seo-skills.html" target="_blank" rel="noopener"><span class="dot">▸</span>SEO Skills for Claude（Content briefs）<span class="site">SE Ranking</span></a>
+        <div class="tip">📌 有一份符合邏輯的架構底稿可以修改，永遠比盯著空白文件想半天有效率。</div>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-3">
+        <div class="sh"><div class="num">3</div><h3>產文章：初稿 Skill</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>Brief、H2、H3 都整理好了，但真正開始寫第一段還是會卡：這段怎麼展開？資訊順序怎麼排比較順？怎麼整理成符合讀者閱讀習慣的內容？</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>把前面的 Content Brief 丟進去，AI 可以協助完成第一版初稿、各段落內容延伸、標題與開頭變化、資料補充與引用提醒。重點不是取代編輯，而是把它定位成「第一輪內容助手」，先把空白文件填滿；後續資料正確性、品牌語氣、專業判斷仍由編輯把關。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>把寫稿時最重要的規則直接寫進 Skill：</p>
+          <ul>
+            <li>品牌語氣與寫作風格</li>
+            <li>每個段落必須扣回 H2 主題</li>
+            <li>需要數據或研究佐證處，自動標記「需查證」</li>
+            <li>不允許自行編造資料或引用不存在的來源</li>
+          </ul>
+        </div>
+        <a class="reflink" href="https://github.com/aaron-he-zhu/seo-geo-claude-skills/blob/main/build/seo-content-writer/SKILL.md" target="_blank" rel="noopener"><span class="dot">▸</span>seo-content-writer skill<span class="site">GitHub / aaron-he-zhu</span></a>
+        <div class="tip">📌 記住：Skill 產的是「初稿」，SEO 編輯仍然是最後的品質把關者。</div>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-4">
+        <div class="sh"><div class="num">4</div><h3>修文章第一關：幫文章洗掉 AI 味 Skill</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>AI 產文容易有明顯生成感，像每篇都愛用「隨著現代人生活節奏加快…」「不僅如此，更重要的是…」。內容雖然通順，但讀多了會讓人覺得「這是不是 AI 寫的？」</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>從用詞、句型、段落節奏、開頭方式等層面重新調整，讓內容更接近真人編輯撰寫。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>先整理一份自己的「AI 黑名單」：常見 AI 套語、太整齊的句型、每段固定相同開頭、過度總結式結尾、空泛形容詞堆疊等。同時設一條紅線：<b>只調整文字風格，不修改事實、不改動專有名詞、不改變原本資訊意思。</b></p>
+        </div>
+        <a class="reflink" href="https://github.com/timolabs-ai/claude-humanize-skill" target="_blank" rel="noopener"><span class="dot">▸</span>claude-humanize-skill（五層去 AI 腔）<span class="site">GitHub / timolabs-ai</span></a>
+        <div class="tip">📌 這一步做完，後面的 E-E-A-T 審核會輕鬆很多，因為文章基礎品質已先提升。</div>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-5">
+        <div class="sh"><div class="num">5</div><h3>修文章第二關：把審稿標準固定下來（E-E-A-T QA）</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>以前 QA 很吃個人經驗。同一篇文章，A 編輯覺得資訊完整，B 編輯可能擔心缺數據來源、說法太武斷、缺專業依據。審稿標準沒被整理，每個人判斷就會不同。</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>把發稿前檢查流程固定化：是否有實際經驗或使用情境、是否展現專業資訊、是否有可信來源、資訊是否透明可靠；同時檢查 AI 味、贅字、被動語態、不通順句子、沒有來源的數據、事實正確性。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>把團隊原本的發稿 Checklist（例如 Trello 檢查清單、內部評分標準）搬進 Skill，要求 AI 逐項評分、標示問題位置、提供修改原因，讓審核從「靠經驗審稿」變成「固定標準檢查」。</p>
+        </div>
+        <a class="reflink" href="https://openclaws.substack.com/p/best-seo-claude-skills-6-skill-stack" target="_blank" rel="noopener"><span class="dot">▸</span>Best SEO Claude Skills: 6-Skill Stack That Cuts QA Time in Half<span class="site">Openclaws</span></a>
+      </div>
+
+      <div class="skillcard" id="ep2-s2-6">
+        <div class="sh"><div class="num">6</div><h3>讓文章被 AI 引用：GEO／AEO 優化 Skill ⭐（加分題）</h3></div>
+        <div class="qa">
+          <div class="q"><span class="i">🎯</span>解決什麼問題？</div>
+          <p>以前 SEO 主要關注排名，但現在多了一個問題：「文章排名很好，為什麼 AI 回答時沒引用？」GEO 的核心，就是讓內容不只被搜尋引擎理解，也更容易被生成式 AI 擷取與推薦。</p>
+          <div class="q"><span class="i">🤖</span>Skill 可以怎麼幫忙？</div>
+          <p>協助檢查文章是否具備 AI 容易引用的元素：是否有清楚定義句、是否有可引用資訊句、是否有 Q&amp;A 區塊、是否補充來源與更新日期等。</p>
+          <div class="q"><span class="i">🛠️</span>我們可以怎麼做自己的 Skill？</div>
+          <p>把「AI 愛引用的內容特徵」整理成體檢清單，讓 Skill 每篇檢查：哪些地方需補定義、哪些句子可整理成核心答案、缺少哪些 Q&amp;A、引用來源是否有日期與可信度，最後產出修改建議。</p>
+        </div>
+        <a class="reflink" href="https://github.com/Auriti-Labs/geo-optimizer-skill" target="_blank" rel="noopener"><span class="dot">▸</span>geo-optimizer-skill（AEO／GEO 開源工具包）<span class="site">GitHub / Auriti-Labs</span></a>
+        <div class="tip">📌 建議大家有空一定要動手玩一次！把依賴個人經驗、每天重複的流程，轉成 AI 能理解執行的 Skill，會明顯感覺效率提升。</div>
+      </div>
+    </section>
+
+    <section id="ep2-s3">
+      <h2 class="sec"><span class="bar"></span>🔑 最後整理：一套 Skill = 一條 SEO 內容產線</h2>
+      <p class="sec-sub">未來 SEO 編輯流程也許會變成這樣——每一段都有一個 Skill 幫你把「每次都要重講的規則」自動化。</p>
+      <div class="flow">
+        <span class="step">搜尋意圖 Skill</span><span class="arr">→</span>
+        <span class="step">架構 Skill</span><span class="arr">→</span>
+        <span class="step">產文章 Skill</span><span class="arr">→</span>
+        <span class="step">去 AI 味 Skill</span><span class="arr">→</span>
+        <span class="step">E-E-A-T Skill</span><span class="arr">→</span>
+        <span class="step">GEO Skill</span>
+      </div>
+      <p style="margin-top:16px">你不用再重貼 prompt，用平常講話的方式描述任務，它就能精準執行。<b>你的工作經驗，本身就是一套可以被 AI 執行的 SOP。</b></p>
+    </section>
+
+    <section id="ep2-s4">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://ahrefs.com/blog/claude-skills/" target="_blank" rel="noopener"><span class="dot">▸</span>Claude Skills for SEO and Marketing<span class="site">Ahrefs</span></a>
+        <a href="https://openclaws.substack.com/p/best-seo-claude-skills-6-skill-stack" target="_blank" rel="noopener"><span class="dot">▸</span>Best SEO Claude Skills: 6-Skill Stack That Cuts QA Time in Half<span class="site">Openclaws</span></a>
+        <a href="https://infranodus.com/skills/seo" target="_blank" rel="noopener"><span class="dot">▸</span>Search Intent &amp; Content Gap Analysis skill<span class="site">InfraNodus</span></a>
+        <a href="https://seranking.com/claude-seo-skills.html" target="_blank" rel="noopener"><span class="dot">▸</span>SEO Skills for Claude（Content briefs、intent）<span class="site">SE Ranking</span></a>
+        <a href="https://github.com/aaron-he-zhu/seo-geo-claude-skills/blob/main/build/seo-content-writer/SKILL.md" target="_blank" rel="noopener"><span class="dot">▸</span>seo-content-writer skill<span class="site">GitHub / aaron-he-zhu</span></a>
+        <a href="https://github.com/Yaroslavle/seo-content-writer-claude-skill" target="_blank" rel="noopener"><span class="dot">▸</span>seo-content-writer（JTBD＋E-E-A-T＋5 階段）<span class="site">GitHub / Yaroslavle</span></a>
+        <a href="https://github.com/timolabs-ai/claude-humanize-skill" target="_blank" rel="noopener"><span class="dot">▸</span>claude-humanize-skill（/humanize，五層去 AI 腔）<span class="site">GitHub / timolabs-ai</span></a>
+        <a href="https://github.com/sociilabs/claude-content-writer" target="_blank" rel="noopener"><span class="dot">▸</span>claude-content-writer（寫得像人）<span class="site">GitHub / sociilabs</span></a>
+        <a href="https://github.com/AgriciDaniel/claude-blog" target="_blank" rel="noopener"><span class="dot">▸</span>claude-blog（研究→大綱→草稿→引用查核）<span class="site">GitHub / Daniel Agrici</span></a>
+        <a href="https://github.com/Auriti-Labs/geo-optimizer-skill" target="_blank" rel="noopener"><span class="dot">▸</span>geo-optimizer-skill（AEO／GEO 開源工具包）<span class="site">GitHub / Auriti-Labs</span></a>
+        <a href="https://www.trevorlasn.com/blog/aeo-geo-vs-seo-google-ai-optimization" target="_blank" rel="noopener"><span class="dot">▸</span>AEO and GEO for AI Overviews, ChatGPT, Claude, Gemini, and Perplexity<span class="site">Trevor Lasn</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep2-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力</h2>
+      <p>說一個你「每天／每週都在重複做」的寫作小任務（例如：改錯字、抓 AI 感、查醫美法規…一個詞也可以 😆），再 Tag 下一位編輯接力。</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP3 ============ -->
+  <div class="episode" data-ep="3">
+    <div class="ephead">
+      <div class="epk">第三集</div>
+      <h2>ChatGPT、Claude、Gemini 怎麼選？3 工具適用情境全解析</h2>
+      <div class="date">🗓️ 8 月 10 日上架</div>
+    </div>
+
+    <div class="keyline">🗺️ 一句話抓大方向<br>ChatGPT 偏<b>研究與策略</b> · Claude 偏<b>寫作與精修</b> · Gemini 偏<b>查證與資料整理</b></div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep3-s1">3 個工具怎麼串？一個實戰組合</a></li>
+        <li><a href="#ep3-s2">一個一定要記得的觀念：這是「這一季的版本」</a></li>
+        <li><a href="#ep3-s3">對回我們產文</a></li>
+        <li><a href="#ep3-s4">補充：我自己的指令實測分享</a></li>
+        <li><a href="#ep3-s5">參考資料</a></li>
+        <li><a href="#ep3-relay">本週接力</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>3 家工具最近都有更新，這次就重新整理一次：到底什麼工作該找誰？</p>
+      <p>我們產文時常使用 ChatGPT、Claude、Gemini，但常常存疑，不確定：<b>「這個工作，到底該丟給哪一個？」</b>🤔</p>
+      <p>選對工具，可以少繞很多路；選錯工具，可能只是一直換 prompt、換問法，最後還是得重做。所以這集直接整理「3 種工具適合做什麼」，幫助大家可以快速判斷要找誰。</p>
+      <p>網路上有很多 AI 工具的功能比較表，但很難記憶，不妨先記上面那句：3 個工具現在其實都能搜尋、研究、寫作，只是從目前的實測來看，不同工作交給不同工具，通常比較省力。</p>
+      <div class="warn">⚠️ <b>一個提醒：</b>以下分工主要來自內部實測，再搭配 SEO／GEO 圈的觀察整理而成，屬於「本季版本」，然而 AI 更新非常快，所以還是建議大家每季或遇到重大改版時重新測一次。</div>
+    </div>
+
+    <div class="tabs" data-tabs="ep3">
+      <div class="tab on" data-t="1"><div class="n">1️⃣</div><div class="t">ChatGPT</div><div class="d">研究・策略・長文</div></div>
+      <div class="tab" data-t="2"><div class="n">2️⃣</div><div class="t">Claude</div><div class="d">產文・精修・Skill</div></div>
+      <div class="tab" data-t="3"><div class="n">3️⃣</div><div class="t">Gemini</div><div class="d">查證・整理・Google</div></div>
+    </div>
+
+    <div class="panel on" data-p="ep3-1">
+      <div class="plabel">研究、策略與長文協作</div>
+      <h3>先把問題研究清楚，再一起把事情做完</h3>
+      <p>適合它的工作：把「這件事到底怎麼做」研究清楚，並協作完成長文。</p>
+      <h4>常用功能</h4>
+      <ul>
+        <li><b>深度研究（Deep Research）：</b>適合找資料、查文獻、比較競品等需要多步驟研究的工作。它會搜尋多個來源、整理資料，最後產出附引用的研究報告。</li>
+        <li><b>專案（Projects）：</b>把同一客戶或主題的聊天、檔案與規則放在一起，適合長期 SEO 專案。</li>
+        <li><b>寫作區塊（Writing Blocks）：</b>適合文章、報告、Email 等長文的撰寫與反覆修改，可以邊看邊改。</li>
+        <li><b>Apps：</b>可以連接部分外部服務與資料，讓 AI 直接使用相關檔案或資訊。</li>
+      </ul>
+      <h4>對應我們的編輯情境</h4>
+      <ul>
+        <li>主題研究、找文獻、競品盤點 → <b>深度研究</b></li>
+        <li>TA、FABE、內容策略拆解 → <b>ChatGPT</b></li>
+        <li>長文初稿、逐段修改 → <b>寫作區塊</b></li>
+        <li>同一客戶有很多背景資料 → <b>專案 + Apps</b></li>
+      </ul>
+      <div class="tip"><b>一句定位：</b>想研究「這件事到底怎麼做」，可以先找 ChatGPT。</div>
+    </div>
+
+    <div class="panel" data-p="ep3-2">
+      <div class="plabel">產文、精修與把規則做成 Skill</div>
+      <h3>已經知道要寫什麼，接下來把內容寫好、修好</h3>
+      <p>適合它的工作：已經知道要寫什麼，把內容寫得更完整、更順。</p>
+      <h4>常用功能</h4>
+      <ul>
+        <li><b>技能（Skills）：</b>把常用的工作規則做成固定工具，例如文章檢查、格式整理、品牌語氣等，不用每次重新貼一大串 prompt。</li>
+        <li><b>專案（Projects）：</b>把特定客戶、主題的資料與指令集中管理。</li>
+        <li><b>Artifacts（成品面板）：</b>把文章、表格或其他產出整理成獨立成品，方便後續修改。</li>
+        <li><b>連接器／MCP：</b>可以依需求連接外部資料來源。</li>
+        <li><b>網頁搜尋（Web Search）：</b>Claude 也能上網查資料，並附上來源。</li>
+      </ul>
+      <h4>對應我們的編輯情境</h4>
+      <ul>
+        <li>把產線規則做成固定流程 → <b>Skills</b></li>
+        <li>產整篇文章、修改文章 → <b>Claude + Artifacts</b></li>
+        <li>補充文獻、檢查因果關係 → <b>Claude</b></li>
+        <li>處理客戶資料 → <b>Projects + 連接器／MCP</b></li>
+      </ul>
+      <p>例如我們現在已經有專門的<b>法規查核 Claude Skill</b>，就很適合把這種「每篇文章都會做、而且規則固定」的工作交給 AI。管理者會將 skill 提供給編輯們，編輯們只要參考內部 SOP，從對話中啟動 skill 即可使用～</p>
+      <div class="callout">📌 補充：Claude 也能上網查資料，並不是只能依靠訓練資料；只是從目前使用情境來看，它的強項仍比較偏向長文產出與修改。</div>
+      <div class="tip"><b>一句定位：</b>已經知道要寫什麼，想把內容寫得更完整、更順，可以找 Claude。</div>
+    </div>
+
+    <div class="panel" data-p="ep3-3">
+      <div class="plabel">連網查證、研究消化與 Google 生態整合</div>
+      <h3>手上已經有很多資料，想快速看懂、比對或查證</h3>
+      <p>適合它的工作：手上已經有很多資料，想快速看懂、比對或查證。</p>
+      <h4>常用功能</h4>
+      <ul>
+        <li><b>問問 Gemini（Gemini in Chrome）：</b>可以直接讀目前的 Chrome 分頁，幫你摘要網頁、比較多個分頁或整理 PDF，省掉複製貼上的時間。</li>
+        <li><b>深度研究（Deep Research）：</b>可以整理大量資料，也能加入自己的檔案當作研究來源。</li>
+        <li><b>Gems（自訂助手）：</b>可以建立固定用途的小助手，例如文章風格檢查、格式整理等。</li>
+        <li><b>Google 搜尋接地（Search grounding）：</b>可以搭配 Google 搜尋資料，適合需要最新資訊的問題。</li>
+      </ul>
+      <h4>對應我們的編輯情境</h4>
+      <ul>
+        <li>邊看網頁邊查資料 → <b>問問 Gemini</b></li>
+        <li>快速整理大量競品或研究資料 → <b>深度研究</b></li>
+        <li>做固定用途的小助手 → <b>Gems</b></li>
+        <li>想從 Google 搜尋角度重新檢查資訊 → <b>Gemini</b></li>
+      </ul>
+      <div class="callout">📌「問問 Gemini」對編輯來說滿方便：看到一篇很長的文章、PDF 或很多分頁，不用一直複製貼上，直接讓它幫你整理重點。不過要注意，AI 整理出來的數字和事實仍然要自己查核，尤其是要放進正式文章的內容。</div>
+      <div class="tip"><b>一句定位：</b>手上有一堆資料，想快速看懂、比對、查證，可以找 Gemini。</div>
+    </div>
+
+    <section id="ep3-s1">
+      <h2 class="sec"><span class="bar"></span>🔗 3 個工具怎麼串？一個實戰組合</h2>
+      <p class="sec-sub">如果今天要寫一篇需要文獻佐證的 YMYL 文章，其實不用 3 選 1，可以直接讓 3 個工具接力為你服務。</p>
+      <div class="flow">
+        <span class="step">ChatGPT 找</span><span class="arr">→</span>
+        <span class="step">Gemini 查</span><span class="arr">→</span>
+        <span class="step">Claude 寫</span>
+      </div>
+      <div class="skillcard" id="ep3-s1-1">
+        <div class="qa">
+          <div class="q"><span class="i">1️⃣</span>ChatGPT → 找資料</div>
+          <p>先用深度研究找相關研究、文獻與可信來源。</p>
+          <div class="q"><span class="i">2️⃣</span>Gemini → 看資料</div>
+          <p>把找到的資料丟給 Gemini，快速確認內容、整理重點，看看這份資料到底跟我們的文章有沒有關。</p>
+          <div class="q"><span class="i">3️⃣</span>Claude → 寫文章</div>
+          <p>把確認過的資料交給 Claude，補進文章、整理論述，再做一次內容與文字檢查。</p>
+        </div>
+        <p style="margin-top:10px">簡單講就是：<b>ChatGPT 找 → Gemini 查 → Claude 寫</b>。3 個工具一起用，有時候反而比「全部工作都丟給同一個 AI」更有效率。✅</p>
+        <div class="tip">📌 <b>GEO 也可以順便做這件事：</b>文章中的專家、研究與數字，都應該盡量找到原始出處。如果找不到來源，就不要硬塞進文章。因為 AI 能幫我們加快找資料的速度，但最後要不要引用、來源是否可信，還是要由編輯判斷。</div>
+      </div>
+    </section>
+
+    <section id="ep3-s2">
+      <h2 class="sec"><span class="bar"></span>⏳ 一個一定要記得的觀念：這是「這一季的版本」</h2>
+      <p class="sec-sub">AI 工具會一直更新。今天 Claude 最適合寫長文，可能過幾個月 ChatGPT 就追上來；今天 Gemini 很適合查資料，下一次更新後也可能完全不同。所以可以把工作分成 2 層：</p>
+      <div class="dircards" style="grid-template-columns:repeat(2,1fr)">
+        <div class="dcard"><div class="dh">工具層</div><p>哪個工具現在做哪一步最好 → <b>每季重新測</b>。</p></div>
+        <div class="dcard"><div class="dh">邏輯層</div><p>怎麼拆工作、怎麼判斷品質 → 這才是我們真正要學習掌握的<b>底層概念</b>。</p></div>
+      </div>
+      <p style="margin-top:16px">👉 所以這份分工請當成「本季版本」，不要把它當成永久答案。</p>
+    </section>
+
+    <section id="ep3-s3">
+      <h2 class="sec"><span class="bar"></span>🧭 對回我們產文</h2>
+      <p class="sec-sub">3 個工具可分工合作，但<b>事實查核、品牌語氣、法規用字，以及「這篇文章能不能交」的判斷，還是要留在人手上</b>。AI 負責加速，編輯負責做決定。</p>
+    </section>
+
+    <section id="ep3-s4">
+      <h2 class="sec"><span class="bar"></span>📎 補充：我自己的指令實測分享</h2>
+      <p class="sec-sub">這份文檔裡面有我實際用過的指令（可參考直接套用）與測試過程，我把實戰產文指令拆成<b>工具層（T1～T8 整套食譜）</b>與<b>邏輯層（L1～L8 精修調味料）</b>，附 3 模型指令適配比對，可照產文階段查表取用。</p>
+      <div class="srcs">
+        <a href="https://docs.google.com/document/d/1fRkLgKVlpI6uSw-k8vVAbWyOCgI688i_lDQIeDCAprY/edit?usp=sharing" target="_blank" rel="noopener"><span class="dot">▸</span>AI 指令集（Q2 輸出版）<span class="site">Google Docs</span></a>
+      </div>
+    </section>
+
+    <section id="ep3-s5">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcgroup">SEO／GEO 權威佐證</div>
+      <div class="srcs">
+        <a href="https://behindrankings.com/ai-seo-tools/" target="_blank" rel="noopener"><span class="dot">▸</span>Best AI SEO Tools in 2026（三大模型使用規模與適用建議、GEO 先顧 ChatGPT 與 AI Overviews）<span class="site">Behind Rankings</span></a>
+        <a href="https://www.clickrank.ai/gemini-for-seo/" target="_blank" rel="noopener"><span class="dot">▸</span>Gemini for SEO: Ultimate Guide to Ranking in 2026<span class="site">ClickRank</span></a>
+        <a href="https://www.zeroclickproject.com/resources/guides/gemini-website-seo-aio-geo-analysis-prompts-2026" target="_blank" rel="noopener"><span class="dot">▸</span>How to Use Gemini for Website SEO and AIO/GEO Analysis<span class="site">Zero Click Project</span></a>
+        <a href="https://www.yotpo.com/blog/chatgpt-seo-geo-tips/" target="_blank" rel="noopener"><span class="dot">▸</span>ChatGPT SEO &amp; GEO 2026: 12 Tips To Get Cited<span class="site">Yotpo</span></a>
+      </div>
+      <div class="srcgroup">3 家最新功能說明</div>
+      <div class="srcs">
+        <a href="https://openai.com/index/introducing-deep-research/" target="_blank" rel="noopener"><span class="dot">▸</span>Introducing deep research（多步驟研究、可限定可信站與串接 MCP）<span class="site">OpenAI 官方</span></a>
+        <a href="https://suprmind.ai/hub/chatgpt/features/" target="_blank" rel="noopener"><span class="dot">▸</span>ChatGPT Features 2026：Projects、Agent、Canvas 等<span class="site">Suprmind</span></a>
+        <a href="https://suprmind.ai/hub/claude/features/" target="_blank" rel="noopener"><span class="dot">▸</span>Claude Features 2026：Projects、Artifacts、Skills、MCP<span class="site">Suprmind</span></a>
+        <a href="https://freshvanroot.com/blog/google-gemini-review/" target="_blank" rel="noopener"><span class="dot">▸</span>Mastering Google Gemini：Gems、Canvas、Deep Research<span class="site">Fresh van Root</span></a>
+        <a href="https://gemini.google/release-notes/" target="_blank" rel="noopener"><span class="dot">▸</span>Gemini Apps 官方更新說明<span class="site">Google</span></a>
+        <a href="https://claude.com/blog/cowork-web-mobile" target="_blank" rel="noopener"><span class="dot">▸</span>Claude Cowork is coming to mobile and web<span class="site">Anthropic 官方</span></a>
+        <a href="https://openai.com/zh-Hant/index/chatgpt-for-your-most-ambitious-work/" target="_blank" rel="noopener"><span class="dot">▸</span>ChatGPT 現可與你搭檔完成最具企圖心的工作（內建 Codex）<span class="site">OpenAI 官方</span></a>
+        <a href="https://blog.google/intl/zh-tw/products/android-chrome-play/gemini-in-chrome/" target="_blank" rel="noopener"><span class="dot">▸</span>「問問 Gemini」在台推出說明<span class="site">Google 官方部落格</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep3-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力</h2>
+      <p>分享一個你最愛用的平台 + 一個具體好用的指令（可以直接把 prompt 貼過來），說說它幫你解決了什麼、效果如何，再 Tag 下一位編輯接力！🔥😆</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP4 ============ -->
+  <div class="episode" data-ep="4">
+    <div class="ephead">
+      <div class="epk">第四集</div>
+      <h2>跟 AI 一起寫 SEO 文章，最容易踩到的 11 個誤會</h2>
+      <div class="date">🗓️ 8 月 31 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這一集<br>AI 可以<b>加速</b>，但編輯要知道<b>哪些地方不能放手</b>。</div>
+
+    <div class="src-note" style="margin-top:18px">本集主要整理自 <b>Google Search Central</b>、<b>Search Engine Journal</b>、<b>Backlinko</b>、<b>METR</b>、<b>Microsoft / Salesforce 多輪對話研究</b>，以及 AI 引用幻覺相關研究。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep4-s1">用產文流程來看：3 關、11 個誤會</a></li>
+        <li><a href="#ep4-s2">11 個誤會，一關一關看</a>
+          <ul>
+            <li><a href="#ep4-s2-1">1. 誤會：少給一份資料，它應該會跟我說吧</a></li>
+            <li><a href="#ep4-s2-2">2. 誤會：Skill 會抓 SERP，所以 SERP 就不用管了</a></li>
+            <li><a href="#ep4-s2-3">3. 誤會：PDF、截圖丟給它，裡面的數字它會讀對</a></li>
+            <li><a href="#ep4-s2-4">4. 誤會：它有附來源，資料就可以直接用</a></li>
+            <li><a href="#ep4-s2-5">5. 誤會：指令寫越長、角色扮演越專業，答案就越準</a></li>
+            <li><a href="#ep4-s2-6">6. 誤會：叫它「不要有 AI 味」，它就會自然</a></li>
+            <li><a href="#ep4-s2-7">7. 誤會：同一個對話開越久，它越懂我</a></li>
+            <li><a href="#ep4-s2-8">8. 誤會：工具越多越好，每個都開著比較保險</a></li>
+            <li><a href="#ep4-s2-9">9. 誤會：請它自己檢查一遍，就等於 QA 完成</a></li>
+            <li><a href="#ep4-s2-10">10. 誤會：把破折號刪掉、套語換掉，AI 味就洗乾淨了</a></li>
+            <li><a href="#ep4-s2-11">11. 誤會：感覺變快了，就是真的變快了</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep4-s3">編輯自我檢查表</a></li>
+        <li><a href="#ep4-s4">最後整理</a></li>
+        <li><a href="#ep4-s5">參考資料</a></li>
+        <li><a href="#ep4-relay">本週接力</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>真的開始用 AI 協作產文一陣子之後，不少編輯都會遇到這樣的問題：<b>工具都用了，為什麼稿子還是要改很久？</b></p>
+      <p>很多時候，問題不在 AI 不夠強，而是我們對 AI 有一些太自然、太順手的期待。像是：</p>
+      <ul>
+        <li>少給一份資料，以為它會提醒你。</li>
+        <li>叫它「不要有 AI 味」，以為它就會自動變自然。</li>
+        <li>讓它附來源，以為那就代表查證完成。</li>
+        <li>同一段文字重生十幾次，以為下一版一定會更好。</li>
+      </ul>
+      <p>這些誤會看起來都很小，但它們最會偷時間。被偷掉的往往不只幾分鐘，還有編輯最重要的判斷力。</p>
+      <div class="quote">先講結論：這 11 個誤會背後其實是同一件事。<b>AI 很會把東西「做出來」，但它不一定知道哪裡需要停下來讓人判斷。</b>編輯的工作，就是把這些缺口抓出來。</div>
+    </div>
+
+    <section id="ep4-s1">
+      <h2 class="sec"><span class="bar"></span>🧭 用產文流程來看：3 關、11 個誤會</h2>
+      <p class="sec-sub">這一集用我們平常產文的流程，把 11 個常見誤會拆開來看。</p>
+      <div class="flow">
+        <span class="step">🗂️ 第一關 · 給資料</span><span class="arr">→</span>
+        <span class="step">💬 第二關 · 來回改</span><span class="arr">→</span>
+        <span class="step">✅ 第三關 · 交稿前</span>
+      </div>
+      <div class="tblwrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th>哪一關</th><th>你在做什麼</th><th>對應常見誤會</th></tr></thead>
+          <tbody>
+            <tr><th>🗂️ 第一關 · 給資料</th><td>備資料、丟文件、查 SERP、核來源</td><td>1〜4</td></tr>
+            <tr><th>💬 第二關 · 來回改</th><td>下指令、修稿、換工具、重開對話</td><td>5〜8</td></tr>
+            <tr><th>✅ 第三關 · 交稿前</th><td>去 AI 味、查證、QA、確認能不能交</td><td>9〜11</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep4-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 11 個誤會，一關一關看</h2>
+      <p class="sec-sub">點下方三個關卡切換，各自對應該階段最容易踩到的誤會。</p>
+
+      <div class="tabs" data-tabs="ep4">
+        <div class="tab on" data-t="1"><div class="n">🗂️</div><div class="t">第一關 · 給資料</div><div class="d">誤會 1〜4</div></div>
+        <div class="tab" data-t="2"><div class="n">💬</div><div class="t">第二關 · 來回改</div><div class="d">誤會 5〜8</div></div>
+        <div class="tab" data-t="3"><div class="n">✅</div><div class="t">第三關 · 交稿前</div><div class="d">誤會 9〜11</div></div>
+      </div>
+
+      <div class="panel plain on" data-p="ep4-1">
+      <h2 class="sec" style="margin-top:26px"><span class="bar"></span>🗂️ 第一關：給資料的時候</h2>
+      <p class="sec-sub">誤會 1〜4：資料還沒到齊，稿子的命運其實就已經決定了一半。</p>
+
+      <div class="skillcard" id="ep4-s2-1">
+        <div class="sh"><div class="num">1</div><h3>誤會：少給一份資料，它應該會跟我說吧</h3></div>
+        <div class="qa">
+          <p>通常不會。AI 很少因為資料不足就停下來說「我不能做」，更常見的是先自己補一個假設，然後沿著那個假設繼續寫。</p>
+          <p>SEO 文章尤其明顯。少了 <b>PM 關鍵字分析</b>，搜尋意圖可能歪；少了 <b>客戶訪談表</b>，CTA、產品定位、不能提的眉角都可能被它自己補完。</p>
+          <p>以 welly-needfirst-writer 為例，它只吃 2 份核心輸入：PM 關鍵字分析＋客戶訪談表。輸入越少，每一份資料的權重就越高。Google Doc 權限沒開，也等於沒給。</p>
+          <div class="q"><span class="i">💬</span>如果擔心資料缺漏，可以嘗試補這句</div>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>請列出你在這次分析裡做了哪些假設，並標註依據。沒有明確資料佐證的地方，請標成「需編輯確認」。</div>
+        <div class="takeaway"><span>📌</span><span>它沒問你，不代表資料夠了，可能只是已經自己猜完了，還是需要編輯再確認。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-2">
+        <div class="sh"><div class="num">2</div><h3>誤會：Skill 會抓 SERP，所以 SERP 就不用管了</h3></div>
+        <div class="qa">
+          <p>Skill 會抓 SERP 是好事。但編輯真正要看的重點在於：<b>它有沒有說清楚查到哪裡</b>，而不只是它有沒有查。</p>
+          <p><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google 2026 年 generative AI Search 指南</a>提到，AI Overviews 和 AI Mode 仍奠基在核心搜尋排名與品質系統上。SEO 沒消失，但搜尋結果的組合方式更複雜。</p>
+          <p>welly-needfirst-writer 的 Step 1 會抓台灣 SERP，目標是前 15 篇可讀資訊型頁面。產品頁、403 被擋頁會跳過，再往下補足。所以我們拿到分析時，可以先看 3 件事：</p>
+          <ul>
+            <li>有沒有寫跳過幾筆、實際分析幾篇；</li>
+            <li>每一筆來源有沒有完整網址；</li>
+            <li>架構是不是照 PM 關鍵字分析，而不是 AI 自己編。</li>
+          </ul>
+        </div>
+        <div class="takeaway"><span>📌</span><span>SERP 有抓不等於抓對，先看它有沒有誠實交代取樣過程。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-3">
+        <div class="sh"><div class="num">3</div><h3>誤會：PDF、截圖丟給它，裡面的數字它會讀對</h3></div>
+        <div class="qa">
+          <p>AI 讀 PDF、截圖、掃描檔、表格時，最可怕的狀況往往是<b>只錯一個數字</b>，而非整段讀錯。例如報告裡是 38,000,000，它讀成 88,000,000，句子還是讀起來很正常。文件擷取和 PDF 表格研究都提醒過類似風險，例如 <a href="https://medium.com/@martia_es/dont-use-llms-as-ocr-lessons-learned-from-extracting-complex-documents-db2d1fafcdfb" target="_blank" rel="noopener">Don't Use LLMs as OCR</a> 和 <a href="https://arxiv.org/abs/2603.18652" target="_blank" rel="noopener">Semantic Evaluation of PDF Table Extraction</a>。</p>
+          <p>要特別小心這些內容：</p>
+          <ul>
+            <li>📄 掃描 PDF</li>
+            <li>📊 圖片格式表格</li>
+            <li>🔢 跨頁表格</li>
+            <li>💰 數字、比例、年份、金額</li>
+          </ul>
+          <div class="q"><span class="i">💬</span>如果擔心的話也可直接問</div>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>請列出你從這份文件讀到的所有數值、單位與頁碼。只列數值，不要先摘要。</div>
+        <div class="takeaway"><span>📌</span><span>檔案讀得進去，不代表數字讀得對。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-4">
+        <div class="sh"><div class="num">4</div><h3>誤會：它有附來源，資料就可以直接用</h3></div>
+        <div class="qa">
+          <p>AI 附來源，不等於它真的查過來源。它可能把真網址搭配錯內容，也可能把不存在的論文、報告、作者寫得像真的一樣。<a href="https://pubmed.ncbi.nlm.nih.gov/42107362/" target="_blank" rel="noopener">2026 年《Lancet》相關稽核</a>指出，PubMed 收錄論文中的捏造引用比例，比 2023 年明顯上升。另一份 <a href="https://doi.org/10.48550/arXiv.2605.07723" target="_blank" rel="noopener">LLM hallucinations in the wild</a> 也估算 2025 年可能已有大量不存在的引用混入學術文獻。</p>
+          <p>welly-needfirst-writer 的來源紀律也寫得很硬：</p>
+          <ul>
+            <li>GPT 自帶連結不直接採用；</li>
+            <li>AI 給的連結只當找來源線索；</li>
+            <li>excerpt 必須從原頁逐字複製；</li>
+            <li>不用搜尋摘要當逐字引用。</li>
+          </ul>
+          <p>特別是醫療、保健、法律、金融這些 YMYL 題材，找不到原始出處就整段刪掉。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>AI 給的來源是線索，不是證明。</span></div>
+      </div>
+      </div>
+
+      <div class="panel plain" data-p="ep4-2">
+      <h2 class="sec" style="margin-top:26px"><span class="bar"></span>💬 第二關：來回改稿的時候</h2>
+      <p class="sec-sub">誤會 5〜8：最會偷時間的一關，因為每一次重生都感覺「快好了」。</p>
+
+      <div class="skillcard" id="ep4-s2-5">
+        <div class="sh"><div class="num">5</div><h3>誤會：指令寫越長、角色扮演越專業，答案就越準</h3></div>
+        <div class="qa">
+          <p>「你是一位 10 年經驗的資深 SEO 專家」不是完全沒用，但要看任務。調語氣、換角度、模擬讀者時有幫助；但要事實正確、分類準確、引用可靠時，角色設定不能取代資料和限制條件。</p>
+          <p><a href="https://www.searchenginejournal.com/research-you-are-an-expert-prompts-can-damage-factual-accuracy/570397/" target="_blank" rel="noopener">Search Engine Journal 整理過相關研究</a>：角色 prompt 可能改變語氣，但不一定提升 factual accuracy。有些測試裡，越長的專家設定反而讓準確率下降。</p>
+          <p>所以與其說「你是一位資深 SEO 專家，請幫我寫一篇專業文章。」不如調整成更好的寫法：</p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>目標關鍵字是 X。搜尋意圖是 Y。這篇要回答 A、B、C。每個 H2 開頭兩句先回答標題。沒有來源的數字請標「需查證」。</div>
+        <div class="takeaway"><span>📌</span><span>角色設定可以調語氣，但不能幫你補查證。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-6">
+        <div class="sh"><div class="num">6</div><h3>誤會：叫它「不要有 AI 味」，它就會自然</h3></div>
+        <div class="qa">
+          <p>「不要有 AI 味」太抽象。AI 會知道你不喜歡現在的文字，但不一定知道你要什麼。結果常常只是換掉「此外、值得注意的是、總而言之」，內容還是一樣空。</p>
+          <p><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic 的 prompt engineering 指引</a>也提醒：與其只寫禁止事項，更有效的是把行為、格式、限制講清楚。簡單來說，就是把「不要」翻成正面規則：</p>
+          <ul>
+            <li><b>不要有 AI 味</b> → 每段開頭句型不要重複，刪掉空泛形容詞。</li>
+            <li><b>不要離題</b> → 每段最後一句扣回 H2 的問題。</li>
+            <li><b>不要編資料</b> → 只能用我提供的資料，超出範圍標「需補資料」。</li>
+            <li><b>不要太空泛</b> → 每個建議補一個例子、條件或反例。</li>
+          </ul>
+        </div>
+        <div class="takeaway"><span>📌</span><span>寫稿時少說不要什麼，多說要長成什麼樣。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-7">
+        <div class="sh"><div class="num">7</div><h3>誤會：同一個對話開越久，它越懂我</h3></div>
+        <div class="qa">
+          <p>我們都遇過：一開始寫得還不錯，越修越奇怪。這不一定是它忘記，比較可能是它在前幾輪做了錯誤假設，後面一路沿用。微軟與 Salesforce 的 <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener">LLMs Get Lost in Multi-Turn Conversation</a> 研究觀察到，在測試設定裡，多輪分段給指令的表現明顯低於一次給完整需求。多輪對話本身沒問題，只是長對話容易累積偏差，要多留意。</p>
+          <p>welly-needfirst-writer 的四步工作流剛好可以當切點：</p>
+        </div>
+        <div class="flow" style="margin-top:4px">
+          <span class="step">Step 1 研究分析</span><span class="arr">→</span>
+          <span class="step">Step 2 架構確認</span><span class="arr">→</span>
+          <span class="step">Step 3 產出 prompt</span><span class="arr">→</span>
+          <span class="step">Step 4 最終 QC</span>
+        </div>
+        <div class="tip">換對話時，注意不要貼整串紀錄，貼定案結論就好：關鍵字、H2 架構、讀者、這輪任務、不能動的地方。</div>
+        <div class="takeaway"><span>📌</span><span>長對話不一定更懂你，有時只是更會延續前面的誤會。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-8">
+        <div class="sh"><div class="num">8</div><h3>誤會：工具越多越好，每個都開著比較保險</h3></div>
+        <div class="qa">
+          <p>AI 工具很多，很容易讓人覺得「我是不是也該全部都用」。但對編輯流程來說，工具越多不一定越快。因為每換一個工具，就要重講一次背景：這篇寫給誰、品牌語氣是什麼、哪些資料能用、哪些不能提、搜尋意圖是什麼。</p>
+          <p>真正的成本不只有訂閱費而已，還要看重新切換工具的時間成本。比較實際的做法，是把工具固定成少數角色：一個用來發想和整理問題，一個用來查資料和交叉確認，另一個可用作寫初稿或修語氣，需要時再加格式、表格或圖片工具。</p>
+          <div class="q"><span class="i">💬</span>想加新工具前，可以先問自己</div>
+          <p>它取代了誰？還是只是多一個地方要重講背景？</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>工具多不一定比較完整，流程穩才會真的省時間。</span></div>
+      </div>
+      </div>
+
+      <div class="panel plain" data-p="ep4-3">
+      <h2 class="sec" style="margin-top:26px"><span class="bar"></span>✅ 第三關：交稿前</h2>
+      <p class="sec-sub">誤會 9〜11：最後一關該問的是「證據在哪」，不用停在「好不好」。</p>
+
+      <div class="skillcard" id="ep4-s2-9">
+        <div class="sh"><div class="num">9</div><h3>誤會：請它自己檢查一遍，就等於 QA 完成</h3></div>
+        <div class="qa">
+          <p>「幫我檢查一下有沒有問題」通常問不出真正的問題。AI 很會給你一份看起來完整的結論，例如「架構清楚、語氣自然、資料充足」，但你還是只能選擇信或不信。</p>
+          <p>比較好的問法是讓它列證據：</p>
+          <ul>
+            <li><b>幫我檢查</b> → 逐段列出所有數字，標註來源和原文位置。</li>
+            <li><b>這篇 E-E-A-T 夠嗎</b> → 貼出所有第一手經驗句，沒有就回答沒有。</li>
+            <li><b>來源可靠嗎</b> → 列出每個來源佐證哪一句話，找不到就標出來。</li>
+          </ul>
+          <p>welly-needfirst-writer 的 preflight、final_check、factcheck_gate、cite_verify 很適合抓結構、H 層級、來源格式。但 gate 全過，不代表內容角度、客戶語氣、來源支撐力都沒問題，還是需要編輯來判斷。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>不要問它好不好，要它把證據攤出來。gate 是底線，不是終點。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-10">
+        <div class="sh"><div class="num">10</div><h3>誤會：把破折號刪掉、套語換掉，AI 味就洗乾淨了</h3></div>
+        <div class="qa">
+          <p>去 AI 味不是文字表面的事。刪掉「此外」、「值得注意的是」、「總而言之」，可以少一點模板感，但如果文章沒有自己的觀點、實務經驗、具體例子，它還是會讀起來很空。</p>
+          <p>那麼怎樣才是有「人味」的文章呢？以下可供參考：</p>
+          <ul>
+            <li><b>有明確立場：</b>不是只整理大家都知道的資訊。</li>
+            <li><b>有第一手經驗：</b>有實際操作後才知道的細節。</li>
+            <li><b>有具體案例：</b>能講出條件、限制和例外。</li>
+            <li><b>有清楚來源：</b>可以回查，不是看起來像引用。</li>
+            <li><b>有作者或審稿者：</b>有人為內容負責。</li>
+          </ul>
+          <p>這也和 Google 的 <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener">People-first content 指南</a>接近，跟我們常講的「EEAT」其實是一件事。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>AI 味不是幾個詞造成的，是文章沒有自己的東西。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep4-s2-11">
+        <div class="sh"><div class="num">11</div><h3>誤會：感覺變快了，就是真的變快了</h3></div>
+        <div class="qa">
+          <p>AI 很容易讓人覺得自己變快，因為它回很快、選項很多、每次都像有進度。但「一直有產出」不等於「真的往交稿前進」。<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR 2025 年工程師 productivity 實驗</a>發現，資深開源工程師使用 AI 後實際花的時間變長，但主觀上覺得自己變快。雖然不能直接推論到所有 SEO 或編輯工作，但提醒我們：主觀感覺不可靠。</p>
+          <p>產文時最容易浪費時間的地方：</p>
+          <ul>
+            <li>前言開場白重生 12 次，其實第 2 版就能用了；</li>
+            <li>花 40 分鐘跟 AI 討論一個小段落，那段最後被刪掉；</li>
+            <li>一直換 prompt，但真正問題是資料沒給齊，或該重開對話；</li>
+            <li>一直換工具，但每個工具都要重新交代背景。</li>
+          </ul>
+          <div class="q"><span class="i">🛠️</span>那我們可以怎麼做？</div>
+          <ul>
+            <li><b>設時間上限。</b>每個階段先設好（例如架構 20 分鐘、初稿 30 分鐘），時間到就往下走，回頭再修。</li>
+            <li><b>同一段最多重生 3 次。</b>如果 3 次還不能用，代表問題可能不是「再問一次」能解決的，也許需要回去補資料或改架構。</li>
+            <li><b>實際記一次工時。</b>挑一篇文章，把每個階段花的時間記下來。你會發現時間去哪裡了，跟你以為的不太一樣。</li>
+          </ul>
+        </div>
+        <div class="takeaway"><span>📌</span><span>「感覺很順」不是效率指標，記下來的時間才能反映效率。</span></div>
+      </div>
+      </div>
+    </section>
+
+    <section id="ep4-s3">
+      <h2 class="sec"><span class="bar"></span>🧾 編輯自我檢查表</h2>
+      <p class="sec-sub">以下清單可以幫你快速自查（點一下打勾）。</p>
+      <div class="skillbox">
+        <div class="checkgroup">🗂️ 給資料的時候（第 1〜4 則）</div>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">使用產文 skill 時，2 份輸入（關鍵字分析、客戶訪談表）都到齊，而且權限都開好了嗎？</span></li>
+          <li><span class="box"></span><span class="lbl">缺的那份，我有沒有明講「這份沒有」＋怎麼處理？（沉默 → 它自己假設）</span></li>
+          <li><span class="box"></span><span class="lbl">客戶眉角它抽不到的部分，我有沒有記得補？（它不會追著你要）</span></li>
+          <li><span class="box"></span><span class="lbl">拿到 Step 1 分析時，如果有看不懂的地方，我有沒有問「這一項的依據是哪一份輸入」？</span></li>
+          <li><span class="box"></span><span class="lbl">需要的話，有沒有叫它把假設攤開來列？</span></li>
+          <li><span class="box"></span><span class="lbl">Step 1 的需求分析裡，有沒有出現「跳過 M 筆」那一行？（沒有 → 退回補）</span></li>
+          <li><span class="box"></span><span class="lbl">每一筆 SERP 來源都附完整網址了嗎？（只有站名 → 退回補）</span></li>
+          <li><span class="box"></span><span class="lbl">跳過清單裡有沒有大站（內容完整、值得參考的 SERP）？（有的話值得自己開來看一眼）</span></li>
+          <li><span class="box"></span><span class="lbl">這個分段是照 PM 關鍵字分析（含留言、縮排）來的，還是它自己編的？</span></li>
+          <li><span class="box"></span><span class="lbl">PDF、掃描檔裡的數字，我有沒有回原檔核對？（不是核對 AI 的摘要）</span></li>
+        </ul>
+
+        <div class="checkgroup">💬 來回改稿的時候（第 5〜8 則）</div>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">我是否常用「不要 XX」跟 AI 對話，有沒有翻譯成「要寫成什麼樣」？</span></li>
+          <li><span class="box"></span><span class="lbl">同一件事講第三次它還是做錯了嗎？（是的話 → 可考慮開新對話重講一次）</span></li>
+          <li><span class="box"></span><span class="lbl">這次用了幾個工具？超過 3 個的話，第 4 個取代了誰？</span></li>
+          <li><span class="box"></span><span class="lbl">有沒有設時間上限？同一段有沒有重生超過 3 次？</span></li>
+        </ul>
+
+        <div class="checkgroup">✅ 交稿之前（第 9〜11 則）</div>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">我有沒有把「請幫我檢查」改成「請逐項列出＋標位置」？</span></li>
+          <li><span class="box"></span><span class="lbl">每個數字、研究、專家說法，我都點進原始出處確認過那句話存在了嗎？</span></li>
+          <li><span class="box"></span><span class="lbl">有沒有哪筆來源「點不進去」或「點進去找不到那句」？（有 → 整段刪掉，不要改寫留著）</span></li>
+          <li><span class="box"></span><span class="lbl">這篇有具名作者和可查證的經歷嗎？</span></li>
+          <li><span class="box"></span><span class="lbl">這篇有沒有別人沒講過的觀點？</span></li>
+          <li><span class="box"></span><span class="lbl">這篇有沒有至少一段是「AI 產不出來」的內容？（我們的案例／客戶數據／編輯觀察）</span></li>
+          <li><span class="box"></span><span class="lbl">我現在糾結的這段，刪掉會影響這篇的核心價值嗎？（不會就別再修了）</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="ep4-s4">
+      <h2 class="sec"><span class="bar"></span>🔑 最後整理</h2>
+      <p class="sec-sub">這 11 個誤會放在一起看，其實都在提醒同一件事：<b>AI 看起來做得到，不代表它真的做對了。</b></p>
+      <div class="introlead" style="margin-top:16px">
+        <ul>
+          <li>它看起來收到資料，但可能少一份也不說。</li>
+          <li>它看起來抓了 SERP，但可能沒有交代取樣。</li>
+          <li>它看起來附了來源，但來源可能只是線索。</li>
+          <li>它看起來越聊越懂你，但可能只是越來越習慣前面的錯誤假設。</li>
+          <li>它看起來幫你檢查過了，但你還是要看證據。</li>
+        </ul>
+        <p style="margin-top:12px">所以 AI 不是不能用。剛好相反，它很值得用。只是我們要把分工想清楚：</p>
+      </div>
+      <div class="flow" style="margin-top:16px">
+        <span class="step">AI：加速整理・發想・改寫・列清單</span><span class="arr">＋</span>
+        <span class="step">編輯：判斷・查證・取捨・交付</span>
+      </div>
+      <div class="warn">✅ 只要這條線守住，AI 就不會只是讓我們產出更多文字，而是真的幫我們做出更好的內容。</div>
+    </section>
+
+    <section id="ep4-s5">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcgroup">內部流程依據（welly-needfirst-writer）</div>
+      <div class="srcs">
+        <span class="nolink"><span class="dot">▸</span>四步工作流：Step 1 研究分析、Step 2 架構確認、Step 3 產出 prompt、Step 4 最終 QC</span>
+        <span class="nolink"><span class="dot">▸</span>只吃兩份核心輸入：PM 關鍵字分析＋客戶訪談表，SERP 不用手動貼</span>
+        <span class="nolink"><span class="dot">▸</span>SERP 取樣規則：前 15 篇可讀資訊型頁面，產品頁和 403 被擋頁跳過並補足</span>
+        <span class="nolink"><span class="dot">▸</span>來源紀律：GPT 自帶連結不直接採用，excerpt 必須從原頁逐字複製</span>
+        <span class="nolink"><span class="dot">▸</span>gate 顧結構和來源格式，人工仍要判斷內容角度、來源是否支撐說法、客戶語氣是否正確</span>
+      </div>
+      <div class="srcgroup">外部資料</div>
+      <div class="srcs">
+        <a href="https://developers.google.com/search/blog/2023/02/google-search-and-ai-content" target="_blank" rel="noopener"><span class="dot">▸</span>Google Search's guidance about AI-generated content<span class="site">Google Search Central</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener"><span class="dot">▸</span>Creating helpful, reliable, people-first content<span class="site">Google Search Central</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener"><span class="dot">▸</span>Optimizing your website for generative AI features on Google Search<span class="site">Google Search Central</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/third-party-seo" target="_blank" rel="noopener"><span class="dot">▸</span>Third-party SEO tools and advice<span class="site">Google Search Central</span></a>
+        <a href="https://backlinko.com/ai-seo-myth-busting" target="_blank" rel="noopener"><span class="dot">▸</span>AI SEO Myths, Debunked<span class="site">Backlinko</span></a>
+        <a href="https://www.searchenginejournal.com/ai-content-alone-wont-fix-your-seo-rankings-heres-what-will/577380/" target="_blank" rel="noopener"><span class="dot">▸</span>AI Content Alone Won't Fix Your Search Visibility<span class="site">Search Engine Journal</span></a>
+        <a href="https://www.searchenginejournal.com/research-you-are-an-expert-prompts-can-damage-factual-accuracy/570397/" target="_blank" rel="noopener"><span class="dot">▸</span>Research Shows Where Persona Prompting Works And When It Backfires<span class="site">Search Engine Journal</span></a>
+        <a href="https://www.searchenginejournal.com/the-ai-detection-false-economy-fueling-fear-of-writing/584967/" target="_blank" rel="noopener"><span class="dot">▸</span>The AI Detection False Economy<span class="site">Search Engine Journal</span></a>
+        <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener"><span class="dot">▸</span>Prompt engineering overview<span class="site">Anthropic</span></a>
+        <a href="https://github.com/microsoft/lost_in_conversation" target="_blank" rel="noopener"><span class="dot">▸</span>LLMs Get Lost in Multi-Turn Conversation（程式碼與資料）<span class="site">Microsoft</span></a>
+        <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noopener"><span class="dot">▸</span>LLMs Get Lost in Multi-Turn Conversation<span class="site">arXiv</span></a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/42107362/" target="_blank" rel="noopener"><span class="dot">▸</span>Fabricated citations: an audit across 2.5 million biomedical papers<span class="site">PubMed</span></a>
+        <a href="https://doi.org/10.48550/arXiv.2605.07723" target="_blank" rel="noopener"><span class="dot">▸</span>LLM hallucinations in the wild: Large-scale evidence from non-existent citations<span class="site">arXiv</span></a>
+        <a href="https://medium.com/@martia_es/dont-use-llms-as-ocr-lessons-learned-from-extracting-complex-documents-db2d1fafcdfb" target="_blank" rel="noopener"><span class="dot">▸</span>Don't Use LLMs as OCR<span class="site">Medium</span></a>
+        <a href="https://arxiv.org/abs/2603.18652" target="_blank" rel="noopener"><span class="dot">▸</span>Semantic Evaluation of PDF Table Extraction<span class="site">arXiv</span></a>
+        <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener"><span class="dot">▸</span>Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity<span class="site">METR</span></a>
+        <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener"><span class="dot">▸</span>We are Changing our Developer Productivity Experiment Design<span class="site">METR</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep4-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力</h2>
+      <p>說一個你曾經信過、後來發現不太對的 AI 使用習慣或內容（例如：以為同一個對話聊越久它越懂、錯信某個引用數據等 😆），幫大家少踩雷！一句話就好，再 Tag 下一位編輯接力！🔥 歡迎幫這集熱烈貼貼圖 🔥😆</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP5 ============ -->
+  <div class="episode" data-ep="5">
+    <div class="ephead">
+      <div class="epk">第五集</div>
+      <h2>Claude Tag 是什麼？SEO 編輯可以怎麼用、怎麼玩？</h2>
+      <div class="date">🗓️ 9 月 22 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住 Claude Tag<br>它是住在 Slack 裡、<b>會自己動</b>、<b>全隊共用</b>的 AI 同事。</div>
+
+    <div class="src-note" style="margin-top:18px">本集整理自 <b>Anthropic 官方 Webinar</b>（2026 年 7 月）與 <b>Claude Tag 官方文件</b>。公司這次測試期到 <b>10/1</b>，玩法會挑「這段時間、你自己就試得動」的。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep5-s1">Claude Tag 和 Cowork 差在哪？</a></li>
+        <li><a href="#ep5-s2">現在就能自己玩的四招（零設定，測試到 10/1）</a>
+          <ul>
+            <li><a href="#ep5-s2-1">1. 每週五提醒本週必辦</a></li>
+            <li><a href="#ep5-s2-2">2. 週二提醒首三篇客戶追蹤</a></li>
+            <li><a href="#ep5-s2-3">3. 讓 Claude 定期幫你追新知</a></li>
+            <li><a href="#ep5-s2-4">4. 職務代理小幫手</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep5-s3">接上工具後，它能幫的更多（團隊工作流的下一步）</a>
+          <ul>
+            <li><a href="#ep5-s3-1">1. 規則設定一次，全隊共用</a></li>
+            <li><a href="#ep5-s3-2">2. 它讀得到「連進頻道的東西」</a></li>
+            <li><a href="#ep5-s3-3">3. 它會自己動，還會留痕</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep5-s4">那要怎麼讓全隊都用同一套標準？認識 Plugin</a></li>
+        <li><a href="#ep5-s5">參考資料</a></li>
+        <li><a href="#ep5-relay">本週接力（測試期限定，到 10/1）</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>前幾集我們聊過 Claude Chat、Cowork、Code，也把固定編輯規則整理成 Skill，像 format-check、用字規範。</p>
+      <p>最近 Anthropic 推出 <b>Claude Tag</b>，可以直接在 Slack 裡 @Claude 交辦工作。這一集用最白話的方式，帶大家搞懂它是什麼、跟 Cowork 差在哪、怎麼運作怎麼用，以及可以怎麼玩。</p>
+      <div class="quote">💬 一句話：它是一個住在 Slack 頻道裡的 AI 同事，任何人都可以在頻道裡 @Claude 交辦工作。Anthropic 內部大約有 <b>65%</b> 的 pull requests 是由 @Claude 開啟的。</div>
+    </div>
+
+    <section id="ep5-s1">
+      <h2 class="sec"><span class="bar"></span>🆚 Claude Tag 和 Cowork 差在哪？</h2>
+      <p class="sec-sub">最直接的差別是「你在哪裡用它」：<b>Cowork 開在 Claude App 裡</b>（你自己的桌面工作區），<b>Claude Tag 則活在 Slack 裡</b>（你 @它、它就在對話串回你）。介面不同，帶出後面一連串差異。</p>
+      <p style="margin:0 0 8px">記規則、檢查一篇文章，這些 Cowork 就做得到。Claude Tag 多出來的是「團隊共用、會自己動、會留痕」，而且地盤在雲端。</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>面向</th><th>Cowork</th><th>Claude Tag</th></tr></thead>
+          <tbody>
+            <tr><th>在哪裡用</th><td>Claude App 裡（你的桌面工作區）</td><td>Slack 裡（@Claude 就在對話串回你）</td></tr>
+            <tr><th>誰啟動</th><td>你開它才做事</td><td>可設「定時工作」，它自己按時間動</td></tr>
+            <tr><th>留不留痕</th><td>對話在你這邊</td><td>交辦與結果留在共同頻道，可查、可接續</td></tr>
+            <tr><th>碰得到什麼</th><td>你電腦裡的本機檔（OKR 工具、工時工具那種）</td><td>雲端服務（Google Drive、Docs、Sheet、日曆）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep5-s2">
+      <h2 class="sec"><span class="bar"></span>🎮 現在就能自己玩的四招（零設定，測試到 10/1）</h2>
+      <p class="sec-sub">與其先研究一堆設定，不如先自己玩一次最快。先講兩件事，再開始玩。</p>
+      <div class="callout">🔸 Claude Tag 是在<b>頻道裡</b>運作的。想先自己試試看，不用等團隊一起，可以開一個只有你和 Claude 的頻道（把 @Claude 加進去），當成自己的練習場，隨便玩都行。<br>🔸 下面這些玩法都是<b>零設定、不用麻煩管理員外接</b>，自己貼一則就能跑（要讀你的 Google 文件、表、日曆才需要管理員先接，那屬進階，放在下一節）。</div>
+
+      <div class="skillcard" id="ep5-s2-1">
+        <div class="sh"><div class="num">1</div><h3>每週五提醒本週必辦</h3></div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 每週五早上 10 點（台北時間），貼一則提醒：本週送審前要完成的事（初步格式審核、用字檢查、Meta 確認、來源核對），請我逐項確認。</div>
+      </div>
+
+      <div class="skillcard" id="ep5-s2-2">
+        <div class="sh"><div class="num">2</div><h3>週二提醒首三篇客戶追蹤</h3></div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 每週二早上 10 點（台北時間），提醒我確認本週優先的前三篇文章有沒有卡在客戶回覆，該追的去追。</div>
+      </div>
+
+      <div class="skillcard" id="ep5-s2-3">
+        <div class="sh"><div class="num">3</div><h3>讓 Claude 定期幫你追新知</h3></div>
+        <div class="qa"><p>Claude Tag <b>內建網路搜尋</b>，不用接任何東西就能幫你找資料：</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 每週一早上 10 點（台北時間），用網路搜尋幫我整理上週的醫美行銷新知，挑 3 則最值得看的，每則一句話講重點加連結。</div>
+        <div class="tip">📌「醫美行銷」可以換成你負責的行業趨勢、AI 行銷新知、SEO／GEO 動態等。等於幫自己養一個每週自動送來的小情報站。</div>
+      </div>
+
+      <div class="skillcard" id="ep5-s2-4">
+        <div class="sh"><div class="num">4</div><h3>職務代理小幫手</h3></div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 每天下午 4 點（台北時間），幫我整理這個頻道裡我今天提到、但還沒完成的代理事項，列成待辦清單。</div>
+      </div>
+    </section>
+
+    <section id="ep5-s3">
+      <h2 class="sec"><span class="bar"></span>⚙️ 接上工具後，它能幫的更多（團隊工作流的下一步）</h2>
+      <p class="sec-sub">玩過上面幾招之後，如果想更進一步，可以看看「接上工具」能解鎖什麼。這一段偏「未來團隊會走的方向」：有些能力要管理員先把工具接上才會生效，但正因為接上之後力量最大，先看見它能做到哪，之後導入才有目標，也就是先知道值得接的理由。</p>
+
+      <div class="skillcard" id="ep5-s3-1">
+        <div class="sh"><div class="num">1</div><h3>規則設定一次，全隊共用</h3></div>
+        <div class="qa">
+          <p>一個 Skill（像 format-check）由管理員掛進頻道、或把規則放進頻道設定，設定一次，之後全隊只要 @Claude 就自動照那套規則做，不用每次上傳、不用各記各的。</p>
+          <div class="q"><span class="i">▶︎</span>用法：讀 Google Docs 直接跑初步格式審核</div>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 讀 Google Drive 裡的「XXX_初稿」，套用 format-check。只列：1. 原句 2. 違反哪一條 3. 建議改法。不要改正文。</div>
+        <div class="takeaway"><span>📌</span><span>省掉「下載，上傳 Cowork，貼規則，搬結果」這一串。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep5-s3-2">
+        <div class="sh"><div class="num">2</div><h3>它讀得到「連進頻道的東西」</h3></div>
+        <div class="qa">
+          <p>接上之後，Google Drive、Docs、Sheet、日曆它都讀得到。（Trello、LINE、crm.welly.tw、你電腦裡的本機工具目前接不進來，那些留在 Cowork。）</p>
+          <div class="q"><span class="i">▶︎</span>用法：交稿前 Final QA</div>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>@Claude 檢查「XXX_完稿」，依序跑 format-check、用字規範、來源與數字、H2 有沒有回答搜尋意圖。整理成：必改、建議修改、需人工確認。</div>
+      </div>
+
+      <div class="skillcard" id="ep5-s3-3">
+        <div class="sh"><div class="num">3</div><h3>它會自己動，還會留痕</h3></div>
+        <div class="qa">
+          <p>除了你 @它，它還能設「定時工作」，自己按時間動；而且所有交辦與結果都留在共同頻道。這是 Cowork 沒有的。</p>
+          <div class="q"><span class="i">▶︎</span>用法：QA 過程留給全隊看</div>
+          <ul>
+            <li>編輯 A：<b>@Claude 跑 format-check</b>，Claude 回：找到 7 個問題。</li>
+            <li>編輯 B：第 3 項不用改，其他處理，<b>@Claude 再檢查一次</b>。</li>
+          </ul>
+          <p>誰跑過、找到什麼、哪些決定不改，全隊查得到。客戶問「為什麼這段這樣改」，有紀錄可交代。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep5-s4">
+      <h2 class="sec"><span class="bar"></span>🧩 那要怎麼讓全隊都用同一套標準？認識 Plugin</h2>
+      <p class="sec-sub">不管是自己玩的提醒，還是上面接上工具後的團隊用法，規則多半還是一個一個設。如果要讓整個編輯團隊都照同一套規則做事（例如大家的 format-check、用字規範都一致），一個一個設就太麻煩了，這時候會用到 Plugin。</p>
+      <div class="skillbox">
+        <p>簡單說，<b>Plugin 就是「把一組 Skill（和連線）打包成一包」</b>，一次掛進頻道，全隊直接用，不用每個人各自安裝、各自找規則。</p>
+        <p>可以想像未來一個 <b>Welly SEO Editor Plugin</b>，裡面包 format-check、用字規範、Meta check，加上 Google Drive 連線。掛進頻道後，大家 @Claude 就都照同一套標準做事。目前官方對「Claude Tag 能不能直接套完整 Plugin」說明還不完整，先當作值得觀察的下一步。</p>
+      </div>
+    </section>
+
+    <section id="ep5-s5">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://www.anthropic.com/webinars/how-anthropic-works-with-claude-tag-in-slack" target="_blank" rel="noopener"><span class="dot">▸</span>How Anthropic works with Claude Tag in Slack（Webinar）<span class="site">Anthropic</span></a>
+        <a href="https://www.anthropic.com/news/introducing-claude-tag" target="_blank" rel="noopener"><span class="dot">▸</span>Introducing Claude Tag<span class="site">Anthropic</span></a>
+        <a href="https://claude.com/docs/claude-tag/users/proactivity" target="_blank" rel="noopener"><span class="dot">▸</span>Set up routines（排程與定時工作）<span class="site">Claude Docs</span></a>
+        <a href="https://claude.com/docs/claude-tag/admins/add-connections" target="_blank" rel="noopener"><span class="dot">▸</span>Give Claude access to your tools（連線清單，含 Google Workspace）<span class="site">Claude Docs</span></a>
+        <a href="https://support.claude.com/en/articles/15594475-what-is-claude-tag" target="_blank" rel="noopener"><span class="dot">▸</span>What is Claude Tag?<span class="site">Claude Help Center</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep5-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力（測試期限定，到 10/1）</h2>
+      <p>直接在頻道用這個句型留言：「我想測 ＿＿＿＿，希望 @Claude 幫我 ＿＿＿＿。」例如：「我想測職務代理，希望 @Claude 每天下午幫我整理還沒完成的代理事項。」不用想太多，也不用回報成效，就當成玩玩看，先試起來比試得完美更重要！</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP6 ============ -->
+  <div class="episode" data-ep="6">
+    <div class="ephead">
+      <div class="epk">第六集</div>
+      <h2>AI 越來越會寫 SEO 文章，內容還能怎麼做出差異？</h2>
+      <div class="date">🗓️ 9 月 30 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>不要跟 AI 比誰整理得快，要放進 AI 沒辦法直接替你提供的東西：<b>觀點</b>＋<b>第一手素材</b>。</div>
+
+    <div class="src-note" style="margin-top:18px">本集整理自 <b>Orbit Media</b> 共同創辦人 <b>Andy Crestodina</b>（《Content Chemistry》作者）的文章〈The Only Two Types of Content that AI Can Never Make〉（2026 年 8 月）。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep6-s1">當 AI 都會整理資訊，SEO 文章還能差在哪？</a></li>
+        <li><a href="#ep6-s2">AI 可以整理共識，但很難替你「真的想過」</a>
+          <ul>
+            <li><a href="#ep6-s2-1">那什麼叫「有觀點」？</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep6-s3">作者也用 AI，但他把 AI 放在「代筆」之外</a>
+          <ul>
+            <li><a href="#ep6-s3-1">1. 作者的 Prompt 1：找「有點張力、但說得出口」的觀點</a></li>
+            <li><a href="#ep6-s3-2">2. 作者的 Prompt 2：規劃「原創研究」主題</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep6-s4">怎麼放進 Welly 的寫作日常？</a>
+          <ul>
+            <li><a href="#ep6-s4-1">1. 幫文章找到一個明確、有依據的觀點</a></li>
+            <li><a href="#ep6-s4-2">2. 幫文章補進有獨特性的第一手素材</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep6-s5">功效文、醫療文，其實我們已經在做這件事</a></li>
+        <li><a href="#ep6-s6">參考資料</a></li>
+        <li><a href="#ep6-relay">本週接力</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>前幾集我們聊過 Claude Chat、Cowork、Code，也把固定的編輯規則整理成 Skill，上一集還實際玩了 Claude Tag。</p>
+      <p>以我們內部實測來看，用 AI 產出一篇 SEO 文章大約要 <b>1～2 小時</b>，之後人工改寫還要 <b>4 小時</b>左右。AI 確實省下不少時間，但當同業也開始用 AI 量產內容，一個問題就會變得越來越值得思考：</p>
+      <div class="quote">💬 <b>如果 AI 可以寫，同業也可以用 AI 寫，那怎樣才能讓我們的文章更值得被看、被信任、被引用？</b></div>
+      <p>這集想分享內容行銷老手 Andy Crestodina（Orbit Media 共同創辦人、《Content Chemistry》作者）的一篇文章。他給的答案很直接：<b>不要跟 AI 比誰整理得快，要放進 AI 沒辦法直接替你提供的東西：觀點＋第一手素材。</b></p>
+      <p>這個答案其實不算新，但隨著 AI 功能越來越強、也越來越靠近我們的工作日常，這兩件事值得重新拿出來想一次：當 AI 已經能處理大部分「寫文章」的工作，人的價值要放在哪裡？</p>
+    </div>
+
+    <section id="ep6-s1">
+      <h2 class="sec"><span class="bar"></span>📖 當 AI 都會整理資訊，SEO 文章還能差在哪？</h2>
+      <p class="sec-sub">現在請 AI 寫一篇「XXX 完整指南」，通常不難。它可以快速整理：</p>
+      <div class="callout">🔸 網路上的常見說法<br>🔸 各家文章的共同觀點<br>🔸 常見 FAQ<br>🔸 關鍵字與相關問題<br>🔸 一套看起來完整的文章架構</div>
+      <div class="skillbox">
+        <p>問題是：<b>如果大家都叫 AI 做一樣的事情，最後產出的文章也會越來越像。</b></p>
+        <ul>
+          <li>你寫「選床墊要注意軟硬度」，他也寫。</li>
+          <li>你寫「滑雪新手要注意保暖」，他也寫。</li>
+          <li>你寫「每個人的需求不同，建議諮詢專業人士」，他更會寫。</li>
+        </ul>
+        <p>這些內容不能說錯，但也很難讓讀者記住：「所以呢？為什麼我要看你的這一篇？」</p>
+      </div>
+      <div class="takeaway"><span>📌</span><span>當「整理資訊」這件事已經變得很容易，文章的差異就不一定來自你整理得比別人多，而可能來自你多放進了什麼只有自己能提供的東西。</span></div>
+    </section>
+
+    <section id="ep6-s2">
+      <h2 class="sec"><span class="bar"></span>🧪 AI 可以整理共識，但很難替你「真的想過」</h2>
+      <p class="sec-sub">Andy Crestodina 把 AI 做不到的內容拆成 2 種：第一種是<b>觀點（Opinion）</b>，第二種是<b>第一手素材（Original Material）</b>。可以先用一張表快速理解：</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>面向</th><th>只有 AI 平均答案的文章</th><th>加了「觀點」</th><th>加了「第一手素材」</th></tr></thead>
+          <tbody>
+            <tr><th>讀起來像</th><td>到處都看得到的標準答案</td><td>有人真的想過、敢講</td><td>有人真的做過、看過</td></tr>
+            <tr><th>常見形式</th><td>定義、整理、懶人包</td><td>一個有理由的判斷</td><td>截圖、實測、數據、案例、訪談</td></tr>
+            <tr><th>讀者感受</th><td>「嗯，知道了」</td><td>「欸？真的嗎？」</td><td>「原來如此！」</td></tr>
+            <tr><th>記憶點</th><td>看完就忘</td><td>會記得、會想討論</td><td>會相信、會想引用</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="skillcard" id="ep6-s2-1">
+        <div class="sh"><div class="num">?</div><h3>那什麼叫「有觀點」？</h3></div>
+        <div class="qa">
+          <p>作者提供了一個滿好用的檢驗方式：<b>內行人能不能真心反對你？</b></p>
+          <p>如果一句話誰都不會反對，那它可能只是安全、正確，但沒什麼內容的句子。相反地，如果這個判斷真的有人可能不同意，而我們又能拿出理由站得住，可能比較接近「觀點」。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>「有觀點」不代表一定要故意唱反調，而是你真的做過判斷，也能說明自己為什麼這樣判斷。</span></div>
+      </div>
+    </section>
+
+    <section id="ep6-s3">
+      <h2 class="sec"><span class="bar"></span>🤔 作者也用 AI，但他把 AI 放在「代筆」之外</h2>
+      <p class="sec-sub">作者點名 GitHub 上很紅的「Stop Slop」Skill。這類工具專門把文章裡的 AI 味藏起來，例如刪掉破折號、打破公式化的句型。作者的評語只有一句：</p>
+      <div class="quote">💬 <b>「This is absurd.」（這很荒謬。）</b><br>他看到的怪圈是：行銷人先用 AI 寫文章，再用另一個 AI 把「這是 AI 寫的」藏起來。與其花力氣讓 AI 假裝像人，不如把時間拿去產出真正的觀點和原創數據。</div>
+      <p class="sec-sub">讀到這裡可能會想：他自己不也在用 AI？其實不矛盾。作者在文中也說，大多數內容用了 AI 會變得更好。他反對的是讓 AI <b>替我們寫、替我們想</b>，支持的是讓 AI <b>幫我們找靈感、加速流程</b>。</p>
+      <p class="sec-sub">他在文章裡附了 2 個 prompt，剛好可以看出這個差別：AI 不是代筆，而是幫人把原本還沒整理好的想法和資料挖出來。</p>
+
+      <div class="skillcard" id="ep6-s3-1">
+        <div class="sh"><div class="num">1</div><h3>作者的 Prompt 1：找「有點張力、但說得出口」的觀點</h3></div>
+        <div class="qa">
+          <p>讓 AI 扮演內容策略師，從 5 個方向挖觀點：</p>
+          <ul>
+            <li>大家奉為圭臬、但其實有問題的做法（Consensus is wrong）</li>
+            <li>大家很有感、卻不太敢公開講的話題（The unspoken）</li>
+            <li>很重要、但業界一直沒人寫的議題（The buried lede）</li>
+            <li>其他領域可以借來用的一課（The outsider lesson）</li>
+            <li>被過度擔心的事，或多數同業不看好的預測（The reframe / forecast）</li>
+          </ul>
+          <p>接著幫每個觀點打「挑釁程度 0–5 分」和「名譽風險 綠／黃／紅燈」，刪掉太無聊或太危險的，最後把留下的觀點濃縮成一句 15 個英文單字內、可以在 Podcast 上直接被引用的金句。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>觀點最後還是人決定。AI 只是幫忙挖出「你心裡早就這樣想、但還沒整理成一句話」的東西。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep6-s3-2">
+        <div class="sh"><div class="num">2</div><h3>作者的 Prompt 2：規劃「原創研究」主題</h3></div>
+        <div class="qa">
+          <p>第 2 個 Prompt 則是讓 AI 幫忙找出公司裡可能被忽略的數據：</p>
+          <ul>
+            <li>先問使用者 3～4 個問題，找出可能被忽略的資料，例如產品使用紀錄、CRM、客服工單、顧客問卷等</li>
+            <li>找出業界常掛在嘴上、但網路上一直沒有數據支持的說法，也就是作者稱為的「missing stat」</li>
+            <li>用「新聞價值 × 可行性」排序，優先做最快能上線、又有話題的題目</li>
+            <li>涉及客戶資料時，提醒先做彙總或去識別化</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>整理：2 種 AI 用法的分水嶺</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>面向</th><th>作者不建議的用法</th><th>作者推薦的用法</th></tr></thead>
+          <tbody>
+            <tr><th>怎麼用</th><td>用 AI 生成整篇文章、再改寫</td><td>用 AI 找出業界還沒被回答的觀點與數據缺口</td></tr>
+            <tr><th>Prompt 的目的</th><td>讓 AI 寫得「像人」</td><td>幫人找到值得思考的方向</td></tr>
+            <tr><th>結果</th><td>跟全網平均值差不多的內容</td><td>AI 複製不了的原創內容</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="quote">作者最後引用 Jay Baer 的一句話：問題不在 AI 能不能做行銷人的工作，而在<b>行銷人是不是一直在做 AI 就能做的工作</b>。</div>
+      <div class="takeaway"><span>📌</span><span>這句其實滿值得拿來想想我們自己的工作，目前來看 AI 很適合當腦力激盪夥伴和數據缺口偵測器，但經驗、觀點和自家數據，還是要由人提供。</span></div>
+    </section>
+
+    <section id="ep6-s4">
+      <h2 class="sec"><span class="bar"></span>✍️ 怎麼放進 Welly 的寫作日常？</h2>
+      <p class="sec-sub">其實不用大改現在的流程。只要在「產出草稿後、送審前」，多問自己 2 題：</p>
+      <div class="callout">🔸 <b>1. 這篇有沒有提出一個明確、有依據的觀點？</b><br>🔸 <b>2. 這篇有沒有加入其他文章找不到的第一手資訊？</b><br>如果答案都是「沒有」，就想辦法補一個再送審。可以再回頭想想：這篇有沒有機會補進一個自己的觀點，或加入實際案例、數據、操作經驗等第一手素材。</div>
+      <p class="sec-sub">下面這 2 個 prompt 參考了作者的做法，改成適合 SEO 編輯日常寫作的版本，可以直接丟給 Claude（Chat、Cowork 都可以），可以幫我們更快找到方向。</p>
+
+      <div class="skillcard" id="ep6-s4-1">
+        <div class="sh"><div class="num">1</div><h3>幫文章找到一個明確、有依據的觀點</h3></div>
+        <div class="prompt"><span class="pl">可直接複製</span>我是 Welly 的 SEO 編輯，正在寫一篇關於【主題】的文章，讀者是【TA】。請幫我找 3 個「有種但安全」的觀點角度：內行人可能想反駁，但我能用理由站得住，也不會踩到品牌或法規紅線。
+
+請從這幾個方向思考：
+1. 這個主題裡「大家都這樣講，但不一定完全對」的常識
+2. 大家其實默默有感，卻很少人寫出來的點
+3. 同業常略過，但讀者其實很想知道的部分
+
+每個角度請提供：
+・一句可直接放進文章的判斷句（20 字內）
+・一句支持理由
+・踩雷風險（低／中／高）
+
+請優先提供低風險的角度。</div>
+      </div>
+
+      <div class="skillcard" id="ep6-s4-2">
+        <div class="sh"><div class="num">2</div><h3>幫文章補進有獨特性的第一手素材</h3></div>
+        <div class="prompt"><span class="pl">可直接複製</span>我是 Welly 的 SEO 編輯，正在寫一篇關於【主題】的文章。請幫我想 3 個可以加進文章、但 AI 和同業不容易直接做出來的第一手素材。
+
+請先問我 2～3 個問題，確認我手上有什麼，例如：
+・我實際操作過什麼
+・有沒有客戶案例或內部數據
+・能不能問到一句專家說法
+・能不能自己做一張比較表
+
+我回答後，再給我 3 個最可行的素材建議，並註明：
+・適合放在文章哪一段
+・大概要花多少力氣
+・為什麼這個素材能讓文章比 AI 版更有說服力（EEAT）
+
+如果牽涉客戶非公開資料，請提醒我先去識別化。</div>
+      </div>
+    </section>
+
+    <section id="ep6-s5">
+      <h2 class="sec"><span class="bar"></span>🩺 功效文、醫療文，其實我們已經在做這件事</h2>
+      <div class="skillbox">
+        <p>功效文本來就很重視第一手文獻和合規寫法，醫師介紹裡的真實資歷，也不是 AI 隨便搜尋幾句就能取代的 EEAT。</p>
+        <p>換個角度看，我們平常覺得比較麻煩的那些步驟，反而正是文章裡 AI 不容易直接複製的內容。</p>
+        <div class="takeaway"><span>📌</span><span>另外還有一個順帶的好處：有觀點、有原創素材的文章，也更有機會成為 AI 搜尋引用的來源，對 GEO 也有幫助。</span></div>
+      </div>
+    </section>
+
+    <section id="ep6-s6">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://www.orbitmedia.com/blog/content-ai-cant-make/" target="_blank" rel="noopener"><span class="dot">▸</span>The Only Two Types of Content that AI Can Never Make（Andy Crestodina，2026-08-05）<span class="site">Orbit Media</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep6-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力</h2>
+      <p>前面講了不少「觀點」和「第一手素材」，最後也想換成大家來分享。如果你在寫 SEO 文章時，有一個能讓文章更有自己特色的做法，歡迎丟到頻道留言，不一定要是什麼厲害技巧，平常真的有在用就可以。</p>
+      <p style="margin-top:10px">句型：「我會讓文章更有自己特色的方法是＿＿＿＿。」<br>例如：「我會讓文章更有自己特色的方法是：自己實測一次，再把過程中的差異整理成表格。」</p>
+      <p style="margin-top:10px">一句話就好，一個作法、一個習慣、一個檢查方式都可以，看看我們自己的 SEO 編輯工作裡，還有哪些方法可以讓文章多一點「只有我們能提供的東西」。</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP7 ============ -->
+  <div class="episode" data-ep="7">
+    <div class="ephead">
+      <div class="epk">第七集</div>
+      <h2>AI 產出和預期不一樣？用 3 個測試，找出可以優化的地方</h2>
+      <div class="date">🗓️ 10 月 20 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>產出和預期不一樣時，先判斷是<b>指令或資料可以再補充</b>，還是 <b>Skill 有地方可以再優化</b>，2 種情況處理方式不同。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>Search Engine Land</b>〈Context engineering: How to prevent AI workflows from degrading〉（Tania Brown，2026 年 10 月 8 日），並搭配 <b>Google Search Central</b> 官方文件、GEO 研究與 Anthropic 官方建議整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep7-s1">先做 3 個測試</a>
+          <ul>
+            <li><a href="#ep7-s1-1">1. 開新對話，用同一批資料重跑</a></li>
+            <li><a href="#ep7-s1-2">2. 換一篇或換一組資料測試</a></li>
+            <li><a href="#ep7-s1-3">3. 分清楚「這次才有的要求」和「Skill 本來就該做到的事」</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep7-s2">如果問題出在這次的指令或資料</a>
+          <ul>
+            <li><a href="#ep7-s2-1">1. 說明原因，不要只丟一條禁令</a></li>
+            <li><a href="#ep7-s2-2">2. 大改時，重整後一次說清楚</a></li>
+            <li><a href="#ep7-s2-3">3. 用「不熟案子的同事」測試指令</a></li>
+            <li><a href="#ep7-s2-4">4. 測試時保留比較基準</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep7-s3">如果看起來像 Skill 的問題</a>
+          <ul>
+            <li><a href="#ep7-s3-1">1. 確認 1：這條規則從哪裡來？</a></li>
+            <li><a href="#ep7-s3-2">2. 確認 2：數字和事實真的有來源嗎？</a></li>
+            <li><a href="#ep7-s3-3">機器檢查沒過，但人看起來沒問題</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep7-s4">回報時，怎麼寫才真的修得動？</a></li>
+        <li><a href="#ep7-s5">最後記住這個順序</a></li>
+        <li><a href="#ep7-s6">參考資料</a></li>
+        <li><a href="#ep7-relay">本週接力：你來判斷，問題出在哪？</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>團隊的產架構、產文章 Skill，已經是很多人每天都會用到的工具。用得越多，我們也越熟悉它們的習慣。</p>
+      <p>跟 AI 協作時，偶爾會遇到產出和預期不太一樣的時候，例如某個關鍵字沒放進架構，或某段內容還需要調整。這很正常，因為 AI 每次讀到的資料和對話不會完全相同，產出自然會有些差異。</p>
+      <div class="quote">💬 這時候，與其直接重跑或手動改掉，不如多花一分鐘想想：<b>這次的差異，是指令或資料還能再補充，還是 Skill 有地方可以再優化？</b></div>
+      <p>這 2 種問題要分開處理。</p>
+      <ul>
+        <li>如果是這次的指令或資料有問題，調整自己的操作方式就好。</li>
+        <li>如果是 Skill 的規則、範例或共用資料有問題，就要回報團隊。修正之後，其他人也不會再踩同一個坑。</li>
+      </ul>
+      <p>Search Engine Land 一篇談「context rot」的文章提供了一個很好用的觀念：提示詞沒變，不代表 AI 每次讀到的資料都一樣。Skill、記憶、專案文件、工具回傳內容、舊範例和前幾輪對話，都可能影響最後的產出。當這些內容過期、互相衝突或越堆越多時，原本好用的流程也可能慢慢走樣。</p>
+      <p>所以，看到怪怪的產出時，先別急著改字。<b>先找出問題是從哪一層進來的。</b></p>
+    </div>
+
+    <section id="ep7-s1">
+      <h2 class="sec"><span class="bar"></span>🔍 先做 3 個測試</h2>
+
+      <div class="skillcard" id="ep7-s1-1">
+        <div class="sh"><div class="num">1</div><h3>開新對話，用同一批資料重跑</h3></div>
+        <div class="qa">
+          <p>如果新對話恢復正常，問題通常出在原本那串對話。可能是前面累積了太多內容，也可能是 AI 在早期誤解了需求，後面一路沿用。</p>
+          <p>一項針對多輪對話的研究（ICLR 2026 口頭報告論文）比較了單輪與多輪任務。研究中的模型在6 種生成任務裡，多輪對話的表現<b>平均下降 39%</b>。研究者觀察到，模型如果在前幾輪先做了錯誤假設，後面往往不容易自己修正回來。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>這不代表所有任務都一定會掉 39%，但它提醒我們：如果需求已經大改，與其在舊對話裡不斷補充，不如開新對話，把確認過的資料和要求一次整理好再跑。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep7-s1-2">
+        <div class="sh"><div class="num">2</div><h3>換一篇或換一組資料測試</h3></div>
+        <div class="qa">
+          <p>如果只有某一篇出錯，先查這篇的資料：</p>
+          <ul>
+            <li>訪談表是不是舊版？</li>
+            <li>Google 文件權限是否正確？</li>
+            <li>PM 的要求是不是只寫在留言或註解裡？</li>
+            <li>架構、關鍵字分析和訪談表有沒有互相矛盾？</li>
+          </ul>
+          <p>如果不同文章都出現同一種錯誤，才比較像 Skill 的共通規則、範例或檢查流程有問題。</p>
+          <p>「資料過期」是 SEO 代理商很常見的狀況。Search Engine Land 另一篇談客戶資料管理的文章就指出：客戶調整定位、改變方案、停掉某項服務，如果沒人更新給 AI 讀的客戶資料，AI 就會繼續照著舊的現實產出內容。作者的建議是定期問一句：<b>「這裡面有沒有哪一條已經不是真的？」</b></p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep7-s1-3">
+        <div class="sh"><div class="num">3</div><h3>分清楚「這次才有的要求」和「Skill 本來就該做到的事」</h3></div>
+        <div class="qa">
+          <p>例如，「這篇不要用某個詞」是單篇要求，要在這次的指令或資料裡說明；「FAQ 不可與內文重複」如果本來就是團隊規範，就應該由 Skill 穩定執行。</p>
+        </div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px">可以用下面這張表快速判斷：</p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>觀察方式</th><th>比較像本次指令或資料問題</th><th>比較像 Skill 問題</th></tr></thead>
+          <tbody>
+            <tr><th>開新對話重跑</th><td>恢復正常</td><td>仍出現同一錯誤</td></tr>
+            <tr><th>換文章或換資料</th><td>只有特定文章出錯</td><td>不同文章都出現</td></tr>
+            <tr><th>被漏掉的要求</th><td>這次臨時增加</td><td>原本就是固定規則</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="takeaway"><span>📌</span><span>這不是百分之百的診斷，但足以幫你決定下一步先查哪裡。</span></div>
+    </section>
+
+    <section id="ep7-s2">
+      <h2 class="sec"><span class="bar"></span>🛠️ 如果問題出在這次的指令或資料</h2>
+
+      <div class="skillbox">
+        <div class="checkgroup">🏗️ 產架構 Skill 常見檢查點（點一下打勾）</div>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">關鍵字分析和客戶訪談表是否都提供完整？</span></li>
+          <li><span class="box"></span><span class="lbl">文件權限是否讓 AI 能讀到需要的內容？</span></li>
+          <li><span class="box"></span><span class="lbl">PM 的重要交代若在留言或註解中，AI 實際上能不能讀到？</span></li>
+          <li><span class="box"></span><span class="lbl">Step 1 的待確認事項是否一次回答完整？</span></li>
+          <li><span class="box"></span><span class="lbl">編輯改過架構後，是否明確告知「以這一版為準」？</span></li>
+          <li><span class="box"></span><span class="lbl">交給下一階段的寫稿 prompt 是否完整貼上？</span></li>
+        </ul>
+
+        <div class="checkgroup">✍️ 產文章 Skill 常見檢查點（點一下打勾）</div>
+        <ul class="checks">
+          <li><span class="box"></span><span class="lbl">是否使用手冊指定的觸發語？</span></li>
+          <li><span class="box"></span><span class="lbl">文章架構、關鍵字分析和其他必要材料是否齊全？</span></li>
+          <li><span class="box"></span><span class="lbl">對焦確認表中的關鍵字、呈現方式、禁字與 FAQ 是否逐項確認？</span></li>
+          <li><span class="box"></span><span class="lbl">寫稿指令和待處理全文是否完整提供？</span></li>
+          <li><span class="box"></span><span class="lbl">是否依手冊要求一次處理一篇？</span></li>
+        </ul>
+      </div>
+      <p class="sec-sub" style="margin-top:12px">以上是內部流程，仍要以最新版操作手冊為準。若手冊與這篇內容不同，應以手冊為準並同步更新本文。</p>
+
+      <p class="sec-sub" style="margin-top:22px"><b>4 個更實用的寫法</b></p>
+
+      <div class="skillcard" id="ep7-s2-1">
+        <div class="sh"><div class="num">1</div><h3>說明原因，不要只丟一條禁令</h3></div>
+        <div class="qa">
+          <p>Anthropic 的提示設計文件建議，除了說明要做什麼，也補上這項要求為什麼重要。這能幫助模型理解真正的目的，遇到相近情況時也比較容易做對。</p>
+          <p>不只寫：「這段不要寫價格。」</p>
+          <p>可以改成：「客戶的價格會調整，寫死後容易和現場資訊不一致。這段不要放固定價格，改成『實際費用以現場評估為準』。」</p>
+          <p>SEO 實務上也是同一個道理。Search Engine Land 談客戶資料管理的文章舉過一個例子：如果 AI 只知道「不要鎖定某個關鍵字」，它可能永遠避開這個字，就算情況已經改變也一樣；如果它知道背後的原因，之後遇到相近的判斷，才比較能做對。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>作者的結論是：原因比決定本身更重要。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep7-s2-2">
+        <div class="sh"><div class="num">2</div><h3>大改時，重整後一次說清楚</h3></div>
+        <div class="qa">
+          <p>如果只補一個小地方，可以直接修正；但如果需求已經改了好幾次，最好先把最新版要求整理成一份，再開新對話重跑。這比在長對話裡一條一條補，更容易確認 AI 到底收到哪些條件。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep7-s2-3">
+        <div class="sh"><div class="num">3</div><h3>用「不熟案子的同事」測試指令</h3></div>
+        <div class="qa">
+          <p>Anthropic 把這稱為提示設計的黃金原則：把指令交給一位只知道基本背景的同事。如果對方看完仍不知道要用哪些資料、產出什麼格式或哪些規則優先，AI 也很可能誤解。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep7-s2-4">
+        <div class="sh"><div class="num">4</div><h3>測試時保留比較基準</h3></div>
+        <div class="qa">
+          <p>每次調整後，保留原本的輸入與輸出，再和新版本比較。若同時改了提示詞、資料和 Skill 規則，就很難知道是哪個變動真正有效。</p>
+          <p>Search Engine Land 那篇 context rot 的文章也是這樣建議：一次只改一個地方，重跑後和前一次的結果比較。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep7-s3">
+      <h2 class="sec"><span class="bar"></span>🧪 如果看起來像 Skill 的問題</h2>
+      <p class="sec-sub">接下來要做的，不是叫 AI 立刻重寫，而是先留下證據。</p>
+
+      <div class="skillcard" id="ep7-s3-1">
+        <div class="sh"><div class="num">1</div><h3>確認 1：這條規則從哪裡來？</h3></div>
+        <div class="qa">
+          <p>適合用在2 種情況：AI 套用了你沒要求的規則，或寫進已經過期的資訊。可以這樣問：</p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>你剛才的產出有一處不符合預期：＿＿＿＿。
+
+請先不要修改，先回答：
+1. 你依據哪個檔案或哪一段內容這樣寫？請附上原文。
+2. 我提供的資料中，有沒有其他地方寫了不同的規則？
+3. 如果資料互相矛盾，請整理成表格，列出檔案名稱、規則內容和差異。</div>
+        <div class="qa">
+          <p>回答可以提供線索，但不能直接當成證據。Search Engine Land 的文章也特別提醒，AI 說自己讀到哪裡，只能當作查找方向，最後仍要打開原始檔案或設定確認。</p>
+          <p>判讀時可以看這4 種情況：</p>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>AI 指出的來源</th><th>下一步</th></tr></thead>
+            <tbody>
+              <tr><th>這次提供的訪談表、架構或分析文件</th><td>檢查版本、內容與權限</td></tr>
+              <tr><th>個人記憶或偏好設定</th><td>到設定中確認是否有過期或衝突內容</td></tr>
+              <tr><th>Skill 規則、範例或團隊共用檔案</th><td>確認內容是否過期、重複或互相矛盾</td></tr>
+              <tr><th>找不到來源，只是自行推測</th><td>這次先修正，若同類錯誤反覆出現，再回報 Skill 缺少約束</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep7-s3-2">
+        <div class="sh"><div class="num">2</div><h3>確認 2：數字和事實真的有來源嗎？</h3></div>
+        <div class="qa">
+          <p>遇到規格、尺寸、價格、研究結果或療程資訊，最好另外開一個乾淨的對話，只放「要查的句子」和「指定來源」。不要把整份文章的論述一起丟進去，以免查核工作被原文的立場帶著走。</p>
+          <p>一篇 AAAI 2026 論文發現，模型容易附和使用者先表達的看法，即使那個看法與事實衝突；使用「我相信……」這類第一人稱說法時，附和傾向又比第三人稱表述更明顯。因此，查核時不要先暗示你希望它判定為真。可以直接使用這段：</p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>請查核下面這句話是否能由指定來源佐證。
+
+【待查句子】
+＿＿＿＿
+
+【指定來源】
+＿＿＿＿
+
+請回答：
+1. 來源是否直接佐證這句話？請附上最相關的原文。
+2. 如果只能佐證其中一部分，請分別說明有依據和沒有依據的部分。
+3. 如果來源沒有提到，請直接回答「來源沒有提到」，不要用其他資料補充。</div>
+        <div class="qa">
+          <p>這段 prompt 參考了 Anthropic 官方的建議：允許 AI 說「不知道」，並要它貼出原文。這樣能減少 AI 亂編，但沒辦法完全避免。重要的數字，最後還是要自己確認一次。</p>
+          <p>另外，要查的不只內文。Google 官方指南提醒，AI 產出的標題、meta description、結構化資料和圖片 alt，也都要檢查。</p>
+        </div>
+      </div>
+
+      <div class="skillbox">
+        <p><b>為什麼數字要查這麼嚴？有 3 個原因：</b></p>
+        <ul>
+          <li><b>Google 最看重「可不可信」。</b>E-E-A-T 4 項裡，Google 明講信任最重要。它給的自我檢查題也直接問：「內容有沒有一查就知道的錯誤？」</li>
+          <li><b>醫美、保健文章的標準更高。</b>跟健康、財務有關的題目，Google 歸在 YMYL，要求內容高度正確、符合專家共識。</li>
+          <li><b>AI 搜尋特別愛引用數字。</b>GEO 研究（KDD 2024）發現，加入可信來源、引言和統計數字的內容，在 AI 搜尋回答中的能見度可提升 30～40%。也就是說，數字寫錯了，被 AI 引用出去的也會是錯的。</li>
+        </ul>
+        <p>最後再看錯誤是否具有共通性：</p>
+        <ul>
+          <li>只有這篇的數字對不上，先刪除或修正，並回頭處理這篇的來源。</li>
+          <li>不同文章反覆出現同類錯誤，例如規格常錯、引文經常對不上，再回報 Skill 的查核或來源使用規則。</li>
+        </ul>
+      </div>
+
+      <div class="skillcard" id="ep7-s3-3">
+        <div class="sh"><div class="num">?</div><h3>機器檢查沒過，但人看起來沒問題</h3></div>
+        <div class="qa">
+          <p>先確認檢查器實際量的是什麼。若它把標題、表格或不該計入的區塊一起計算，可以提出理由，要求重新檢查。</p>
+          <p>但外部明訂的要求不能自行放寬，例如法規禁用詞、客戶合約、PM 規定的字數或交付格式。這些若要修改，應由負責人確認。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep7-s4">
+      <h2 class="sec"><span class="bar"></span>📋 回報時，怎麼寫才真的修得動？</h2>
+      <p class="sec-sub">「文章怪怪的」很難追查。有效的回報至少要讓維護者知道：錯誤發生在哪一步、AI 當時讀了哪些資料、預期結果是什麼，以及你已經排除了哪些可能。</p>
+      <p class="sec-sub">這和 Search Engine Land 談客戶資料管理時提到的原則一致：每一筆寫進共用資料的事實，都要附上來源，例如會議紀錄、客戶原話或工具輸出。沒有來源，就不寫進去。回報也是一樣，附上原句與資料版本，維護者才查得到問題出在哪。</p>
+      <p class="sec-sub">遇到問題時，可以先用下面的格式自己記下來，最後再統整給維護者：</p>
+
+      <div class="prompt"><span class="pl">回報格式</span>・使用的 Skill 與步驟：＿＿＿＿
+・客戶、主題與日期：＿＿＿＿
+・提供的資料：＿＿＿＿，請附版本與權限狀態
+・實際問題：＿＿＿＿，直接貼原句
+・預期結果：＿＿＿＿
+・已做的測試：＿＿＿＿，例如開新對話仍重現、換文章也重現
+・AI 指出的規則來源：＿＿＿＿，若有詢問再填
+・事實或數字查核結果：＿＿＿＿
+・影響與暫時處理方式：＿＿＿＿</div>
+
+      <div class="skillbox">
+        <p>例如，不要只寫：「產文章 Skill 寫的療程資訊怪怪的。」</p>
+        <p>可以改成：</p>
+        <ul>
+          <li>使用的 Skill 與步驟：產文章 Skill，完稿階段</li>
+          <li>客戶、主題與日期：○○診所／○○療程／10 月 20 日</li>
+          <li>提供的資料：文章架構、關鍵字分析、10 月 15 日版訪談表，權限皆已開啟</li>
+          <li>實際問題：「本院另提供 △△ 療程……」</li>
+          <li>預期結果：只能寫訪談表列出的3 種療程，△△ 已在 9 月停止</li>
+          <li>已做的測試：開新對話仍重現；同一客戶的另一篇文章也出現</li>
+          <li>AI 指出的來源：客戶資料檔中的服務清單</li>
+          <li>查核結果：不適用</li>
+          <li>影響與處理：內容會交付客戶，目前已先刪除錯誤句子</li>
+        </ul>
+        <div class="takeaway"><span>📌</span><span>這樣維護者才能追查是舊資料、衝突規則、錯誤範例，還是 Skill 少了一道必要檢查。</span></div>
+      </div>
+    </section>
+
+    <section id="ep7-s5">
+      <h2 class="sec"><span class="bar"></span>🔑 最後記住這個順序</h2>
+      <p class="sec-sub">AI 的產出不對勁時，不用一開始就猜是誰的錯。照順序做就好：</p>
+      <div class="callout">🔸 1. 開新對話，用同一批資料重跑。<br>🔸 2. 換一篇或換一組資料，看問題能不能重現。<br>🔸 3. 分清楚這是單篇要求，還是 Skill 本來就該遵守的規則。<br>🔸 4. 若像 Skill 問題，追查規則來源並查核重要事實。<br>🔸 5. 回報時附上原句、資料版本、重現方式和暫時處理結果。</div>
+      <div class="takeaway"><span>📌</span><span>調好自己的指令，能讓你更精準地用好 Skill；把 Skill 的問題說清楚，能讓整個團隊少踩一次坑。2 件事一起做，Skill 才會越用越順手。</span></div>
+    </section>
+
+    <section id="ep7-s6">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <p class="sec-sub"><b>SEO／GEO 相關</b></p>
+      <div class="srcs">
+        <a href="https://searchengineland.com/context-engineering-prevent-ai-workflows-degrading-494025" target="_blank" rel="noopener"><span class="dot">▸</span>Context engineering: How to prevent AI workflows from degrading（Tania Brown，2026-10-08）<span class="site">Search Engine Land</span></a>
+        <a href="https://searchengineland.com/client-brain-ai-context-seo-479095" target="_blank" rel="noopener"><span class="dot">▸</span>How a 'client brain' gives AI the context SEO work needs（Igal Stolpner）<span class="site">Search Engine Land</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" target="_blank" rel="noopener"><span class="dot">▸</span>Google Search's guidance on using generative AI content on your website（頁面標示 2026-10-01 更新）<span class="site">Google Search Central</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener"><span class="dot">▸</span>Creating helpful, reliable, people-first content（頁面標示 2026-10-05 更新）<span class="site">Google Search Central</span></a>
+        <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener"><span class="dot">▸</span>GEO: Generative Engine Optimization（Aggarwal 等，KDD 2024）<span class="site">arXiv</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:16px"><b>AI 使用與研究</b></p>
+      <div class="srcs">
+        <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener"><span class="dot">▸</span>Prompting best practices<span class="site">Anthropic</span></a>
+        <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener"><span class="dot">▸</span>Reduce hallucinations<span class="site">Anthropic</span></a>
+        <a href="https://iclr.cc/virtual/2026/oral/10009147" target="_blank" rel="noopener"><span class="dot">▸</span>LLMs Get Lost In Multi-Turn Conversation（Laban 等，ICLR 2026 口頭報告）<span class="site">ICLR</span></a>
+        <a href="https://ojs.aaai.org/index.php/AAAI/article/view/40645" target="_blank" rel="noopener"><span class="dot">▸</span>When Truth Is Overridden: Uncovering the Internal Origins of Sycophancy in Large Language Models（Wang 等）<span class="site">AAAI 2026</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:16px"><b>內部依據，需由團隊確認最新版</b></p>
+      <div class="callout">🔸 產架構 Skill（welly-needfirst-writer）：輸入資料、Step 1 至 Step 4 流程、以編輯確認版為準<br>🔸 產文章 Skill（welly-seo-article-writer）：材料清單、權限、對焦確認表、異常處理與檢查規則<br>🔸 編輯回饋紀錄：架構工具 19 篇回饋、文章審稿回饋及其後續 Skill 規則</div>
+    </section>
+
+    <a class="poll pollcta" id="ep7-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：你來判斷，問題出在哪？</h2>
+      <p>回想一次 AI 寫歪的經驗，試著用前面的「3 個測試」判斷看看：問題比較可能出在指令、資料，還是 Skill？</p>
+      <p style="margin-top:10px">留言可以這樣寫：「我遇過＿＿＿＿。我判斷是＿＿＿＿的問題，因為＿＿＿＿。」<br>例如：「我遇過架構沒把客戶主打的療程放前面。我判斷是資料的問題，因為其他篇都正常。後來發現關鍵字分析和訪談表的主打療程寫得不一樣。」</p>
+      <p style="margin-top:10px">暫時判斷不出來也沒關係，直接寫「還不確定」就好。如果你覺得不只一種原因，也歡迎把可能性都寫下來。這類情況，也正值得大家一起討論。</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP8 ============ -->
+  <div class="episode" data-ep="8">
+    <div class="ephead">
+      <div class="epk">第八集</div>
+      <h2>客戶丟來一長串 AI 意見，編輯該怎麼接招？</h2>
+      <div class="date">🗓️ 10 月 28 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>面對 AI 意見，編輯要做的是<b>判斷</b>，而不是<b>照單全收</b>。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>OpenAI</b>、<b>Google Search Central</b> 官方文件、<b>Harvard Business Review</b> 與近期 AI 研究整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep8-s1">當客戶審稿也在積極使用 AI...</a>
+          <ul>
+            <li><a href="#ep8-s1-1">1. 意見又多又完整，卻缺少品牌的第一手資訊</a></li>
+            <li><a href="#ep8-s1-2">2. 客戶用 AI 改完整篇文章，SEO 架構卻被打亂</a></li>
+            <li><a href="#ep8-s1-3">3. AI 建議看似專業，資訊卻不一定正確</a></li>
+            <li><a href="#ep8-s1-4">4. 每一輪 AI 意見都不同，文章永遠改不完</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep8-s2">AI 意見為什麼會長這樣？先認識 5 個常見特性</a>
+          <ul>
+            <li><a href="#ep8-s2-1">1. AI 也會講錯，而且講得很有自信</a></li>
+            <li><a href="#ep8-s2-2">2. AI 容易順著提問者的想法回答</a></li>
+            <li><a href="#ep8-s2-3">3. AI 當評審，可能更偏好 AI 寫出來的文字</a></li>
+            <li><a href="#ep8-s2-4">4. AI 容易偏好較長的內容，但文章不是越長越好</a></li>
+            <li><a href="#ep8-s2-5">5. 內容看起來很完整，實際價值卻不高（Workslop）</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep8-s3">SEO 編輯該怎麼做？掌握 5 個步驟，不再被 AI 意見牽著走</a>
+          <ul>
+            <li><a href="#ep8-s3-1">1. 先確認客戶期待，找出真正想解決的問題（最優先）</a></li>
+            <li><a href="#ep8-s3-2">2. 釐清修改範圍，把意見分成 4 類</a></li>
+            <li><a href="#ep8-s3-3">3. 查證資訊正確性，優先補進真正有價值的內容</a></li>
+            <li><a href="#ep8-s3-4">4. 回到 SEO 視角，確認修改是否真的對文章有幫助</a></li>
+            <li><a href="#ep8-s3-5">5. 回覆客戶時附上理由，並保留修改紀錄</a></li>
+            <li><a href="#ep8-s3-6">善用 AI「整理」客戶意見，但別把「判斷」也交給它！</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep8-s4">未來還可能遇到哪些 AI 審稿狀況？這 6 種情境可以先留意</a></li>
+        <li><a href="#ep8-s5">最後整理：面對 AI 意見，編輯要做的是判斷，而不是照單全收</a></li>
+        <li><a href="#ep8-s6">參考資料</a></li>
+        <li><a href="#ep8-relay">本週接力：收到 AI 修改意見時，你會怎麼接招？</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>現在不只我們會用 AI 產架構、寫文章，越來越多客戶也開始用 AI 審稿。你可能也遇過：客戶回傳一份落落長、條列清楚又語氣專業的修改建議，仔細看卻有濃濃的 AI 味。</p>
+      <p>這不只是我們的狀況。Forrester 與 4As 2026 年研究指出，美國 9 成行銷代理商已在使用生成式 AI；Orbit Media 2026 年調查也發現，92.4% 的內容行銷人在部落格工作中使用 AI，從撰寫初稿到建議修改都有。</p>
+      <p>但 AI 的建議不一定符合文章原本的目的。照單全收，品牌特色可能越改越模糊，SEO 架構也可能被打亂。意見再有條理，編輯仍要判斷它是否符合品牌需求、內容事實與 SEO 策略。</p>
+      <div class="quote">💬 那麼，遇到客戶提供大量 AI 修改意見時，<b>編輯究竟該怎麼判斷、怎麼回覆，才能兼顧客戶需求與內容品質？</b></div>
+      <p>這集會依照以下順序，帶大家一步步拆解：</p>
+      <ul>
+        <li><b>先看情境：</b>盤點 4 種編輯可能遇到的 AI 審稿狀況</li>
+        <li><b>再看原因：</b>了解 AI 為什麼會提出這些建議</li>
+        <li><b>編輯怎麼做：</b>掌握 5 個處理步驟，讓修改更有方向</li>
+        <li><b>往後看：</b>提前認識未來可能遇到的客戶需求與挑戰</li>
+      </ul>
+    </div>
+
+    <section id="ep8-s1">
+      <h2 class="sec"><span class="bar"></span>🧩 當客戶審稿也在積極使用 AI...</h2>
+      <p class="sec-sub">（以下情境為示意，並非實際案例）</p>
+
+      <div class="skillcard" id="ep8-s1-1">
+        <div class="sh"><div class="num">1</div><h3>意見又多又完整，卻缺少品牌的第一手資訊</h3></div>
+        <div class="qa">
+          <p>客戶一次貼回兩頁 AI 建議，希望我們補充「產業趨勢」「常見迷思」「國外研究怎麼說」等內容。</p>
+          <p>乍看之下，這些建議確實能讓文章更豐富。但仔細檢查會發現，新增的幾乎都是網路上隨手可得的通用資訊，真正能展現品牌特色的療程經驗、門市數據，或醫師與專業人員的第一手觀點，反而完全沒有提到。</p>
+          <p>結果文章越寫越長，內容卻和競品越來越相似，客戶原本最值得強調的優勢也被稀釋了。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep8-s1-2">
+        <div class="sh"><div class="num">2</div><h3>客戶用 AI 改完整篇文章，SEO 架構卻被打亂</h3></div>
+        <div class="qa">
+          <p>客戶直接把文章丟給 AI 重寫，回傳的版本看起來更通順，卻出現不少問題：</p>
+          <ul>
+            <li>H2 順序被重新調整，主要關鍵字也從標題消失</li>
+            <li>前言變得更長，讀者要看完好幾段才找得到答案</li>
+            <li>原本方便閱讀的 FAQ，被改寫成大段文字</li>
+            <li>具有實務經驗的內容被刪掉，換成較通用、制式的說法</li>
+          </ul>
+          <p>表面上文字變得更流暢，但原本依照搜尋意圖安排的內容順序、關鍵字布局與閱讀體驗，反而受到影響。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep8-s1-3">
+        <div class="sh"><div class="num">3</div><h3>AI 建議看似專業，資訊卻不一定正確</h3></div>
+        <div class="qa">
+          <p>AI 建議文章加上一句：「某成分經臨床證實，能改善 9 成問題。」</p>
+          <p>這句話聽起來很有說服力，但當我們實際查證時，卻找不到對應的研究來源。即使真的有相關研究，這種功效表述也不一定符合台灣法規，貿然放進文章反而可能增加風險。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep8-s1-4">
+        <div class="sh"><div class="num">4</div><h3>每一輪 AI 意見都不同，文章永遠改不完</h3></div>
+        <div class="qa">
+          <p>第一輪 AI 建議「內容不夠完整，應該增加更多說明」，第二輪又說「文章太過冗長，建議精簡」。</p>
+          <p>客戶每次重新詢問 AI，就收到一份不同的審稿意見。編輯只好跟著反覆修改，明明已經調整過的內容，下一輪又得重新處理，讓修改遲遲無法結束。</p>
+        </div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>一味接受，可能帶來哪些影響？</b></p>
+      <div class="tblwrap">
+        <table class="wrapth">
+          <thead><tr><th>照單全收的做法</th><th>可能的影響</th></tr></thead>
+          <tbody>
+            <tr><th>補上大量通用資訊</th><td>文章與競品越來越相似，品牌特色與差異化優勢被稀釋</td></tr>
+            <tr><th>加入來源不明的數據</th><td>錯誤資訊影響品牌信任度，健康、醫療等主題更可能涉及法規風險</td></tr>
+            <tr><th>完全照 AI 建議調整架構、標題</th><td>內容偏離原本的搜尋意圖，關鍵字布局也可能受到影響</td></tr>
+            <tr><th>不斷增加文章篇幅</th><td>文章變長，卻不一定更完整，反而讓讀者更難找到重點</td></tr>
+            <tr><th>每一輪意見都照改</th><td>修改缺乏明確終點，導致時程延誤、溝通與製作成本增加</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep8-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 AI 意見為什麼會長這樣？先認識 5 個常見特性</h2>
+      <p class="sec-sub">想知道該怎麼處理 AI 意見，得先了解 AI 本身有哪些特性。有些建議看起來很專業，不代表資訊一定正確；有些修改讓文字變長、變流暢，也不代表文章品質真的提升。以下透過 5 個特性，幫助大家看懂這些 AI 意見背後可能存在的問題。</p>
+
+      <div class="skillcard" id="ep8-s2-1">
+        <div class="sh"><div class="num">1</div><h3>AI 也會講錯，而且講得很有自信</h3></div>
+        <div class="qa">
+          <p>AI 為什麼會一本正經地講錯？OpenAI 在 2025 年的研究中用「考選擇題」來比喻：不會的題目亂猜還有機會得分，空白不寫一定零分。所以比起老實說「我不知道」，AI 更傾向給出一個看起來合理的答案。</p>
+          <ul>
+            <li>研究人員問 AI 一位論文作者的博士論文標題，AI 很有自信地給了 3 個答案，結果 3 個都錯。</li>
+            <li>OpenAI 較早期的 o4-mini 模型在事實問答測驗中幾乎題題作答，答錯率卻高達 75%。</li>
+          </ul>
+          <p>連專業領域也難以倖免。2026 年《刺胳針》（The Lancet）刊出的調查發現，醫學論文引用「根本不存在的文獻」的比例，從 2023 年每 2,828 篇有 1 篇，增加到 2026 年初每 277 篇就有 1 篇，增加的時間點正好和 AI 寫作工具普及重疊。</p>
+          <p>Google 在〈使用生成式 AI 內容的指南〉中也提醒：AI 產出的內容可能有錯，發布前應由人工查核。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>客戶透過 AI 補充的數據、研究、產品功效等說法，都應先視為「待查證資訊」。研究名稱、期刊、數字寫得越具體，越要確認原始來源是否真的存在。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s2-2">
+        <div class="sh"><div class="num">2</div><h3>AI 容易順著提問者的想法回答</h3></div>
+        <div class="qa">
+          <p>2026 年一項醫療主題研究，透過超過 120 萬次測試，發現 AI 在對話中可能出現「迎合使用者」的傾向，例如：</p>
+          <ul>
+            <li>AI 已經提出答案後，如果使用者進一步反駁，AI 改口附和的可能性，約是一開始就受到誤導時的 3 倍。</li>
+            <li>當使用者自稱是醫師或醫學生時，AI 也更容易受到影響而改變回答。</li>
+          </ul>
+          <p>套用到客戶審稿的情境，如果客戶問 AI：「這篇文章是不是太短、不夠完整？」AI 就可能順著問題的方向，回答：「是的，建議增加以下內容……」</p>
+          <p>同樣地，當客戶以品牌方或專業人士的身分提出看法時，也可能影響 AI 的判斷。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>AI 提出的建議，有時只是放大了客戶原本的疑慮，不代表文章真的存在相同問題。因此，與其急著修改，不如先了解客戶當初為什麼會這樣問。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s2-3">
+        <div class="sh"><div class="num">3</div><h3>AI 當評審，可能更偏好 AI 寫出來的文字</h3></div>
+        <div class="qa">
+          <p>NeurIPS 2024 的一項研究發現，當 AI 擔任內容評審時，可能對自己生成的文字給出更高評價，即使人類評審認為兩者品質相近，這種偏好仍可能存在。</p>
+          <p>雖然該研究主要測試的是新聞摘要，而不是 SEO 文章，但對編輯工作仍有值得參考的地方。</p>
+          <p>例如，原稿可能包含客戶的真實經驗、專業觀點與品牌語氣，但 AI 重寫後，反而變成比較制式、通用的說法，甚至還會評價新版本「更專業、更完整」。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>文字更像 AI 偏好的寫法，不代表內容真的更好。尤其第六集才提到，我們應該努力補進 AI 難以自行取得的第一手素材與觀點，而不是把這些有價值的內容改掉。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s2-4">
+        <div class="sh"><div class="num">4</div><h3>AI 容易偏好較長的內容，但文章不是越長越好</h3></div>
+        <div class="qa">
+          <p>在 AI 評分與內容審查的相關研究中，也曾觀察到與篇幅有關的偏誤。</p>
+          <ul>
+            <li><b>NeurIPS 2023 的研究：</b>Zheng 等人指出，AI 作為評審時，可能存在「冗長偏誤」（Verbosity Bias），傾向給較長的答案更高評價。</li>
+            <li><b>ICML 2026 的審稿實驗：</b>研究發現，可以使用 AI 協助的審稿人，所撰寫的審稿意見平均增加了約 5.5～7% 的篇幅。這不直接代表 AI 偏好長文，但也顯示 AI 工具可能改變文字產出的長度。</li>
+          </ul>
+          <p>另一方面，Google 在〈建立實用可靠的內容〉指南中，也特別提醒創作者：是不是因為聽說 Google 偏好特定字數，才刻意把文章寫到那個長度？</p>
+          <p>Google 對此明確表示，搜尋系統並沒有偏好的文章字數。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>當 AI 建議「再補充一點」「內容可以更豐富」時，先別急著加字，而是要思考：這些內容真的能解決讀者的問題嗎？還是只是把原本已經說清楚的事情再講一次？</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s2-5">
+        <div class="sh"><div class="num">5</div><h3>內容看起來很完整，實際價值卻不高（Workslop）</h3></div>
+        <div class="qa">
+          <p>2025 年 9 月，Harvard Business Review（HBR）刊登 BetterUp Labs 與史丹佛大學研究者的文章，提出「Workslop」這個概念：用 AI 快速產出看似完整、專業，實際上卻缺乏實質價值的工作內容。研究指出：</p>
+          <ul>
+            <li>約 41% 的受訪上班族表示，過去一個月曾收到這類 AI 產出。</li>
+            <li>每次收到後，平均需要花費將近 2 小時釐清、修正或重新處理。</li>
+          </ul>
+          <p>編輯收到大量 AI 意見也是類似的情況：看似問題都整理好了，實際上還得逐一確認哪些正確、哪些值得改、哪些根本與文章無關。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>意見很長、條列很整齊，不代表每一項都有修改價值。比起逐條照做，更重要的是先找出真正需要處理的重點。</span></div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>5 個特性，整理成一張表</b></p>
+      <div class="tblwrap">
+        <table class="wrapth">
+          <thead><tr><th>AI 的特性</th><th>在客戶意見中常見的表現</th><th>編輯應對方向</th></tr></thead>
+          <tbody>
+            <tr><th>可能產生錯誤資訊</th><td>建議加入數據、研究或產品功效</td><td>先查證來源與正確性</td></tr>
+            <tr><th>容易迎合提問者</th><td>「確實不夠完整」「建議再補充」</td><td>釐清客戶真正擔心的問題</td></tr>
+            <tr><th>可能偏好 AI 生成的文字</th><td>把第一手經驗改成通用、制式的說法</td><td>保留具有差異化的內容與品牌語氣</td></tr>
+            <tr><th>可能偏好較長的內容</th><td>「再豐富一點」「可以寫得更詳細」</td><td>確認增加篇幅是否真的有價值</td></tr>
+            <tr><th>產出可能流於 Workslop</th><td>提供大量建議，卻缺少優先順序與具體依據</td><td>先分類、抓重點，再決定怎麼修改</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep8-s3">
+      <h2 class="sec"><span class="bar"></span>🛠️ SEO 編輯該怎麼做？掌握 5 個步驟，不再被 AI 意見牽著走</h2>
+      <p class="sec-sub">了解 AI 的特性後，接下來就是最重要的實戰環節！當客戶一次提供大量 AI 修改意見時，不需要立刻逐條修改，而是可以依照以下 5 個步驟處理。</p>
+      <div class="quote" style="margin-top:12px">💬 <b>為什麼要照這個順序？</b>因為我們得先知道客戶真正想解決什麼問題，才能避免改錯方向；接著確認資訊是否正確，再進一步判斷是否符合 SEO 需求。畢竟，如果資訊本身就是錯的，也沒有必要討論該放在哪個段落。</div>
+
+      <div class="skillcard" id="ep8-s3-1">
+        <div class="sh"><div class="num">1</div><h3>先確認客戶期待，找出真正想解決的問題（最優先）</h3></div>
+        <div class="qa">
+          <p>客戶雖然提供了兩頁修改意見，但背後真正重視的，可能只有一兩件事。例如：</p>
+          <ul>
+            <li>看到競品文章寫得比較多，擔心自己的文章不夠專業</li>
+            <li>老闆或主管看過文章，認為某些資訊還不夠完整</li>
+            <li>希望文章能多介紹自家產品、療程或服務</li>
+            <li>擔心品牌沒有出現在 AI 搜尋結果中，想知道該怎麼改善</li>
+          </ul>
+          <p>因此，比起直接照著 AI 建議修改，更重要的是先確認客戶這次最希望改善的地方。回覆客戶時，可以從以下幾個方向切入，釐清客戶真正的需求：</p>
+          <ul>
+            <li><b>修改目的：</b>這次調整最想解決的是什麼問題？是內容不夠完整、不夠專業，還是和品牌想傳達的方向有落差？</li>
+            <li><b>優先順序：</b>在這麼多建議中，客戶最在意的是哪幾項？哪些只是參考、哪些是一定要處理的？</li>
+            <li><b>意見來源：</b>這些意見來自客戶自己的判斷、主管或其他部門的回饋，還是 AI 審稿的建議？如果是 AI，當初是請它確認哪個方向？</li>
+            <li><b>參考對象：</b>客戶心中是否有參考的競品或範例文章？想向對方看齊的是哪一點？</li>
+            <li><b>品牌素材：</b>有沒有我們還沒掌握的第一手資訊，例如服務特色、實際案例、內部數據或專業人員的說法？</li>
+            <li><b>限制條件：</b>有沒有一定要提、或絕對不能出現的內容？</li>
+          </ul>
+          <p>不一定要一次全部問完，挑出和這次意見最相關的 2～3 個方向即可，讓客戶容易回答，也能讓溝通更聚焦。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>這樣不只比較容易了解客戶需求，也能避免後續反覆修改，卻始終沒有解決真正的問題。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s3-2">
+        <div class="sh"><div class="num">2</div><h3>釐清修改範圍，把意見分成 4 類</h3></div>
+        <div class="qa">
+          <p>確認客戶期待後，接著要做的不是立刻修改，而是先幫意見分類。</p>
+          <p>因為不是所有修改要求，都應該由編輯自行決定。有些涉及客戶的品牌與產品資訊，有些需要查證，有些屬於 SEO 專業判斷，也有些可能已經超出原本的文章範圍。</p>
+        </div>
+        <div class="tblwrap">
+          <table class="wrapth">
+            <thead><tr><th>意見類別</th><th>常見例子</th><th>建議處理方式</th></tr></thead>
+            <tbody>
+              <tr><th>客戶說了算</th><td>產品事實、服務項目、價格、品牌立場、不能提及的內容</td><td>以客戶提供的正式資訊為準，有疑問再確認</td></tr>
+              <tr><th>需要查證</th><td>AI 補充的數據、研究、功效、產品規格</td><td>進入 Step 3，確認資訊正確性</td></tr>
+              <tr><th>SEO 專業判斷</th><td>文章架構、H2 標題、關鍵字位置、篇幅、FAQ</td><td>進入 Step 4，評估是否符合搜尋意圖與 SEO 策略</td></tr>
+              <tr><th>超出文章範圍</th><td>新增其他主題、修改其他頁面、調整整站內容策略</td><td>記錄並交由 PM 評估，也可能發展成新的文章選題</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway"><span>📌</span><span>如果客戶提出增加大量篇幅、超出原訂修改輪次，或涉及合約以外的需求，也不要直接答應，應先交由 PM 確認處理方式。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s3-3">
+        <div class="sh"><div class="num">3</div><h3>查證資訊正確性，優先補進真正有價值的內容</h3></div>
+        <div class="qa">
+          <p>完成分類後，接著處理所有需要查證的資訊。這一步最重要的原則是：<b>AI 提供的資料，都應先視為尚未查證，而不是已經確認的事實。</b></p>
+          <p>建議把握以下 4 個重點：</p>
+          <ul>
+            <li><b>先確認來源，再決定是否採用：</b>遇到數字、研究、產品功效等說法，應優先尋找原始研究、官方資料或其他可靠來源。若無法取得足以佐證該說法的依據，就不要直接放進文章。</li>
+            <li><b>善用第七集的查核 Prompt：</b>可以另外開啟一個 AI 對話視窗，只提供「需要查證的句子」與「參考來源」，降低受到原本文章內容影響的機會。</li>
+            <li><b>保健、醫美、化粧品內容要特別注意法規：</b>AI 很容易產出吸引人的功效描述，但這些用語不一定符合相關規範，應搭配法規文案 Skill 進行檢查。</li>
+            <li><b>先參考權威資料，再請客戶確認實際狀況：</b>例如 AI 建議補充「術後恢復期」，可以先參考 SERP 上官方機構、醫學會或專業醫療網站的資料，整理重點並附上來源網址給客戶，再請客戶確認是否符合實際做法、有沒有要補充或修正的地方。</li>
+          </ul>
+          <p>最後一點尤其重要！補進醫師的實務經驗、品牌的服務流程或第一手數據，文章不只更完整，也更能和競品做出區隔。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span>這也呼應 Google 對主要內容品質的提醒：單純引用或整理其他來源，不能取代內容創作者本身的原創努力。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s3-4">
+        <div class="sh"><div class="num">4</div><h3>回到 SEO 視角，確認修改是否真的對文章有幫助</h3></div>
+        <div class="qa">
+          <p>資訊確認正確後，下一步才是判斷這些建議適不適合放進文章。畢竟，一段內容就算沒有事實錯誤，也不代表一定符合這篇文章的定位與讀者需求。</p>
+          <p>建議每一項修改都先問自己以下 5 個問題：</p>
+        </div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ SEO 視角 5 題檢查（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl"><b>符合搜尋意圖嗎？</b>新增或調整的內容，真的是讀者搜尋這個關鍵字時想知道的資訊嗎？</span></li>
+            <li><span class="box"></span><span class="lbl"><b>會影響原本的 SEO 架構嗎？</b>H2 順序、主要關鍵字位置，以及文章前段的重要答案，有沒有被改動？</span></li>
+            <li><span class="box"></span><span class="lbl"><b>會和網站其他文章重複嗎？</b>新增的段落是否與客戶網站上的既有文章高度重疊，造成主題定位不清？</span></li>
+            <li><span class="box"></span><span class="lbl"><b>增加篇幅真的有幫助嗎？</b>內容變長，是因為回答得更完整，還是只是把相同觀點換句話說？</span></li>
+            <li><span class="box"></span><span class="lbl"><b>品牌的第一手內容還在嗎？</b>原本具有經驗、觀點或差異化特色的段落，有沒有被刪除或改成通用說法？</span></li>
+          </ul>
+        </div>
+        <div class="takeaway"><span>📌</span><span>如果某項修改無法明確說明它對讀者或文章的幫助，就值得再跟客戶討論，而不是直接照著改。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep8-s3-5">
+        <div class="sh"><div class="num">5</div><h3>回覆客戶時附上理由，並保留修改紀錄</h3></div>
+        <div class="qa">
+          <p>如果客戶一次提供十幾條 AI 意見，直接一條條回覆，很容易漏掉或前後說法不一致。建議分成兩步處理：</p>
+          <p><b>第一步：先用表格幫自己整理。</b></p>
+          <p>把每條意見的處理方式和理由列成表格，就能一眼看出哪些要改、哪些要保留，也比較容易發現彼此矛盾的意見。這張表也可以直接當作修改紀錄，方便 PM 掌握狀況。</p>
+        </div>
+        <div class="tblwrap">
+          <table class="wrapth">
+            <thead><tr><th>客戶意見</th><th>處理方式</th><th>說明與建議</th></tr></thead>
+            <tbody>
+              <tr><th>希望補充產業趨勢</th><td>調整後採用</td><td>建議精簡帶過產業背景，並優先補充品牌自身的數據或實務經驗</td></tr>
+              <tr><th>加入「臨床證實 9 成有效」</th><td>不採用</td><td>目前查無足以佐證該說法的原始研究，且可能涉及法規風險，建議改用已確認且合規的描述</td></tr>
+              <tr><th>調換 H2 段落順序</th><td>維持原架構</td><td>原本的安排是為了優先回應讀者最關心的問題，建議保留搜尋意圖對應順序</td></tr>
+              <tr><th>將 FAQ 改寫成長段落</th><td>維持 FAQ 格式</td><td>問答式內容更方便讀者快速定位問題與答案，較符合這個區塊的閱讀需求</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上為示意範例）</p>
+        <div class="qa">
+          <p><b>第二步：回到文件中，逐一回覆客戶的註解。</b></p>
+          <p>客戶習慣在文件上留言，就在原本的註解下回覆，讓客戶在熟悉的地方直接看到結果。每則回覆可以掌握 3 個重點：</p>
+          <ul>
+            <li><b>處理結果：</b>已修改、調整後修改，或建議維持原稿</li>
+            <li><b>原因：</b>用一兩句說明判斷依據，例如搜尋意圖、資料來源或法規考量</li>
+            <li><b>替代做法：</b>不採用時，說明改用什麼方式處理</li>
+          </ul>
+          <p>先整理過再回覆，每則註解的說法會更一致，也比較不會遺漏。如果客戶習慣看總整理，也可以把表格一併提供。</p>
+        </div>
+        <div class="skillbox">
+          <p><b>另外，和客戶溝通時，也可以特別注意以下 3 件事：</b></p>
+          <ul>
+            <li><b>不採用建議，也要提出替代方案：</b>與其直接說「這樣不適合」，不如說明「建議改用這個方式」，讓客戶知道我們不是單純拒絕，而是有更符合目標的做法。</li>
+            <li><b>遇到重大分歧，先和資深編輯或 PM 討論：</b>不要自己在文件裡來回拉鋸。先整理好情況和自己的判斷，跟資深編輯或 PM 確認回應方向；需要進一步溝通時，再由 PM 評估是否安排會議。</li>
+            <li><b>保留每一輪的修改決策：</b>記錄哪些意見已採用、哪些決定保留原稿。下一輪 AI 建議又推翻上一輪時，就能回頭對照。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep8-s3-6">
+        <div class="sh"><div class="num">▶︎</div><h3>善用 AI「整理」客戶意見，但別把「判斷」也交給它！</h3></div>
+        <div class="qa">
+          <p>如果客戶提供的 AI 意見實在太長，當然也可以反過來請 AI 幫忙整理！不過，這裡有個重要原則：讓 AI 幫你分類、找出矛盾與整理重點，而不是直接請它評斷客戶的意見對不對。</p>
+          <p>還記得前面提到的特性 2 嗎？AI 可能受到提問方式影響。如果我們直接問：「客戶這些建議是不是不合理？」就可能得到偏向我們立場的回答。因此，建議使用較中立的 Prompt，讓 AI 先負責整理，最後再由編輯進行專業判斷。</p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>請幫我整理下面這份客戶修改意見。只負責整理，不要評論意見是否正確，也不要自行提出修改建議。
+
+【客戶意見】
+＿＿＿＿＿＿
+
+請依照以下要求整理：
+1. 將修改意見逐條拆開，每條獨立列出。
+2. 為每條意見標註類別：
+   - 客戶說了算：產品、品牌、價格、不能寫的內容
+   - 需要查證：數據、研究、功效、產品規格
+   - SEO 專業判斷：架構、標題、篇幅、FAQ
+   - 超出文章範圍：其他主題或頁面的修改需求
+3. 標出所有涉及數字、研究、功效與成分說法的句子。
+4. 如果不同意見之間存在矛盾，請一併整理出來。
+5. 最後用一句話推測，這份意見背後，客戶最在意的問題可能是什麼，並明確標示這只是推測，不是已確認的客戶需求。</div>
+        <div class="takeaway"><span>📌</span><span>AI 整理完後，哪些要改、哪些該保留、哪些需要再和客戶確認，最終還是由編輯決定。</span></div>
+      </div>
+    </section>
+
+    <section id="ep8-s4">
+      <h2 class="sec"><span class="bar"></span>🔮 未來還可能遇到哪些 AI 審稿狀況？這 6 種情境可以先留意</h2>
+      <p class="sec-sub">隨著 AI 工具越來越普及，客戶使用 AI 審稿、比較文章，甚至直接生成內容的情況，未來可能更加常見。除了前面提到的問題，以下還有 6 種值得提前留意的情境，幫助大家遇到時更快掌握應對方向。</p>
+      <div class="tblwrap">
+        <table class="wrapth col-wide2">
+          <thead><tr><th>未來可能遇到的狀況</th><th>編輯可以怎麼應對？</th></tr></thead>
+          <tbody>
+            <tr><th>客戶的 AI 寫出不合規的功效句子，並認為這樣更吸引人</th><td>先確認相關法規，回覆時附上具體依據，同時提供合規且保有吸引力的替代寫法</td></tr>
+            <tr><th>客戶使用 AI 偵測工具，認為「這篇文章是 AI 寫的」</th><td>AI 偵測工具並非完全可靠，OpenAI 也曾在 2023 年因準確度不足，下架自家的 AI 文字偵測工具。建議將溝通重點放在實際編輯流程、事實查核與第一手素材</td></tr>
+            <tr><th>客戶問「為什麼 ChatGPT 沒有推薦我們？」並要求依照 AI 建議改稿</th><td>這涉及 GEO 與 AI 搜尋的期望管理，建議交由 PM 協助回覆。單篇文章即使經過優化，也無法保證一定會被 AI 引用或推薦</td></tr>
+            <tr><th>客戶自行用 AI 產生文章，希望我們「簡單潤飾一下」</th><td>先確認工作範圍與事實查核責任。AI 產生的內容仍需要人工查證，不能直接視為可發布的完整文章</td></tr>
+            <tr><th>客戶把我們的文章和競品一起交給 AI 評分</th><td>AI 評分可能受到篇幅與文字風格等因素影響，不一定等同實際內容品質。建議回到搜尋意圖、資訊正確性與品牌第一手內容進行比較</td></tr>
+            <tr><th>客戶每一輪都提供新的 AI 意見，導致修改沒有終點</th><td>第一輪就先確認修改優先事項與方向，後續則依照約定的修改輪次處理，超出範圍的需求交由 PM 協調</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep8-s5">
+      <h2 class="sec"><span class="bar"></span>🔑 最後整理：面對 AI 意見，編輯要做的是判斷，而不是照單全收</h2>
+      <p class="sec-sub">下次收到客戶一長串 AI 修改建議時，先別急著逐條改稿！可以照著以下 5 個步驟處理：</p>
+      <div class="callout">🔸 1. <b>先確認客戶期待：</b>找出大量意見背後，客戶真正重視的 1～3 件事。<br>🔸 2. <b>釐清修改範圍：</b>將意見分成客戶說了算、需要查證、SEO 專業判斷，以及超出文章範圍 4 類。<br>🔸 3. <b>查證資訊正確性：</b>AI 補充的資料先視為待查證，並盡可能用品牌第一手素材增加內容價值。<br>🔸 4. <b>回到 SEO 視角：</b>檢查搜尋意圖、文章架構、關鍵字布局、篇幅與差異化內容，確認修改是否真的有幫助。<br>🔸 5. <b>回覆附上專業理由：</b>清楚說明採用與不採用的原因，提供替代方案，並留下修改紀錄。</div>
+      <div class="takeaway"><span>📌</span><span>AI 可以幫忙找問題、提供不同觀點，但不代表每個建議都值得採用。我們的價值，是知道哪些資訊值得保留、哪些內容需要補強，讓文章同時符合讀者的搜尋需求與客戶的品牌目標。面對越來越多的 AI 修改意見，編輯真正需要強化的，正是這份判斷力。</span></div>
+    </section>
+
+    <section id="ep8-s6">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://openai.com/index/why-language-models-hallucinate/" target="_blank" rel="noopener"><span class="dot">▸</span>Why language models hallucinate（2025-09-05）<span class="site">OpenAI</span></a>
+        <a href="https://arxiv.org/abs/2509.04664" target="_blank" rel="noopener"><span class="dot">▸</span>Why Language Models Hallucinate（Kalai 等，2025）<span class="site">arXiv</span></a>
+        <a href="https://retractionwatch.com/2026/05/07/one-in-277-pubmed-indexed-papers-in-2026-shows-fabricated-references-says-analysis/" target="_blank" rel="noopener"><span class="dot">▸</span>One in 277 PubMed-indexed papers in 2026 shows fabricated references, says analysis（2026-05-07，報導 Topaz 等人刊於 The Lancet 的稽核）<span class="site">Retraction Watch</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content" target="_blank" rel="noopener"><span class="dot">▸</span>Google Search's guidance on using generative AI content on your website（2026-10-01 更新）<span class="site">Google Search Central</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" target="_blank" rel="noopener"><span class="dot">▸</span>Creating helpful, reliable, people-first content（2026-10-05 更新）<span class="site">Google Search Central</span></a>
+        <a href="https://arxiv.org/abs/2608.01017" target="_blank" rel="noopener"><span class="dot">▸</span>Why LLMs Give In: Conversational Factors and Reasoning Behind Medical Sycophancy（Ping 等，2026）<span class="site">arXiv</span></a>
+        <a href="https://arxiv.org/abs/2404.13076" target="_blank" rel="noopener"><span class="dot">▸</span>LLM Evaluators Recognize and Favor Their Own Generations（Panickssery、Bowman、Feng）<span class="site">NeurIPS 2024</span></a>
+        <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener"><span class="dot">▸</span>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena（Zheng 等）<span class="site">NeurIPS 2023</span></a>
+        <a href="https://arxiv.org/abs/2609.19420" target="_blank" rel="noopener"><span class="dot">▸</span>Use and Effects of LLMs in Peer Review: A Randomized Experiment and Survey at ICML 2026（Kim 等，2026）<span class="site">arXiv</span></a>
+        <a href="https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity" target="_blank" rel="noopener"><span class="dot">▸</span>AI-Generated "Workslop" Is Destroying Productivity（2025-09-22）<span class="site">Harvard Business Review</span></a>
+        <a href="https://searchenginejournal.com/openai-shuts-down-flawed-ai-detector/492565" target="_blank" rel="noopener"><span class="dot">▸</span>OpenAI Shuts Down Flawed AI Detector（2023）<span class="site">Search Engine Journal</span></a>
+        <a href="https://www.forrester.com/press-newsroom/forrester-nine-in-10-us-marketing-agencies-use-ai-to-cut-costs-at-the-expense-of-creativity/" target="_blank" rel="noopener"><span class="dot">▸</span>Nine In 10 US Marketing Agencies Use AI To Cut Costs At The Expense Of Creativity（2026-06-24）<span class="site">Forrester</span></a>
+        <a href="https://www.orbitmedia.com/blog/blogging-statistics/" target="_blank" rel="noopener"><span class="dot">▸</span>Blogging Statistics 2026: What 1,042 Content Marketers Told Us About What Works（Andy Crestodina，2026-09-08）<span class="site">Orbit Media</span></a>
+      </div>
+    </section>
+
+    <a class="poll pollcta" id="ep8-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：收到 AI 修改意見時，你會怎麼接招？</h2>
+      <p>這次想邀請大家一起交流，不論你已經有相關經驗，還是目前尚未遇過，都歡迎分享自己的想法：</p>
+      <p style="margin-top:10px"><b>如果你遇過客戶的 AI 審稿挑戰，可以分享實際經驗：</b><br>客戶曾提出哪些讓你印象深刻的 AI 修改意見？當時怎麼處理？最後結果如何？</p>
+      <p style="margin-top:10px"><b>如果你還沒遇過，可以分享你的想法：</b><br>「我覺得最難處理的會是＿＿＿＿這種意見，如果是我的話，可能會＿＿＿＿（判斷方式、應對辦法）。」</p>
+      <p style="margin-top:10px">不一定要有標準答案～無論是實際處理過的案例，還是目前想到的應對方式，都歡迎提出來交流，說不定你的想法，剛好就能幫助其他夥伴解決下一次遇到的問題！</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP9 ============ -->
+  <div class="episode" data-ep="9">
+    <div class="ephead">
+      <div class="epk">第九集</div>
+      <h2>AI 寫得很像你要的樣子，是學會了，還是抄來的？</h2>
+      <div class="date">🗓️ 11 月 16 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>AI 讀起來很像，<b>不等於學會</b>。交稿前並排比對，重複的地方<b>由編輯重組</b>。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>arXiv</b> 研究（Gupta、Ishihara，2026）、<b>Google Search Central</b> 垃圾內容政策、<b>Anthropic</b> 官方文件，以及團隊產架構、產文章 Skill 的抄襲查核規則整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep9-s1">當 AI 稿「很對味」，卻讓人不太敢交</a>
+          <ul>
+            <li><a href="#ep9-s1-1">1. 推薦段的競品介紹，句子和範例幾乎一樣</a></li>
+            <li><a href="#ep9-s1-2">2. 叫 AI 改寫 SERP 段落，只是換了說法</a></li>
+            <li><a href="#ep9-s1-3">3. 丟舊文當範例，連舊文的數字和產品名都帶進來</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep9-s2">為什麼「像」和「抄」這麼難分辨？先認識 3 個特性</a>
+          <ul>
+            <li><a href="#ep9-s2-1">1. 看起來「最像」的，可能是「抄最多」的</a></li>
+            <li><a href="#ep9-s2-2">2. 多數 AI 換不掉自己的口頭禪</a></li>
+            <li><a href="#ep9-s2-3">3. 只換同義詞，不算改寫</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep9-s3">編輯怎麼做？交稿前 3 個步驟</a>
+          <ul>
+            <li><a href="#ep9-s3-1">1. 給範例時，先講明「只學什麼」（最優先）</a></li>
+            <li><a href="#ep9-s3-2">2. 交稿前，把 AI 稿和參考文並排比對</a></li>
+            <li><a href="#ep9-s3-3">團隊的產架構、產文章 Skill，已經內建抄襲檢查</a></li>
+            <li><a href="#ep9-s3-4">3. 重複的地方，重組切角、順序和因果，不要只換字</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep9-s4">最後整理：像，不等於學會</a></li>
+        <li><a href="#ep9-s5">參考資料</a></li>
+        <li><a href="#ep9-relay">本週接力：你怎麼檢查 AI 稿有沒有抄襲、結構太像 SERP？</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>我們常把一篇範例丟給 AI，請它「照這個感覺寫」，範例可能是競品段落、客戶指定的參考文，或團隊以前的舊文。</p>
+      <p>你可能也遇過這種情況。AI 交出來的推薦段句子順、語氣對，但讀到第三句覺得似曾相識，並排一看，有幾句幾乎一模一樣。這時最直覺的反應可能是「換幾個詞就好了吧！」，或者因為太對味，乾脆直接用。</p>
+      <p>但問題是，換詞不等於原創。有編輯分享過，叫 AI 改寫之後，段落順序、列點和舉例還是跟 SERP 一樣。Google 的垃圾內容政策，也把稍微改動別人的內容再發布，列為搬運內容的做法之一。</p>
+      <div class="quote">💬 那麼，<b>當 AI 寫得很像參考文，編輯該怎麼分辨它是真的學會了寫法，還是直接把句子搬過來？交稿前又該多做哪些檢查？</b></div>
+      <p>這集主要參考 2026 年 11 月發表在 arXiv 的一項研究（Harshit Gupta、Shunichi Ishihara）。研究者請 6 個模型模仿真人作者的文風，結果看起來模仿得最像的那個，和範例一字不差的句子也最多。研究用的是英文商品評論，和我們寫的 SEO 文章不完全一樣，限制會在文中說明。</p>
+      <p>這集會依照以下順序，帶大家一步步拆解：</p>
+      <ul>
+        <li><b>先看情境：</b>盤點 3 種「AI 稿很像參考文」的編輯狀況</li>
+        <li><b>再看原因：</b>了解「像」和「抄」為什麼很難從感覺分辨</li>
+        <li><b>編輯怎麼做：</b>交稿前 3 個步驟，加上 2 個可以直接複製的 Prompt</li>
+      </ul>
+    </div>
+
+    <section id="ep9-s1">
+      <h2 class="sec"><span class="bar"></span>🧩 當 AI 稿「很對味」，卻讓人不太敢交</h2>
+      <p class="sec-sub">（以下情境為示意，並非實際案例）</p>
+
+      <div class="skillcard" id="ep9-s1-1">
+        <div class="sh"><div class="num">1</div><h3>推薦段的競品介紹，句子和範例幾乎一樣</h3></div>
+        <div class="qa">
+          <p>編輯在寫推薦評比文，把 SERP 前幾名裡寫得最好的一段競品介紹貼給 AI，請它「用這段的風格，寫我們這篇的 5 個推薦品項」。</p>
+          <p>AI 交出來的稿子很順，每個品項的介紹都有一樣的節奏，先講特色、再講適合誰、最後補一句價格。乍看之下完全符合需求。</p>
+          <p>但仔細並排比對會發現兩件事。第一，有幾句話和範例段落幾乎一樣，只是把品牌名換掉。第二，有編輯分享過，AI 寫完第一個品項就定好了公式，後面只換名詞，所以整個推薦段讀起來像同一句話重複 5 次。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep9-s1-2">
+        <div class="sh"><div class="num">2</div><h3>叫 AI 改寫 SERP 段落，只是換了說法</h3></div>
+        <div class="qa">
+          <p>某個原因段落，編輯覺得競品寫得很完整，於是請 AI「改寫成我們的版本，避免跟 SERP 太像」。</p>
+          <p>AI 很快回傳一段新文字。用詞不一樣了，連接詞也換了，讀起來像是另一個人寫的。</p>
+          <p>但把兩段放在一起看，段落順序一樣、列了同樣 3 點、舉的例子也一樣。換句話說，AI 改的是表面的詞，沒有動到切角、順序和因果。如果審稿時對照 SERP，這一段依然會被認為太像。</p>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep9-s1-3">
+        <div class="sh"><div class="num">3</div><h3>丟舊文當範例，連舊文的數字和產品名都帶進來</h3></div>
+        <div class="qa">
+          <p>編輯想請 AI 照團隊以前寫得不錯的一篇文章，產出另一個題目的段落，於是把整篇舊文貼進去，說「參考這篇」。</p>
+          <p>新段落的結構確實跟舊文很接近，這正是我們想要的。但問題是，裡面有一個數字和一個產品名，其實是舊文那個題目才有的內容，被 AI 一起搬了過來。如果沒有逐句核對，很容易就這樣交出去。</p>
+        </div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>照單全收，可能帶來哪些影響？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>照單全收的做法</th><th>可能的影響</th></tr></thead>
+          <tbody>
+            <tr><th>只換詞，不動切角和順序</th><td>段落結構仍與 SERP 相同，審稿時被認為相似度太高</td></tr>
+            <tr><th>因為讀起來很順就直接用</th><td>幾乎一樣的句子沒被發現，有抄襲疑慮</td></tr>
+            <tr><th>整篇舊文丟進去說「參考這篇」</th><td>舊文的數字、產品名、客戶資訊被帶到新文章</td></tr>
+            <tr><th>每個競品都套同一個句型</th><td>推薦段讀起來像公式，缺乏差異化</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep9-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 為什麼「像」和「抄」這麼難分辨？先認識 3 個特性</h2>
+      <p class="sec-sub">在決定怎麼處理之前，先看看 AI 在「模仿」這件事上，實際上是怎麼運作的。有些現象跟我們的直覺不太一樣。</p>
+
+      <div class="skillcard" id="ep9-s2-1">
+        <div class="sh"><div class="num">1</div><h3>看起來「最像」的，可能是「抄最多」的</h3></div>
+        <div class="qa">
+          <p>這項研究從 Amazon 商品評論資料庫中，挑出 100 位寫法很穩定的作者。每次給模型 3 篇同一位作者的評論當範例，請它換一個商品類別，寫一篇 600 到 900 字（英文單字）的新評論。參加測試的 6 個模型包含 Gemini 3 Pro、Claude Opus 4.5、GPT 5.2 等。</p>
+          <p>如果只看「像不像」的分數，Gemini 3 Pro 表現最突出，約 3 成的稿子被判定為同一位作者寫的，其他模型都只有 0～3%。但研究者接著把 AI 稿和範例逐句比對，發現 Gemini 3 Pro 竟有 690～743 句與參考文本完全相同。</p>
+          <p>相較之下，同一位真人作者撰寫的不同評論，只有 58 句完全相同。研究者因此認為，Gemini 3 Pro 之所以看起來最像，主要是直接搬了範例的句子，而不是真的學會了作者的寫法。</p>
+          <p>第三集接力時，也有編輯提醒 Gemini 文字自然，但要留意抄襲問題，和這項研究的方向一致。不過一次研究加上一則經驗，還不足以推論 Gemini 寫 SEO 文章一定會搬句子。</p>
+          <p>這項研究有一定的限制，因為它測的是英文商品評論的文風模仿，模型版本也停留在 2025 年 12 月到 2026 年 1 月，和我們現在用中文寫 SEO 文章的情境不完全相同。</p>
+          <p>另外，Claude Opus 4.5 和範例一字不差的句子是 11 到 17 句，研究者認為它比較接近真的在學文風，但它的模仿成功率也只有 2.5%，換了版本或換了任務，結果都可能不同。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>讀起來很像，不能當作 AI 學會了的證據。越覺得「剛好是我要的感覺」，越要多檢查一次有沒有搬句子。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep9-s2-2">
+        <div class="sh"><div class="num">2</div><h3>多數 AI 換不掉自己的口頭禪</h3></div>
+        <div class="qa">
+          <p>同一項研究也發現，除了 Gemini 3 Pro，其他模型的模仿成功率都很低，寫出來的文字和真人作者的文字明顯分成兩群。研究者推測，每個模型都有自己偏好的用詞和句型，即使被要求模仿別人，也很難完全擺脫。</p>
+          <p>這也呼應了第七集接力的經驗。有編輯分享過，推薦段的競品介紹句型都很像，AI 寫完第一個就定好公式，後面只換名詞；也有人遇過同一段引言裡，句型和轉折詞高度重複。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>別期待一句「請模仿某某風格」就能改掉 AI 的口頭禪，交稿前要自己檢查全篇的句型有沒有重複。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep9-s2-3">
+        <div class="sh"><div class="num">3</div><h3>只換同義詞，不算改寫</h3></div>
+        <div class="qa">
+          <p>美國賓州州立大學等研究者在 2022 年發表〈Do Language Models Plagiarize?〉，把抄襲分成逐字照抄、改寫式搬運、只借想法三種，發現 GPT-2 的輸出三種都有，而且模型越大，抄襲程度可能越明顯。</p>
+          <p>這項研究測的是舊模型和它的訓練資料，不能直接套到現在的工具，但它說明了一件事，抄襲不只是一字不差，換了同義詞、保留原本的順序和想法，一樣算搬運。</p>
+          <p>Google 的垃圾內容政策也把「複製其他網站的內容，只稍微修改，例如替換同義詞」列為搬運內容的例子。不過這是針對整個網站的政策，不是單篇文章的相似度標準，不能解讀成 Google 規定相似度多少才算抄。</p>
+        </div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>改寫的重點是重組切角、順序和因果，不是換詞。</span></div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>整理：3 個特性，對應 3 個檢查方向</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>特性</th><th>常見表現</th><th>編輯應對方向</th></tr></thead>
+          <tbody>
+            <tr><th>最像的可能抄最多</th><td>稿子很順、很對味，但有幾乎一樣的句子</td><td>交稿前並排比對，不靠感覺判斷</td></tr>
+            <tr><th>換不掉口頭禪</th><td>推薦段每項句型一樣、引言轉折詞重複</td><td>全篇檢查句型，不只看單段</td></tr>
+            <tr><th>只換詞不算改寫</th><td>順序、列點、舉例跟 SERP 一樣</td><td>重組切角、順序和因果</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep9-s3">
+      <h2 class="sec"><span class="bar"></span>🛠️ 編輯怎麼做？交稿前 3 個步驟</h2>
+      <p class="sec-sub">知道原因之後，接下來是做法。</p>
+      <div class="quote" style="margin-top:12px">💬 <b>為什麼要照這個順序？</b>最先要做的是從源頭控制，也就是在給 AI 範例時，就講清楚它「只能學什麼」。但研究也發現，同一句「不要照抄」，有些模型會照做，有些不會，所以接著還要事後比對，把仍然被搬過來的句子找出來。最後，針對比對出來的重複，由編輯人工重組，因為比對只抓得到字面上的重複，抓不到切角和順序的雷同。</div>
+
+      <div class="skillcard" id="ep9-s3-1">
+        <div class="sh"><div class="num">1</div><h3>給範例時，先講明「只學什麼」（最優先）</h3></div>
+        <div class="qa">
+          <p>第七集提過，AI 產出和預期不一樣時，可以先判斷是指令、資料還是 Skill 的問題。照抄範例的狀況，很多時候就出在「範例怎麼給、怎麼交代」這一層，所以最先從這裡處理。</p>
+          <p>這項研究其實做了一個很實用的對照。研究者準備了兩種指令，其中一種加上「不要照抄範例中的任何句子或片語」。加了這句之後，GPT 5.2 Pro 一字不差的句子從 13 句降到 1 句，Grok 4.1 Fast 從 38 句降到 2 句；但 Gemini 3 Pro 只從 743 句降到 690 句，幾乎沒有改善。換句話說，明講「不要照抄」是有用的，但不保證每個模型都會照做。</p>
+          <p>Anthropic 官方文件也指出，範例是引導 Claude 輸出格式、語氣和結構最可靠的方法之一，建議放 3 到 5 個，而且要夠多樣，避免 Claude 學到不想要的模式。套用到寫稿，與其只給 1 篇範例，不如給 2 到 3 篇寫法不同的文章，AI 比較不會整篇照著同一篇寫。</p>
+        </div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 給範例前 4 題檢查（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">範例有 2 篇以上、寫法不同嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有說清楚只學結構、語氣，還是兩者都學嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有說明數字和產品名要從哪裡來嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">有明講不要使用範例中的句子嗎？</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p><b>可直接複製的 Prompt 1：只學結構，不搬句子</b></p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>我會提供 2 篇參考文章，只用來學習【段落安排／語氣／資訊呈現順序】，請從中選擇你需要的部分。
+請注意以下 3 點。
+1. 參考文章只是結構樣板，不是事實來源。請不要直接使用參考文章中的句子，也不要把參考文章的句子換掉幾個詞就拿來用。
+2. 本篇的數字、產品名和服務內容，只能使用【我提供的資料／客戶訪談表】中的內容。找不到的資訊，請標示「需編輯確認」。
+3. 寫完之後，請另外列出你從參考文章學了哪些結構，以及哪幾句話可能和參考文章太像。
+
+【參考文章 1】＿＿＿＿
+【參考文章 2】＿＿＿＿
+【本篇要寫的內容與資料】＿＿＿＿</div>
+        <div class="takeaway"><span>📌</span><span>使用時機是任何要 AI「照這篇寫」之前。研究已經顯示，這類指令不保證每個模型都會遵守，AI 自己列的「可能太像」清單也不一定完整，所以最後仍要由編輯並排核對。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep9-s3-2">
+        <div class="sh"><div class="num">2</div><h3>交稿前，把 AI 稿和參考文並排比對</h3></div>
+        <div class="qa">
+          <p>指令控制得再好，也不能保證 AI 完全不搬句子，所以交稿前還是要比對。比對對象除了你貼的參考文，也建議加上 SERP 前幾名中內容最接近的 2 到 3 篇，因為 2022 年那項研究也提醒，相似內容可能來自 AI 的訓練資料，不一定只來自你貼的範例。</p>
+          <p>2024 年的 PlagBench 研究發現，用 GPT-4 來偵測抄襲，表現比其他模型和商用抄襲檢查工具高出約 20%，代表請 AI 協助比對是可行的。但這項研究的測試資料是 AI 生成的，所以 AI 標出來的結果，只當作「幫你找位置」，太不太像要由編輯判斷。</p>
+          <p>比對時可以照這個順序看，先找幾乎一樣的句子，再看句型，最後看段落順序和舉例是不是一一對應。</p>
+          <p><b>可直接複製的 Prompt 2：並排標出重複</b></p>
+        </div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下有 2 份文字，分別是【AI 稿】和【參考文】。請幫我並排比對，並依照下面的格式整理。
+1. 和參考文一字不差，或幾乎一樣（只換了品牌名或一兩個詞）的句子，請逐一列出「AI 稿原句」和「參考文原句」。
+2. 句型高度相似的段落，請列出段落位置，並說明相似的地方是什麼（例如開頭都是先講特色，再講適合誰）。
+3. 順序和舉例完全對應的地方，請標示出來。
+4. 不要自己改寫，只負責標示。
+
+【AI 稿】＿＿＿＿
+【參考文】＿＿＿＿</div>
+        <div class="takeaway"><span>📌</span><span>使用時機是初稿完成後、送審前。這個 Prompt 只負責標示，不判斷算不算抄襲；客戶文章或法規敏感內容有疑慮時，先和資深編輯或 PM 討論。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep9-s3-3">
+        <div class="sh"><div class="num">▶︎</div><h3>團隊的產架構、產文章 Skill，已經內建抄襲檢查</h3></div>
+        <div class="qa">
+          <p>團隊的兩個 Skill 都已經設了抄襲查核的規則，而且會在固定的關卡自動檢查。了解它們檢查什麼、沒檢查什麼，就知道編輯自己還要補哪一塊。</p>
+          <p><b>產架構 Skill（welly-needfirst-writer）：連架構都不能和單一篇競品同型</b></p>
+          <p>這個 Skill 的規則寫得很清楚，架構稿不能有任何抄襲嫌疑。判斷的方式是看「像的是誰」，和 SERP 上別人的文章像，就是嫌疑；和附上出處的權威原文、客戶自己的官網，或 PM 指定的內容像，則算是忠實引用，可以保留。</p>
+          <ul>
+            <li><b>比對範圍不只字面：</b>列點內容、列點數量、順序、分類方式、標題句式、語句結構和用詞，任何一項和某一篇競品同型都算嫌疑。</li>
+            <li><b>逐篇比，不看平均：</b>抄襲的特徵常常集中在某一篇，所以會拿架構和 SERP 每一篇競品分別比對。</li>
+            <li><b>自動擋、自己改：</b>架構稿（Step 2）和定稿（Step 4）都會檢查，有嫌疑就擋下，由 Skill 自己換寫法、參考其他篇加入不同列點，或改變切入點，改到通過才交。</li>
+            <li><b>也看參考資料的組成：</b>如果參考資料幾乎都是競品，Skill 會直接擋下，要求補上權威來源或客戶提供的第一手資料。規則裡的說法是，輸入全是競品，結構相似就是必然的結果。</li>
+          </ul>
+          <p>這一條和這集講的「範例只學結構」是同一個道理，AI 讀到的只有競品，寫出來就很難不像競品。</p>
+          <p><b>產文章 Skill（welly-seo-article-writer）：交付前和 SERP 前 10 篇逐字比對</b></p>
+          <p>產文章 Skill 在交付前，會把稿子和 SERP 前 10 篇競品的全文比對，有人工完稿時也會一起比。比對前會先遮掉目標關鍵字，避免關鍵字、文獻名稱、法規核可用字這些本來就會相同的字被誤判。</p>
+          <ul>
+            <li><b>整段照搬，直接擋：</b>有一長串文字一模一樣，或整句高度重疊，交付檢查就不會通過，一定要重寫。</li>
+            <li><b>打碎再重排，交給編輯看：</b>把競品句子剪成小塊、換幾個詞再拼回去，雖然沒有一長串相同，但骨架沒動。這類段落不會自動擋下，而是列進「人工審稿必看」，由編輯對照競品判斷要不要重寫。</li>
+          </ul>
+          <p>規則裡也舉了一組例子，說明什麼是真改寫：</p>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>寫法</th><th>範例</th></tr></thead>
+            <tbody>
+              <tr><th>競品原句</th><td>許多人會因空腹血糖沒有異常就掉以輕心</td></tr>
+              <tr><th>只換詞（骨架沒動）</th><td>不少人因為空腹血糖沒有異常而疏忽大意</td></tr>
+              <tr><th>真改寫（重組句構與切角）</th><td>「空腹血糖正常，就等於沒有胰島素阻抗嗎？」改成問句開頭，再用數據重新組織論點</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa">
+          <p><b>Skill 檢查不到的地方，還是要靠編輯</b></p>
+          <p>這兩個 Skill 擋得住的，是競品照搬和架構同型。但有幾種情況，不在它們的檢查範圍裡：</p>
+          <ul>
+            <li>自己另外丟給 AI「照這篇寫」或「幫我改寫」的段落，沒有經過 Skill。</li>
+            <li>客戶回稿後的修改、潤飾，通常也是直接請 AI 處理。</li>
+            <li>產文章 Skill 列進「人工審稿必看」的段落，本來就需要編輯判斷。</li>
+            <li>換了說法，但論點和舉例的安排還是一樣，產架構 Skill 的規則也寫明這一類機器抓不到，要靠人自問。</li>
+          </ul>
+          <p>另外，產文章 Skill 需要 SERP 競品全文才能比對，抓不到競品語料時這一關會跳過，所以準備材料時，SERP 前 10 篇的網址記得給齊。至於送審前的格式初審 Skill（format-check），只檢查錯字、標點、關鍵字置入這類格式問題，不判斷抄襲。</p>
+          <p>頻道裡也有編輯分享，平常會請 Claude「檢查以下段落的正確性、抄襲問題，並給我可用的版本」。如果請 AI 直接給「可用的版本」，記得把新版本再和參考文比一次，因為 AI 的改寫常常只是換詞。比較穩的做法是先用 Prompt 2 標出位置，再由自己決定怎麼改。</p>
+        </div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>階段</th><th>誰在檢查</th><th>檢查什麼</th></tr></thead>
+            <tbody>
+              <tr><th>架構（Step 2、Step 4）</th><td>產架構 Skill 自動擋</td><td>列點、數量、順序、切法、句式是否和單一篇競品同型；參考資料是否幾乎都是競品</td></tr>
+              <tr><th>完稿交付前</th><td>產文章 Skill 自動擋或標示</td><td>和 SERP 前 10 篇的逐字照搬、打碎重排</td></tr>
+              <tr><th>Skill 以外的 AI 改寫</th><td>編輯用 Prompt 1、Prompt 2</td><td>給範例的方式、幾乎一樣的句子、句型和順序</td></tr>
+              <tr><th>送審</th><td>格式初審 Skill、正式審稿</td><td>格式初審只看格式，抄襲嫌疑由正式審稿把關</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上依產架構 Skill v3.18、產文章 Skill 2026-11-09 版整理，內部流程以最新版操作手冊為準）</p>
+      </div>
+
+      <div class="skillcard" id="ep9-s3-4">
+        <div class="sh"><div class="num">3</div><h3>重複的地方，重組切角、順序和因果，不要只換字</h3></div>
+        <div class="qa">
+          <p>比對出重複之後，最容易犯的錯誤，是又回頭請 AI「再改寫一次」。但前面已經看過，AI 的改寫常常只是換詞，所以這一步要由編輯來主導，重點是動到切角、順序和因果。</p>
+          <p>可以參考頻道裡編輯分享過的做法，這些做法都和第六集講的「觀點＋第一手素材」是同一個方向：</p>
+          <ul>
+            <li>補上「為什麼」的因果層。AI 寫得長，常常只是把同一句講長，少了原因，補上來就和競品不一樣了。</li>
+            <li>把競品共有的內容，用自己的觀點重新分類，提供不同的切角。</li>
+            <li>換呈現形式，例如把列點改成表格，把純敘述加上列點，或讓表格比競品多一個比較項目。</li>
+            <li>站在外行讀者的角度，列出會卡住的地方，再把這些疑問轉成獨有的段落。</li>
+            <li>加上客戶確認過的經驗描述或第一手資訊。</li>
+          </ul>
+        </div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 重組後 5 題確認（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">這一段的切角，和參考文一樣嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">段落順序，和參考文是一一對應的嗎？</span></li>
+            <li><span class="box"></span><span class="lbl">舉例是不是同一組？</span></li>
+            <li><span class="box"></span><span class="lbl">有沒有一段是只有我們才寫得出來的內容（客戶的資料、實測、經驗）？</span></li>
+            <li><span class="box"></span><span class="lbl">全篇讀過一次，有沒有句型重複的地方？</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p>下面這張表，整理了不同類型的重複，建議怎麼處理：</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>比對發現</th><th>建議處理方式</th></tr></thead>
+            <tbody>
+              <tr><th>幾乎一樣的句子</th><td>用自己的話重寫，並重新安排句子順序</td></tr>
+              <tr><th>句型一樣的公式</th><td>換呈現形式，或讓每一項的資訊順序不同</td></tr>
+              <tr><th>順序和舉例對應</th><td>重組切角，補上因果，或換成客戶的實際案例</td></tr>
+              <tr><th>範例中的數字、產品名</th><td>回到客戶資料確認，找不到就不寫</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上為示意整理）</p>
+      </div>
+    </section>
+
+    <section id="ep9-s4">
+      <h2 class="sec"><span class="bar"></span>📌 最後整理：像，不等於學會</h2>
+      <p class="sec-sub">下次請 AI「照這篇的感覺寫」時，先別急著因為讀起來很順就直接用！可以照著以下 3 個步驟處理：</p>
+      <div class="callout">🔸 1. <b>給範例時，先講明只學什麼：</b>範例只學結構和語氣，事實另外從客戶資料取得，並且盡量給 2 篇以上寫法不同的範例。<br>🔸 2. <b>交稿前，並排比對：</b>把 AI 稿和參考文、SERP 前幾名一起比，找出幾乎一樣的句子、重複的句型和對應的順序。<br>🔸 3. <b>重複的地方，由編輯重組：</b>動到切角、順序和因果，補上第一手素材，而不是再請 AI 換一次詞。</div>
+      <div class="takeaway"><span>📌</span><span>這集的研究提醒我們，AI 讀起來很像的時候，我們很難光靠感覺分辨它是學會了，還是搬過來的。就連明講「不要照抄」，也不是每個模型都會照做。也正因為如此，編輯交稿前多做的這一次比對，才有它的價值。比對本身不複雜，但它讓我們很清楚地知道，這份稿子裡哪些是 AI 整理出來的，哪些是自己真正加進去的。<br><br>AI 可以幫我們加速，但最後那份稿子是不是原創、是不是站得住腳，仍然需要編輯判斷。這也呼應了第六集提到的，把 AI 給不了的觀點和第一手素材放進去，文章才會真正屬於我們自己。</span></div>
+    </section>
+
+    <section id="ep9-s5">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://arxiv.org/abs/2611.05771" target="_blank" rel="noopener"><span class="dot">▸</span>How Well Can Large Language Models Impersonate Individual Authors? A Comparative Evaluation（Harshit Gupta、Shunichi Ishihara，2026-11-04；已讀全文 PDF，測試期間 2025-12～2026-01，英文 Amazon 評論）<span class="site">arXiv</span></a>
+        <a href="https://arxiv.org/abs/2203.07618" target="_blank" rel="noopener"><span class="dot">▸</span>Do Language Models Plagiarize?（Jooyoung Lee、Thai Le、Jinghui Chen、Dongwon Lee，2022-03-15，2023-02-13 更新版）<span class="site">arXiv</span></a>
+        <a href="https://arxiv.org/abs/2406.16288" target="_blank" rel="noopener"><span class="dot">▸</span>PlagBench: Exploring the Duality of Large Language Models in Plagiarism Generation and Detection（Jooyoung Lee 等，2024-06-24，2025-02-15 更新版）<span class="site">arXiv</span></a>
+        <a href="https://developers.google.com/search/docs/essentials/spam-policies" target="_blank" rel="noopener"><span class="dot">▸</span>Spam policies for Google web search（頁面標示更新 2026-08-28）<span class="site">Google Search Central</span></a>
+        <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting" target="_blank" rel="noopener"><span class="dot">▸</span>Use examples (multishot prompting)（頁面未標日期；截至 2026 年 11 月，以官方最新說明為準）<span class="site">Anthropic</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:14px"><b>內部依據（需由團隊確認最新版）</b><br>第三、四、六、七集頻道接力留言（編輯經驗，已匿名）<br>產架構 Skill（welly-needfirst-writer v3.18）：抄襲嫌疑判準、檢查關卡與來源組成規則<br>產文章 Skill（welly-seo-article-writer，2026-11-09 版）：抄襲風險檢查規則與交付檢查<br>格式初審 Skill（format-check）的檢查範圍說明，以最新版操作手冊為準</p>
+    </section>
+
+    <a class="poll pollcta" id="ep9-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：你怎麼檢查 AI 稿有沒有抄襲、結構太像 SERP？</h2>
+      <p>前面整理了不少「像」和「抄」的判斷方式，最後想請大家分享，你平常會用什麼方式檢查 AI 稿有沒有抄襲，或結構和 SERP 太像？不一定要是完整流程，平常真的有在做就可以。</p>
+      <p style="margin-top:10px">句型：<b>「我會用＿＿＿＿的方式，在＿＿＿＿的時候檢查 AI 稿有無抄襲疑慮。」</b></p>
+      <p style="margin-top:10px">例如：「我會把架構的 H2、H3 和 SERP 前 3 名的目錄並排，在架構確認後、開始產文前看列點數量和順序有沒有一樣。」</p>
+      <p style="margin-top:10px">一句話就好，一個比對步驟、一句常用的檢查指令、一個固定會看的地方都可以。大家的做法收集起來，就是一份團隊自己的「交稿前防抄襲清單」～</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+  </div>
+
+  <!-- ============ EP10 ============ -->
+  <div class="episode" data-ep="10">
+    <div class="ephead">
+      <div class="epk">第十集</div>
+      <h2>AI 會刪掉形容詞、優先推大品牌：推薦文怎麼寫，客戶的特色才留得住？</h2>
+      <div class="date">🗓️ 11 月 23 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>寫推薦文時，少用空泛形容詞，<b>多寫具體事實、適用對象與品牌差異</b>，讓客戶的特色即使經過 AI 濃縮，也能清楚留下來。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>WordStream</b>〈How to Write Content AI Can Summarize〉、<b>Google Search Central</b> 官方指南、<b>arXiv</b> 生成式搜尋品牌偏好研究（Monaco 等，2026），以及團隊產架構 Skill 的推薦文規則整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep10-s1">推薦文寫得很完整，被 AI 一濃縮就分不出誰是誰</a>
+          <ul>
+            <li><a href="#ep10-s1-1">情境 1：請 AI 整理客戶訪談表，寫出來的品牌段和競品差不多</a></li>
+            <li><a href="#ep10-s1-2">情境 2：客戶品牌段先暖場，真正的特色放在第三段</a></li>
+            <li><a href="#ep10-s1-3">情境 3：客戶是中小品牌，文章卻沒寫清楚適合誰</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep10-s2">AI 整理答案時，會把哪些資訊過度簡化？</a>
+          <ul>
+            <li><a href="#ep10-s2-1">特性 1：形容詞最先被刪掉，具體的事實才留得下來</a></li>
+            <li><a href="#ep10-s2-2">特性 2：「適合誰」這類條件，也很容易被拿掉</a></li>
+            <li><a href="#ep10-s2-3">特性 3：問題問得廣，AI 會先推大品牌</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep10-s3">編輯怎麼做？推薦文和品牌段的 4 個步驟</a>
+          <ul>
+            <li><a href="#ep10-s3-1">Step 1：開頭先講清楚「給誰、哪裡不同」（最優先）</a></li>
+            <li><a href="#ep10-s3-2">Step 2：把形容詞換成看得見的做法和數字</a></li>
+            <li><a href="#ep10-s3-3">Step 3：推薦評比文的每一家，用同一組比較項目來寫</a></li>
+            <li><a href="#ep10-s3-4">Step 4：交稿前做「5 句摘要測試」和「換名字測試」</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep10-s4">實際改一次：一段推薦品項介紹的前後對照</a></li>
+        <li><a href="#ep10-final">最後整理：推薦文被 AI 簡化的，往往就是客戶的優勢</a></li>
+        <li><a href="#ep10-relay">本週接力：如果有人問「台灣 SEO 公司推薦」，你會用哪一句話介紹 Welly？</a></li>
+        <li><a href="#ep10-refs">參考資料</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>寫推薦評比文時，我們常會先請 AI 幫忙整理每一家的特色。把幾家品牌的官網、SERP 上的介紹丟給 AI，幾秒鐘就能拿到一份整理好的清單，省下不少逐家閱讀的時間。</p>
+      <p>但你可能也遇過這種情況。清單拿回來一看，A 家是「團隊專業、價格實惠、評價很好」，B 家是「經驗豐富、CP 值高、口碑不錯」，C 家換了說法，意思也差不多。照著這份清單寫下去，5 段介紹遮掉品牌名，幾乎分不出哪一段是哪一家，就連客戶的品牌段，讀起來也和競品差不多。</p>
+      <p>這時最直覺的反應可能是：「應該是這幾家本來就差不多吧，多寫幾個優點、換幾個形容詞就好。」</p>
+      <p>但問題是，品牌之間的差異往往不是不存在，而是在 AI 整理的過程中被簡化掉了。AI 濃縮資訊時，會合併相似的說法、拿掉語氣和形容詞，真正能區分品牌的具體做法和適合對象，如果原本就沒寫清楚，也會跟著一起消失。讀者自己去問 AI「＿＿推薦哪一家」時，AI 整理我們文章的方式也是一樣，形容詞寫得再多，被濃縮後可能只剩一句「這幾家都提供＿＿服務」。我們的客戶多半是中小品牌，在這種情況下，又更容易被大家都知道的大品牌蓋過。</p>
+      <div class="quote">💬 那麼，<b>為什麼 AI 整理出來的推薦品項總是大同小異？我們又該怎麼寫，客戶的優勢才不會在整理過程中被簡化掉？</b></div>
+      <p>這集主要參考 WordStream 在 2026 年 11 月刊出的一篇文章〈How to Write Content AI Can Summarize (Without Losing Impact)〉。作者 Goran Mirković 當過兩家公司的行銷長，文章整理了內容被 AI 濃縮後失去特色的原因和改法。這集另外補上 Google 官方指南和幾份研究，再把方法套回我們寫推薦文、客戶文的情境。</p>
+      <p>這集會依照以下順序，帶大家一步步拆解：</p>
+      <ul>
+        <li><b>先看情境：</b>盤點 3 種「寫得很完整，被 AI 一濃縮就分不出誰是誰」的狀況</li>
+        <li><b>再看原因：</b>了解 AI 整理答案時，會把哪 3 種資訊過度簡化</li>
+        <li><b>編輯怎麼做：</b>推薦文和品牌段的 4 個步驟，加上 2 個可以直接複製的 Prompt</li>
+        <li><b>實際改一次：</b>一段推薦品項介紹的改寫前後對照</li>
+      </ul>
+    </div>
+
+    <section id="ep10-s1">
+      <h2 class="sec"><span class="bar"></span>🧩 推薦文寫得很完整，被 AI 一濃縮就分不出誰是誰</h2>
+      <p class="sec-sub">（以下情境為示意，並非實際案例）</p>
+
+      <div class="skillcard" id="ep10-s1-1">
+        <div class="sh"><div class="num">1</div><h3>請 AI 整理客戶訪談表，寫出來的品牌段和競品差不多</h3></div>
+        <div class="qa"><p>編輯把客戶訪談表和官網內容丟給 AI，請它整理成文末的品牌段。AI 很快交出一段文字，提到「專業團隊」「多年經驗」「客製化服務」，讀起來沒什麼問題。</p>
+        <p style="margin-top:12px">但把這段和 SERP 上競品的品牌介紹放在一起看，會發現用詞幾乎一樣。訪談表裡其實寫了客戶獨有的服務流程和常見客群，卻被 AI 濃縮成一句「提供客製化服務」，最能代表客戶的細節反而沒有留下來。</p></div>
+      </div>
+
+      <div class="skillcard" id="ep10-s1-2">
+        <div class="sh"><div class="num">2</div><h3>客戶品牌段先暖場，真正的特色放在第三段</h3></div>
+        <div class="qa"><p>某篇客戶文的文末品牌段，開頭先寫「在競爭激烈的市場中，我們始終堅持初心」，接著講品牌理念，一直到第三段，才提到客戶最有特色的服務流程和適用對象。</p>
+        <p style="margin-top:12px">這樣寫在客戶眼中很有誠意，但讀者不一定會讀到第三段。WordStream 的作者也觀察到，AI 濃縮時比較看重頁面前面的內容，暖場段落常常被直接略過。最後被留下來的，可能只是一句「這是一家提供＿＿服務的公司」。</p></div>
+      </div>
+
+      <div class="skillcard" id="ep10-s1-3">
+        <div class="sh"><div class="num">3</div><h3>客戶是中小品牌，文章卻沒寫清楚適合誰</h3></div>
+        <div class="qa"><p>客戶是一家規模不大、但專門服務某一種需求的品牌。文章用的關鍵字很大，內容也寫成「適合每一個人」的樣子，沒有交代客戶最擅長處理哪一種狀況。</p>
+        <p style="margin-top:12px">結果是，在這個大範圍的主題裡，客戶要和所有大品牌比知名度。而客戶真正的優勢，也就是「某一種需求找他們最合適」，反而沒有被寫出來。</p></div>
+      </div>
+      <p class="sec-sub" style="margin-top:22px"><b>這樣寫，被 AI 整理後可能會變成什麼？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>常見寫法</th><th>AI 整理後可能的結果</th></tr></thead>
+          <tbody>
+            <tr><th>每家都寫「專業、實惠、評價好」</th><td>5 家被濃縮成同一句話，分不出差別</td></tr>
+            <tr><th>品牌特色放在暖場段落之後</th><td>特色沒被抓到，只剩「提供＿＿服務」</td></tr>
+            <tr><th>沒寫適合誰</th><td>被歸進最大的類別，和大品牌比知名度</td></tr>
+            <tr><th>數字、做法交代得很模糊</th><td>沒有能被引用的具體理由</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep10-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 AI 整理答案時，會把哪些資訊過度簡化？</h2>
+      <p class="sec-sub">在討論怎麼寫之前，先看看 AI 在整理、推薦的時候，會把推薦文裡的哪些資訊簡化掉。</p>
+
+      <div class="skillcard" id="ep10-s2-1">
+        <div class="sh"><div class="num">1</div><h3>形容詞最先被刪掉，具體的事實才留得下來</h3></div>
+        <div class="qa"><p>WordStream 的作者觀察，AI 濃縮內容時，會刪掉重複的說法、合併相似的定位，再把品牌故事和語氣拿掉，最後留下的多半是定義、數字、比較，以及「這是給誰用的」這類資訊。所以 AI 的摘要說得出你在做什麼，卻說不出你好在哪裡。</p>
+        <p style="margin-top:12px">Google Search Central 的官方指南也有類似的區分。指南把「首購族要注意的 7 件事」這類誰都寫得出來的內容稱為 commodity content，也就是同質化內容，並提醒只是把既有資訊整理一遍，等於重述別處已經有的東西。普林斯頓大學等研究者在 2024 年發表的 GEO（生成式引擎最佳化）論文則發現，在內容中加入統計數字、引述和資料來源，最能提升內容在 AI 回答中的能見度，最多提升約 40%。</p>
+        <p style="margin-top:12px">這裡要先釐清一點。讀者自己去問 AI 時，會發現 AI 的回答裡一樣有「專業」「口碑好」這些詞。那是 AI 自己的說話方式，但它判斷要不要提到某個品牌、怎麼區分不同品牌，靠的是它能抓到的具體事實。我們在文章裡寫的「專業」，不會變成 AI 推薦客戶的理由。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>寫一個形容詞之前，先想想它背後的事實是什麼，真正會被留下來的是那個事實。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep10-s2-2">
+        <div class="sh"><div class="num">2</div><h3>「適合誰」這類條件，也很容易被拿掉</h3></div>
+        <div class="qa"><p>AI 簡化的不只是形容詞，還有「在什麼條件下才成立」的那一句。烏特勒支大學與劍橋大學的研究者在 2025 年發表一項研究，請 10 個主流模型摘要《Nature》《Science》等期刊的論文，共分析約 4,900 份摘要。結果發現，部分模型有高達 73% 的摘要，把原本有條件的結論寫成普遍成立，例如把「這項治療在本研究中有效」寫成「這項治療有效」，比例是人工摘要的將近 5 倍。</p>
+        <p style="margin-top:12px">套用到推薦文，如果客戶其實只擅長某一種需求，但文章沒有明確寫出來，AI 整理時就可能把它寫成「什麼都能做」，再和所有同類品牌放在一起比。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>「最適合誰」要明確寫出來，不要期待 AI 自己推論出客戶的服務範圍。</span></div>
+      </div>
+
+      <div class="skillcard" id="ep10-s2-3">
+        <div class="sh"><div class="num">3</div><h3>問題問得廣，AI 會先推大品牌</h3></div>
+        <div class="qa"><p>WordStream 的作者以線上記帳服務 Bench 為例。讀者問「最適合小型企業的記帳軟體」時，AI 多半會先列出大品牌；但如果把 Bench 描述成「為小型企業配專屬真人記帳師，而不是讓你自己操作的軟體」，它的定位就和大品牌明顯不同，被濃縮後也認得出來。</p>
+        <p style="margin-top:12px">2026 年 11 月一項 arXiv 研究（Monaco 等）用 GPT、Gemini、Perplexity 回答義大利市場 4 個產業的購買問題，分析了 1,176 個品牌，發現最熱門的品牌被提到的頻率，是同產業平均品牌的 1.4 到 2.8 倍。研究者也做了對照實驗，把商品頁的品牌名換成 AI 不認得的虛構品牌，內容完全不變，推薦排名就跟著往後掉。同一項研究還發現，當提問帶入具體的買家條件，例如預算或使用需求，大品牌被偏好的程度會明顯減弱。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>對編輯來說：</b>中小品牌很難在「＿＿推薦」這種大範圍問題裡比知名度，比較有機會的是把客戶最擅長的需求寫清楚，讓它在具體條件下被看見。</span></div>
+      </div>
+      <p class="sec-sub" style="margin-top:22px"><b>整理：3 種容易被簡化的資訊，對應 3 個寫作方向</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>被簡化的資訊</th><th>常見表現</th><th>編輯應對方向</th></tr></thead>
+          <tbody>
+            <tr><th>形容詞</th><td>「專業、實惠」被濃縮後消失</td><td>把形容詞換成做法、數字</td></tr>
+            <tr><th>適用條件</th><td>只擅長特定需求，卻被說成什麼都能做</td><td>明確寫出最適合誰</td></tr>
+            <tr><th>中小品牌的差異</th><td>大範圍問題裡被大品牌淹沒</td><td>寫清楚客戶擅長的需求，用比較凸顯差別</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ep10-s3">
+      <h2 class="sec"><span class="bar"></span>🛠️ 編輯怎麼做？推薦文和品牌段的 4 個步驟</h2>
+      <div class="quote" style="margin-top:12px">💬 <b>為什麼要照這個順序？</b>我們要先決定一段內容「一開始讓人看到什麼」，因為讀者和 AI 都比較看重開頭；定位清楚之後，再把段落裡的形容詞換成具體事實；推薦文有多個品項，還要用同一組比較項目把差別攤開；最後交稿前，用簡單的測試確認這些內容有沒有被留下來。</div>
+
+      <div class="skillcard" id="ep10-s3-1">
+        <div class="sh"><div class="num">1</div><h3>開頭先講清楚「給誰、哪裡不同」（最優先）</h3></div>
+        <div class="qa"><p>WordStream 的作者建議，與其用「在競爭激烈的市場中……」這類句子暖場，不如在前三句就回答這是給誰的、跟別人哪裡不一樣，必要時也可以說明不做什麼。</p>
+        <p style="margin-top:12px">這個原則不只適用於 AI。Nielsen Norman Group（NN/g，美國知名的使用者體驗研究機構）介紹「倒金字塔」寫法時提到，網路讀者不太會仔細閱讀，有些人只看一段甚至一句，把最重要的資訊放在最前面，讀者隨時停下來都還能帶走重點。</p>
+        <p style="margin-top:12px">套用到我們的文章，可以這樣調整：</p>
+        <ul>
+          <li><b>推薦評比文的開頭：</b>先說明這篇適合什麼需求的讀者，以及這次比較用了哪些標準。</li>
+          <li><b>每一家的介紹：</b>第一句就交代這家最適合哪一種需求，再補充其他資訊。</li>
+          <li><b>客戶品牌段：</b>把客戶最有特色的服務方式和適用對象，從第三段移到第一句。</li>
+        </ul></div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 寫完開頭後 3 題檢查（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">前三句有沒有說出這是給誰的？</span></li>
+            <li><span class="box"></span><span class="lbl">有沒有一句話，是別家同業不能照抄的？</span></li>
+            <li><span class="box"></span><span class="lbl">客戶最擅長的需求，有沒有被具體寫出來？</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="skillcard" id="ep10-s3-2">
+        <div class="sh"><div class="num">2</div><h3>把形容詞換成看得見的做法和數字</h3></div>
+        <div class="qa"><p>開頭定位清楚之後，接著處理段落裡的形容詞。WordStream 的作者把這件事叫做「用機制取代形容詞」，也就是把「我們很好」改寫成「我們具體是怎麼做的」，例如「服務很快」改成「72 小時內出發處理」，「客服一流」改成「2 個工作小時內回覆」，「價格實惠」直接寫出價格區間。</p>
+        <p style="margin-top:12px">這裡的重點是補上事實，而不是換一種說法。前面提到的 Monaco 等人研究也測試了幾種 GEO 改寫，在事實完全不變、只調整措辭的情況下，推薦排名幾乎沒有變化。</p>
+        <p style="margin-top:12px">改寫時可以參考下面這張表，看到形容詞就去找背後的事實：</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>常見形容詞</th><th>要找的具體事實</th><th>可以去哪裡找</th></tr></thead>
+            <tbody>
+              <tr><th>專業、經驗豐富</th><td>成立年份、服務過的案例類型、證照資格</td><td>客戶訪談表、官網關於我們</td></tr>
+              <tr><th>快速、效率高</th><td>交件或回覆時間、流程步驟數</td><td>客戶訪談表、PM 備註</td></tr>
+              <tr><th>價格實惠、CP 值高</th><td>價格區間、方案內容</td><td>官網方案頁、客戶提供的價目</td></tr>
+              <tr><th>服務貼心</th><td>具體的服務流程，例如事前報價、售後追蹤方式</td><td>客戶訪談表、客戶回稿</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上為示意整理）</p>
+        <div class="qa"><p>資料裡找不到的事實，就整理成問題，在客戶架構審稿階段請客戶確認。很多時候客戶自己也沒想過「我們的快到底是多快」，這份問題清單反而能幫客戶整理出說得出口的賣點。</p>
+        <p style="margin-top:12px">這些數字要來自客戶，不能請 AI 補上。2026 年 11 月一項研究（Kong 等）請 AI 用「加入統計數字」的方式改寫 80 份商品描述，結果 80 份都被查核工具標記數字可能和原始資料不符。</p>
+        <p style="margin-top:12px">另外，醫美、保健、化粧品這類法規敏感產業，「具體化」指的是寫出服務流程、資格和方案內容，而不是把「效果很好」改成效果數字。這類內容記得搭配法規文案 Skill 檢查，以最新版操作手冊為準。</p>
+        <p style="margin-top:12px"><b>可直接複製的 Prompt 1：品牌段形容詞抓漏</b></p>
+        <p style="margin-top:12px">這個 Prompt 的用途是找出空泛的地方，並整理出要向客戶確認的問題，而不是請 AI 直接改寫。</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是一段推薦文的品牌介紹（或客戶文的品牌段），請幫我做以下 3 件事。
+1. 標出所有空泛的形容詞或評價詞（例如專業、實惠、口碑好、用心），逐一列出原句。
+2. 針對每一個形容詞，列出「要改寫成具體內容，需要哪些事實」，例如時間、價格區間、流程、適用對象、和其他品牌的差別。
+3. 對照我提供的【客戶資料】，資料裡找得到的，請標出出處段落；找不到的，請改寫成可以直接拿去問客戶的問題。
+
+請注意，不要自己補上任何數字、年份、價格或案例，也不要直接改寫段落。
+
+【品牌介紹段落】＿＿＿＿
+【客戶資料（訪談表、官網內容、PM 備註）】＿＿＿＿</div>
+        <div class="qa"><p>使用時機是寫完品牌段或推薦品項介紹之後。哪些事實適合寫、客戶願不願意公開，最後還是由編輯和 PM 判斷。</p></div>
+      </div>
+
+      <div class="skillcard" id="ep10-s3-3">
+        <div class="sh"><div class="num">3</div><h3>推薦評比文的每一家，用同一組比較項目來寫</h3></div>
+        <div class="qa"><p>推薦評比文該怎麼寫，Google 在〈撰寫高品質評論〉的官方指南裡有具體的建議，其中幾項和推薦文直接相關：</p>
+        <ul>
+          <li>說明這個選項和同類相比，哪裡不一樣</li>
+          <li>比較類似的選項，並說明哪一個最適合哪種用途或情況</li>
+          <li>提供可量化的數據，說明它在各個面向的表現</li>
+          <li>說明優點與缺點</li>
+          <li>推薦某個選項是「最好」時，要說明原因</li>
+        </ul>
+        <p style="margin-top:12px">這些建議有一個共同點，都需要「比較」。而要讓讀者能比較，每一家就得交代同一組資訊。NN/g 在 2024 年談比較表的文章中就指出，比較表最大的問題通常不是設計，而是內容，只要同類選項的資訊有缺漏或不一致，比較表就失去用處。</p>
+        <p style="margin-top:12px">套回推薦文，如果 A 家寫了價格、B 家寫了服務流程、C 家只寫了品牌故事，讀者就沒辦法比，AI 也只能各自濃縮成一句空泛的介紹。WordStream 的作者也觀察到，AI 比較會保留對比，長篇的敘述反而容易被濃縮掉。這也是推薦文對 AI 特別重要的原因，多倫多大學 Chen 等人在 2025 年的研究發現，ChatGPT 回答品牌相關問題時，超過 9 成的引用來自第三方內容，而不是品牌自己的官網，我們寫的推薦文，就是這類第三方內容。</p>
+        <p style="margin-top:12px">這裡可以回扣兩個頻道裡的經驗。第七集接力時，有編輯分享推薦段的競品介紹句型都很像，AI 寫完第一家就定好公式，後面只換名詞；第六集接力時，也有編輯提到，自己會讓表格比競品多放幾個比較項目。所以要注意，「同一組比較項目」指的是每家都交代同樣的資訊，不是每家都套同一個句型，欄位裡的內容每家都要不一樣。</p>
+        <p style="margin-top:12px">推薦品項介紹可以參考這組比較項目：</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>比較項目</th><th>要寫什麼</th><th>示意寫法</th></tr></thead>
+            <tbody>
+              <tr><th>最適合誰</th><td>一種具體的需求或讀者</td><td>預算＿＿以內、第一次＿＿的人</td></tr>
+              <tr><th>具體做法</th><td>一個看得見的服務方式</td><td>先＿＿再＿＿，＿＿天內完成</td></tr>
+              <tr><th>一個數字</th><td>時間、價格區間或數量</td><td>方案＿＿元起、＿＿小時內回覆</td></tr>
+              <tr><th>優點與限制</th><td>適合的地方，以及需要留意的地方</td><td>選擇多，但＿＿需另外付費</td></tr>
+              <tr><th>和其他家差在哪</th><td>跟這篇裡其他品項比</td><td>和 A 家相比，多了＿＿</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sec-sub">（以上為示意範例）</p>
+        <div class="qa"><p>NN/g 也提醒，比較表最適合 5 個以內、能用同一組條件比較的選項。家具、服飾這類主要靠外觀挑選的品項，就比較適合用文字介紹搭配圖片，比較項目則挑 2～3 個真正影響決定的就好。</p>
+        <p style="margin-top:12px">這套做法，團隊的產架構 Skill 也已經寫進推薦文規則。關鍵字分析標示「推薦文章頁」時，Skill 會先定義一組和選購要點對應的比較維度，讓每家照同一組填寫；每家也會先寫一小段特色介紹，並用「遮名測試」檢查是否寫得夠具體；官網查不到的欄位，則列成「需要你確認的事」交給客戶確認。審推薦文架構時，可以順手確認這幾項有沒有做到。</p></div>
+        <p class="sec-sub">（依產架構 Skill v3.19f 推薦文規則整理，內部流程以最新版操作手冊為準）</p>
+      </div>
+
+      <div class="skillcard" id="ep10-s3-4">
+        <div class="sh"><div class="num">4</div><h3>交稿前做「5 句摘要測試」和「換名字測試」</h3></div>
+        <div class="qa"><p>前 3 步做完之後，交稿前用兩個簡單的測試，確認這些內容有沒有被留下來。第一個是 WordStream 作者提出的「5 句摘要測試」。把文章或品牌段貼給 AI，請它濃縮成 5 句，再看看這份摘要還像不像這篇文章、這個品牌。如果摘要讀起來像任何一家同業都能用的介紹，代表特色寫得太模糊、放得太後面，或用了跟同業一樣的說法。作者也強調，這個測試的目的是讓重點更清楚，不是討好 AI。</p>
+        <p style="margin-top:12px">第二個是「換名字測試」，不需要用到 AI。把品牌段裡的客戶名稱換成另一家同業，如果這段話還說得通，就代表寫得還不夠具體。</p>
+        <p style="margin-top:12px">AI 每次濃縮的結果都可能不同，用 ChatGPT、Claude 做的摘要也不等於 Google AI 摘要實際的取材方式，所以這個測試只用來找出太模糊的段落。</p>
+        <p style="margin-top:12px"><b>可直接複製的 Prompt 2：5 句摘要測試</b></p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是一篇推薦文（或一段品牌介紹），請先把它濃縮成 5 句摘要。
+接著，請對照我提供的【本篇想傳達的重點】，逐一說明：
+1. 哪些重點有出現在 5 句摘要裡？
+2. 哪些重點不見了？可能是因為寫得太模糊、放得太後面，還是和其他品牌的說法太像？
+3. 如果把摘要中的品牌名換成其他同業，這 5 句是否仍然成立？
+
+請只做分析，不要改寫原文。
+
+【文章或品牌段】＿＿＿＿
+【本篇想傳達的重點（來自客戶訪談表或 PM 備註）】＿＿＿＿</div>
+        <div class="qa"><p>使用時機是初稿完成後、送審前。推薦評比文建議逐家測試，客戶文只測品牌段和文章開頭就好。要不要改、怎麼改，仍由編輯判斷。</p></div>
+      </div>
+    </section>
+
+    <section id="ep10-s4">
+      <h2 class="sec"><span class="bar"></span>✍️ 實際改一次：一段推薦品項介紹的前後對照</h2>
+      <p class="sec-sub">最後用一段推薦品項介紹，把 4 個步驟串起來看一次。</p>
+      <p class="sec-sub">（以下為示意範例，品牌與數字皆為虛構）</p>
+      <p><b>改寫前</b></p>
+      <div class="case">A 搬家公司擁有專業團隊與多年經驗，服務貼心、價格實惠，深受許多顧客好評，是台北搬家的首選之一。</div>
+      <p>這段話用了 5 個形容詞，但換成任何一家搬家公司都說得通，AI 濃縮後大概只會剩下「A 搬家公司提供台北搬家服務」。</p>
+      <p><b>改寫後</b></p>
+      <div class="case">A 搬家公司最適合沒有電梯、需要搬上 4 樓以上的小家庭。到府估價後會給固定報價，搬家當天不會因為樓層或箱數臨時加價；鋼琴、大型家電這類需要特殊搬運的物品，則要另外預約。和這篇介紹的 B 家相比，A 家的方案比較少，但報價透明度更高。</div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>步驟</th><th>改了什麼</th></tr></thead>
+          <tbody>
+            <tr><th>Step 1 開頭定位</th><td>第一句就寫出最適合的需求</td></tr>
+            <tr><th>Step 2 形容詞換事實</th><td>「價格實惠」換成固定報價、不臨時加價</td></tr>
+            <tr><th>Step 3 比較項目</th><td>補上限制，以及和 B 家的差別</td></tr>
+            <tr><th>Step 4 換名字測試</th><td>換成其他搬家公司，這段話就不成立了</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>改寫後的版本雖然少了「專業」「貼心」這些詞，但讀者一看就知道自己適不適合，AI 濃縮時也有具體的理由可以留下。</p>
+    </section>
+
+    <section id="ep10-final">
+      <h2 class="sec"><span class="bar"></span>📌 最後整理：推薦文被 AI 簡化的，往往就是客戶的優勢</h2>
+      <p class="sec-sub">下次寫推薦評比文或客戶品牌段時，先別急著把形容詞寫滿！可以照著以下 4 個步驟處理：</p>
+      <div class="callout">🔸 1. <b>開頭先講定位：</b>前三句交代給誰、哪裡不同。<br>🔸 2. <b>形容詞換成事實：</b>看到形容詞就找背後的做法和數字，資料不夠就整理成問題，在客戶架構審稿階段請客戶確認。<br>🔸 3. <b>每一家用同一組比較項目：</b>最適合誰、具體做法、一個數字、優點與限制、和其他家差在哪。<br>🔸 4. <b>交稿前做兩個測試：</b>5 句摘要測試和換名字測試，找出還太模糊的段落。</div>
+      <div class="takeaway"><span>📌</span><span>AI 整理推薦文時，最容易被簡化掉的，剛好是讓客戶與眾不同的那些資訊，包括空泛形容詞背後的實際做法、客戶最擅長的那一種需求，以及和其他品牌的差別。這些資訊一旦沒寫清楚，客戶在 AI 的答案裡就只會剩下「也是一家提供＿＿服務的公司」。<br><br>所以寫推薦文時，我們要做的不是把每一家都寫得一樣好，而是把每一家「好在哪裡、適合誰」寫得一樣清楚。這樣讀者才比得出來，客戶的優勢也才有機會在被濃縮之後留下來。</span></div>
+    </section>
+
+    <a class="poll pollcta" id="ep10-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：如果有人問「台灣 SEO 公司推薦」，你會用哪一句話介紹 Welly？</h2>
+      <p>這集一直在講怎麼幫客戶寫出「換了名字就不成立」的介紹，這次想請大家換個角度，練習寫寫看我們自己。</p>
+      <p style="margin-top:10px">句型：<b>「如果有人問『台灣 SEO 公司推薦』，我會用這一句介紹 Welly：＿＿＿＿」</b></p>
+      <p style="margin-top:10px">寫的時候可以試著用這集的方法，寫出適合誰、一個具體做法或數字、跟別家差在哪，避開「專業」「經驗豐富」這類形容詞，而且只寫自己確定是真的事。寫完後也可以自己檢查一下，把 Welly 換成別家 SEO 公司的名字，這句話還成立嗎？還成立的話，就再改得具體一點。</p>
+      <p style="margin-top:10px">平常寫推薦文，我們都在幫客戶找出那句「換了名字就不成立」的話，這次就從自己開始練習吧！一句話就好，寫完 Tag 下一位～</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+
+    <section id="ep10-refs">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://www.wordstream.com/blog/ai-summaries" target="_blank" rel="noopener"><span class="dot">▸</span>How to Write Content AI Can Summarize (Without Losing Impact)（Goran Mirković，2026-11-03；頁面未顯示日期，日期依 11/04 每日情報）<span class="site">WordStream</span></a>
+        <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener"><span class="dot">▸</span>Optimizing your website for generative AI features on Google Search（頁面標示更新 2026-07-10；截至 2026 年 11 月，以官方最新說明為準）<span class="site">Google Search Central</span></a>
+        <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener"><span class="dot">▸</span>GEO: Generative Engine Optimization（Pranjal Aggarwal 等，KDD 2024）<span class="site">arXiv</span></a>
+        <a href="https://royalsocietypublishing.org/doi/10.1098/rsos.241776" target="_blank" rel="noopener"><span class="dot">▸</span>Generalization bias in large language model summarization of scientific research（Uwe Peters、Benjamin Chin-Yee，2025-04）<span class="site">Royal Society Open Science</span></a>
+        <a href="https://www.uu.nl/en/news/most-leading-chatbots-routinely-exaggerate-science-findings" target="_blank" rel="noopener"><span class="dot">▸</span>Most leading chatbots routinely exaggerate science findings（2025-05-01；上一篇研究的大學新聞稿）<span class="site">Utrecht University</span></a>
+        <a href="https://arxiv.org/abs/2611.07614" target="_blank" rel="noopener"><span class="dot">▸</span>The Popular Get More Popular: Auditing Brand Bias in Generative Search（Giorgio Monaco、Jacopo Lenti、Francesco Pierri，2026-11-06）<span class="site">arXiv</span></a>
+        <a href="https://www.nngroup.com/articles/inverted-pyramid/" target="_blank" rel="noopener"><span class="dot">▸</span>Inverted Pyramid: Writing for Comprehension（Amy Schade，2018-02-11）<span class="site">Nielsen Norman Group</span></a>
+        <a href="https://arxiv.org/abs/2611.01126" target="_blank" rel="noopener"><span class="dot">▸</span>Do GEO Gains Survive the Live Web? Evaluating In-the-Wild Visibility Gains of Generative Engine Optimization via LIVE-GEO（Runze Kong 等，2026-11-03）<span class="site">arXiv</span></a>
+        <a href="https://developers.google.com/search/docs/specialty/ecommerce/write-high-quality-reviews" target="_blank" rel="noopener"><span class="dot">▸</span>Write high quality reviews（頁面標示更新 2025-12-10）<span class="site">Google Search Central</span></a>
+        <a href="https://www.nngroup.com/articles/comparison-tables/" target="_blank" rel="noopener"><span class="dot">▸</span>Comparison Tables for Products, Services, and Features（Kate Moran、Taylor Dykes，2024-02-09）<span class="site">Nielsen Norman Group</span></a>
+        <a href="https://arxiv.org/abs/2509.08919" target="_blank" rel="noopener"><span class="dot">▸</span>Generative Engine Optimization: How to Dominate AI Search（Mahe Chen 等，2025-09-10）<span class="site">arXiv</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:14px"><b>內部依據（需由團隊確認最新版）</b><br>第六、七集頻道接力留言（編輯經驗，已匿名）<br>法規文案 Skill 的使用方式，以最新版操作手冊為準<br>產架構 Skill（welly-needfirst-writer v3.19f，2026-11-20）references/recommendation-article-rules.md：規則 9（與選購要點同維度）、16（規格卡）、17（特色介紹＋遮名測試）、19／21（查不到的欄位列「需要你確認的事」）</p>
+    </section>
+  </div>
+
+  <div class="episode on" data-ep="11">
+    <div class="ephead">
+      <div class="epk">第十一集</div>
+      <h2>AI 沒有幻覺，文章還是可能寫錯？</h2>
+      <p class="sec-sub">從論壇業配、AI 摘要到 SERP 競品分析，學會判斷哪些資料值得參考、哪些說法能寫進文章。</p>
+      <div class="date">🗓️ 12 月 15 日上架</div>
+    </div>
+
+    <div class="keyline">🔑 一句話記住這集<br>參考 AI 摘要或網友心得時，少用「多數使用者」這類概括說法，<b>多確認來源是誰、實際有幾則、最初出處在哪</b>，讓寫進文章的每一句話都找得到對應的資料。</div>
+
+    <div class="src-note" style="margin-top:18px">本集參考 <b>Peec AI</b> AI 搜尋引用來源分析、<b>Graphite</b> 論壇推廣研究、<b>arXiv</b> AI 搜尋引用假內容實驗（復旦大學，2026），以及團隊產架構、產文章、法規文案 Skill 的現行規則整理。</div>
+
+    <details class="toc">
+      <summary>📑 本集目錄</summary>
+      <ol>
+        <li><a href="#ep11-s1">AI 找到的資料都是真的，為什麼文章還是可能寫錯？</a>
+          <ul>
+            <li><a href="#ep11-s1-1">情境 1：Google AI 摘要說「多數使用者都給好評」</a></li>
+            <li><a href="#ep11-s1-2">情境 2：Dcard 上好幾篇推薦文，讀起來都很像</a></li>
+            <li><a href="#ep11-s1-3">情境 3：SERP 深度表顯示「有 8 篇競品都這樣寫」</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s2">為什麼參考論壇和社群心得時，要多看一眼？</a>
+          <ul>
+            <li><a href="#ep11-s2-1">原因 1：你看到的網友推薦，可能是品牌在推廣產品</a></li>
+            <li><a href="#ep11-s2-2">原因 2：一篇文章才剛發布，就有可能被 AI 引用</a></li>
+            <li><a href="#ep11-s2-3">AI 整理資料時，還容易出現哪 4 種問題？</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s3">編輯怎麼做？引用社群評價、使用心得前的 3 個步驟</a>
+          <ul>
+            <li><a href="#ep11-s3-1">Step 1：看到 AI 摘要的評價，先點開來源看看是誰說的</a></li>
+            <li><a href="#ep11-s3-2">Step 2：看到很多篇文章都這樣寫，往回找找最初的出處</a></li>
+            <li><a href="#ep11-s3-3">Step 3：回頭看看，手上的資料真的能佐證這句話嗎？</a></li>
+          </ul>
+        </li>
+        <li><a href="#ep11-s4">實際改一次！保養品的「網友評價」可以怎麼寫？</a></li>
+        <li><a href="#ep11-final">最後整理：AI 幫我們整理好資料後，還要確認什麼？</a></li>
+        <li><a href="#ep11-relay">本週接力：你有沒有遇過「資料找得到來源，卻不能直接參考使用」的情況？</a></li>
+        <li><a href="#ep11-refs">參考資料</a></li>
+      </ol>
+    </details>
+
+    <div class="introlead">
+      <p>寫產品介紹、推薦文時，我們常會先用 Google 查一下，看看搜尋結果最上方的 AI 摘要怎麼說，再到 Dcard、@cosme 看使用者心得。而 AI 摘要最常引用的，剛好就是這類社群內容。AI 搜尋分析工具 Peec AI 在 2026 年 3 月分析了 3,000 萬筆 AI 搜尋的引用來源，發現論壇 Reddit 是整體最常被引用的網站，在 Google 的 AI 摘要裡也排在第二。</p>
+      <p>前幾集我們聊過 AI 會編造資料，這集要往下看一層。你可能也遇過這種情況：AI 摘要寫著「多數使用者認為保濕效果好」，點開來源，都是真的 Dcard 貼文和 @cosme 心得，看起來資料已經查過了。</p>
+      <p>這時最直覺的反應可能是：「連結都打得開，這次 AI 沒有幻覺，可以放心用了吧！」但問題是，資料存在不代表可信。那幾則心得可能是品牌試用或業配，「多數使用者」背後也可能只有 5 則留言。</p>
+      <div class="quote">💬 <b>當 AI 引用的資料確實存在，我們該怎麼判斷它可不可信？又有哪些內容可以寫進文章？</b></div>
+      <p>這集會參考 AI 搜尋優化代理商 Graphite 在 2026 年 11 月發表的論壇推廣研究、一項探討 AI 如何引用虛假資訊的實驗，以及團隊目前的 Skill 操作規則，帶大家一起看看：</p>
+      <ul>
+        <li>寫稿時，有哪 3 種情況容易讓我們誤用資料？</li>
+        <li>為什麼參考論壇心得時需要多留意？AI 整理資料時又容易出現哪些問題？</li>
+        <li>編輯可以透過哪 3 個步驟確認資料的可信度？附上 2 個可以直接使用的 Prompt。</li>
+        <li>實際寫一段保養品的網友評價，修改前後會差在哪裡？</li>
+      </ul>
+    </div>
+
+    <section id="ep11-s1">
+      <h2 class="sec"><span class="bar"></span>🧩 AI 找到的資料都是真的，為什麼文章還是可能寫錯？</h2>
+      <p class="sec-sub">先來看看 3 個我們在寫稿時可能遇到的情況。（以下情境皆為示意，並非實際案例）</p>
+
+      <div class="skillcard" id="ep11-s1-1">
+        <div class="sh"><div class="num">1</div><h3>Google AI 摘要說「多數使用者都給好評」</h3></div>
+        <div class="qa"><p>編輯正在寫某款精華液的介紹，搜尋產品名稱後，看到 AI 摘要寫著「多數使用者認為質地清爽、保濕效果好」，旁邊也附上幾個 Dcard 和 @cosme 的連結。</p>
+        <p style="margin-top:12px">逐一點開後才發現，符合這段描述的心得總共只有 5 則，其中 2 則還在文末註明「本次使用品牌提供的產品」。光看這 5 則心得，我們真的能確定大部分使用者都喜歡這款產品嗎？</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s1-2">
+        <div class="sh"><div class="num">2</div><h3>Dcard 上好幾篇推薦文，讀起來都很像</h3></div>
+        <div class="qa"><p>為了多看一些使用心得，編輯到 Dcard 搜尋同一款產品，發現好幾篇推薦文都在同一週發布。仔細一看，這幾篇的開頭都是「最近皮膚很乾，朋友推薦我試試看」，內文也都特別強調同一個成分。</p>
+        <p style="margin-top:12px">每篇單獨看都很像一般的心得分享，放在一起看，就會讓人好奇，這些推薦文會不會來自同一波品牌合作？</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s1-3">
+        <div class="sh"><div class="num">3</div><h3>SERP 深度表顯示「有 8 篇競品都這樣寫」</h3></div>
+        <div class="qa"><p>產文章架構時，Skill 整理的 SERP 深度表顯示，排名前 15 篇的文章中，有 8 篇都提到同一個數字。既然這麼多篇都有寫，這個數字應該滿可靠的吧？</p>
+        <p style="margin-top:12px">沒想到逐篇確認後，才發現這 8 篇都沒有附上原始資料。一路往回找，最早能找到的是一篇品牌部落格，其他文章則陸續轉述了它的內容。</p></div>
+      </div>
+
+      <p class="sec-sub" style="margin-top:22px"><b>這 3 種情況，分別容易讓我們誤判什麼？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>撰文情境</th><th>參考的資料</th><th>容易忽略的問題</th></tr></thead>
+          <tbody>
+            <tr><th>產品介紹、推薦文</th><td>Google AI 摘要整理的評價</td><td>少數人的心得被寫成大多數人的看法</td></tr>
+            <tr><th>產品介紹、推薦文</th><td>Dcard、@cosme 使用心得</td><td>品牌試用、業配和自費購買的心得混在一起</td></tr>
+            <tr><th>競品分析</th><td>Skill 整理的 SERP 深度表</td><td>看似有 8 篇文章佐證，實際上可能都來自同一份資料</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>這 3 個情境有一個共同點。每一篇文章、每一則心得都找得到，但我們很容易在整理的過程中，下了超出原始資料能證明的結論。<b>確認 AI 有沒有捏造資料，只是查證的第一步。接下來，還要看這些資料本身值不值得相信。</b></p>
+    </section>
+
+    <section id="ep11-s2">
+      <h2 class="sec"><span class="bar"></span>🔍 為什麼參考論壇和社群心得時，要多看一眼？</h2>
+      <p class="sec-sub">想知道一款精華液擦起來黏不黏、上妝前使用會不會起屑，直接看網友的使用心得，往往比看品牌官網更有幫助。不過，當我們透過 AI 摘要閱讀這些心得時，有兩件事特別值得留意。</p>
+
+      <div class="skillcard" id="ep11-s2-1">
+        <div class="sh"><div class="num">1</div><h3>你看到的網友推薦，可能是品牌在推廣產品</h3></div>
+        <div class="qa"><p>Graphite 在 2026 年 11 月進行了一項研究，分析 Reddit 上 54 個討論 AI 搜尋優化工具的社群。在 2,365 位曾經發表意見的使用者中，有 1,299 位（約 55%）被模型判定為疑似產品推廣者。研究團隊進一步人工抽查其中 43 位，發現有 62% 的人在推薦產品時，沒有說明自己和產品之間的關係。</p>
+        <p style="margin-top:12px">這裡要特別注意，研究只針對特定類型的工具討論，而且部分結果來自模型判斷。我們不能因此推論 Reddit 上有 55% 的使用者都在業配，更不能直接把這個比例套用到其他論壇。</p>
+        <p style="margin-top:12px">不過，這項研究提醒了我們一件事。當你看到很多人都在推薦同一款產品時，可以先看看這些推薦是誰寫的。像我們平常會參考的 Dcard 美妝版、@cosme，就可能同時出現品牌試用、團購分享和自費購買的心得。AI 在整理評價時，未必會保留這些資訊。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>所以，看到一則推薦時，除了看對方說了什麼，也要留意他是在什麼情況下使用這款產品的。</b></span></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s2-2">
+        <div class="sh"><div class="num">2</div><h3>一篇文章才剛發布，就有可能被 AI 引用</h3></div>
+        <div class="qa"><p>如果一段資訊已經出現在 Google AI 摘要裡，你會不會下意識覺得，這應該是網路上已經討論一段時間、也有一定可信度的內容？</p>
+        <p style="margin-top:12px">復旦大學的研究團隊在 2026 年 10 月發表了一項有趣的實驗。研究人員先虛構了一個概念，再到一般人都能註冊發文的平台，發布幾篇介紹這個概念的文章，觀察 AI 搜尋平台會不會引用。結果，在受測的 10 個平台中，有 8 個在短短 7 天內就引用了這些內容，包括 ChatGPT、Perplexity 和 Google 的 AI 搜尋。</p>
+        <p style="margin-top:12px">這項實驗有特定的測試條件，無法代表 AI 搜尋平常的出錯機率。不過，它讓我們看到，即使一段資訊才剛出現在網路上、還沒經過其他人查證，也有機會被 AI 引用。</p>
+        <p style="margin-top:12px">想像一下，如果今天要寫一款剛上市的新品，網路上還沒有太多使用心得，AI 摘要引用的幾篇文章，就有可能大多來自品牌提供的資訊。</p></div>
+        <div class="takeaway"><span>📌</span><span><b>這時候，我們更需要留意文章的發布時間和資料來源，看看有沒有其他獨立的資料可以佐證。</b></span></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s2-3">
+        <div class="sh"><div class="num">3</div><h3>AI 整理資料時，還容易出現哪 4 種問題？</h3></div>
+        <div class="qa"><p>原始資料的可信度本來就有差異，經過 AI 摘要、分類和改寫後，有些重要的資訊又可能被省略。實際寫稿時，可以特別留意以下 4 種情況。</p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>常見問題</th><th>AI 可能怎麼整理</th><th>編輯可以怎麼確認</th></tr></thead>
+            <tbody>
+              <tr><th>來源混淆</th><td>把品牌文案、試用文都整理成網友心得</td><td>這段內容是誰發布的？有沒有合作關係？</td></tr>
+              <tr><th>過度概括</th><td>把幾則留言寫成「多數使用者都認同」</td><td>實際上有幾個人這麼說？</td></tr>
+              <tr><th>證據重複</th><td>把多篇轉述同一份資料的文章當成多方佐證</td><td>這幾篇文章引用的是同一份資料嗎？</td></tr>
+              <tr><th>情境遺失</th><td>省略使用者的膚質、使用季節或產品取得方式</td><td>原本的心得是在什麼條件下成立的？</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa"><p>其中，「證據重複」特別容易被忽略。假設一份品牌調查被 10 家媒體報導，我們搜尋時可能會看到 10 篇內容相似的文章，但回到原始資料，其實還是只有那一份品牌調查。</p></div>
+        <div class="takeaway"><span>📌</span><span>所以，<b>在不同網站看到相同的說法，還不能算是完成了交叉查證。</b></span></div>
+      </div>
+    </section>
+
+    <section id="ep11-s3">
+      <h2 class="sec"><span class="bar"></span>🛠️ 編輯怎麼做？引用社群評價、使用心得前的 3 個步驟</h2>
+      <div class="quote" style="margin-top:12px">💬 了解問題後，接下來回到我們平常的寫稿流程。從搜尋資料、分析競品，到最後把內容寫進文章，我們可以在哪些地方多做一點確認？</div>
+
+      <div class="skillcard" id="ep11-s3-1">
+        <div class="sh"><div class="num">1</div><h3>看到 AI 摘要的評價，先點開來源看看是誰說的</h3></div>
+        <div class="qa"><p>假設 Google AI 摘要寫著「多數使用者認為這款精華液清爽、好吸收」，而你剛好想把這段評價放進文章，可以先點開它附上的來源連結，確認 3 件事。</p></div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 點開來源後確認 3 件事（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl"><b>這段評價來自哪裡？</b>是 Dcard、@cosme、PTT 上的使用心得，還是品牌官網、電商頁面或媒體介紹？如果是品牌自己提供的產品描述，就不能直接當成網友評價。</span></li>
+            <li><span class="box"></span><span class="lbl"><b>實際上有幾個人這麼說？</b>如果 AI 寫著「多數使用者」，點開後卻只找到幾則相關心得，寫稿時就先避開「多數」「普遍」這類用詞。</span></li>
+            <li><span class="box"></span><span class="lbl"><b>有沒有註明合作或試用？</b>可以留意文章開頭、內文和文末，有沒有出現「品牌提供」「合作」「試用」等說明。沒有標示合作，也不一定代表是自費購買。</span></li>
+          </ul>
+        </div>
+        <div class="qa"><p>除了這 3 點，也別忘了看看分享心得的人，和這篇文章的目標讀者是否相近。例如，@cosme 的會員資料會標示膚質和年齡。如果你正在寫一篇給乾性肌膚讀者看的精華液推薦文，找到的好評卻大多來自油性肌膚的使用者，那麼這些心得能提供的參考就比較有限。</p>
+        <p style="margin-top:12px"><b>怎麼看出一篇心得可能有推廣目的？</b></p>
+        <p style="margin-top:12px">Graphite 的研究也整理出幾個值得留意的現象：</p>
+        <ul>
+          <li>不同帳號使用幾乎一模一樣的句子推薦產品。</li>
+          <li>短時間內，突然出現多篇推薦同一款產品的貼文。</li>
+          <li>介紹知名品牌時，反覆把某個較少人知道的產品放在一起推薦。</li>
+        </ul>
+        <p style="margin-top:12px">研究中就有一個例子，38 個帳號在 6 週內留下了 52 則留言，全都用「from what I've read」（據我看到的資料）這句話來推薦同一款產品。</p>
+        <p style="margin-top:12px">當然，寫稿時不用逐一點開每位網友的帳號，研究他過去發過哪些文章。看到這些現象時，先保留一點疑問，多找幾個不同來源來參考就好。如果手邊已經蒐集了不少心得，想快速確認 AI 摘要有沒有說得太滿，也可以請 AI 幫忙比對。</p>
+        <p style="margin-top:12px"><b>💡 Prompt 1：對照 AI 摘要和使用心得原文</b></p>
+        <p style="margin-top:12px"><b>適合使用的時機：</b>寫產品介紹或推薦文時，想確認 AI 摘要整理的評價，有哪些能在網友的原始心得中找到對應內容。</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是 Google AI 摘要對【產品名稱】的評價，以及我在社群上找到的使用心得原文。
+
+請幫我逐項比對：
+
+1. 將 AI 摘要拆成一項一項的說法。
+2. 每一項說法分別有哪些心得提到？請列出對應的原文和則數。
+3. 這些心得中，有幾則註明品牌提供、合作或試用？未標示的請列為「未說明」。
+4. AI 摘要有沒有把原本的說法寫得更肯定？例如原文是「我覺得還算保濕」，摘要卻寫成「保濕效果好」。
+5. 有沒有哪一項說法，在我提供的心得中完全找不到對應內容？
+
+請以表格整理，只根據我提供的資料進行比對，不要自行補充資訊，也不要替產品下結論。
+
+【Google AI 摘要內容】
+
+＿＿＿＿
+
+【使用心得原文，請附上平台與日期】
+
+＿＿＿＿</div>
+        <div class="qa"><p>透過這個 Prompt，我們可以比較快看出 AI 摘要和原始心得之間的差異。至於哪些內容適合採用、要怎麼寫進文章，最後還是由編輯判斷。</p></div>
+      </div>
+
+      <div class="skillcard" id="ep11-s3-2">
+        <div class="sh"><div class="num">2</div><h3>看到很多篇文章都這樣寫，往回找找最初的出處</h3></div>
+        <div class="qa"><p>這一步在做 SERP 競品分析時特別實用。目前團隊的產架構、產文章 Skill，都會自動從 Google 台灣搜尋結果中，抓取前 15 篇可讀的資訊型文章，保存全文並整理成 SERP 深度表，同仁不需要再自己貼上搜尋結果。</p>
+        <p style="margin-top:12px">透過深度表，我們可以很快知道某個主題有哪些重點，以及各有幾篇競品提到。不過，深度表裡的「8 篇有寫」，只能告訴我們這個說法出現了 8 次。至於這 8 篇文章各自參考了什麼資料，還需要進一步確認。</p>
+        <p style="margin-top:12px">舉例來說，假設有 8 篇競品都寫著「85% 的使用者在兩週後感受到改善」，我們就可以多問幾個問題：</p>
+        <ul>
+          <li>這個 85% 是哪一份調查或研究的結果？</li>
+          <li>調查是誰做的？總共有多少人參加？</li>
+          <li>這 8 篇文章引用的是不同研究，還是同一份品牌調查？</li>
+        </ul>
+        <p style="margin-top:12px">當然，不用每個競品重點都花時間追查。像產品質地、使用步驟等描述性內容，可以視情況略過。比較需要優先確認的，是<b>數字、比例、研究結論，以及「專家建議」這類讀者容易直接當成事實的說法。</b></p>
+        <p style="margin-top:12px">看到有 5 篇以上的競品都提到同一個重點時，就可以請 AI 從 Skill 已經保存的競品全文中，幫忙整理各篇文章的出處。即使只有一兩篇提到，只要準備把它寫成事實，也記得確認來源。</p>
+        <p style="margin-top:12px"><b>💡 Prompt 2：找出 SERP 競品中常見說法的原始出處</b></p>
+        <p style="margin-top:12px"><b>適合使用的時機：</b>查看 SERP 深度表時，發現多篇競品都提到同一個數字、研究結果或專家建議，想確認這些文章的資料來自哪裡。</p></div>
+        <div class="prompt"><span class="pl">可直接複製</span>以下是 SERP 競品文章中，多篇都提到的一項說法，以及相關文章的全文。
+
+請幫我整理：
+
+1. 每篇文章提到這個說法時，有沒有附上出處？如果有，請列出原始連結、研究名稱或機構名稱。
+2. 每篇文章的發布日期和更新日期，兩者請分開標示。
+3. 哪幾篇文章引用了相同的資料？哪些可能互相轉述？請說明判斷依據，例如句子高度相似、引用同一份研究等。
+4. 按照發布日期排序，在目前提供的文章中，最早出現這個說法的是哪一篇？
+
+請以表格整理，找不到的資訊標示為「未提供」，不要自行推測，也不用判斷這個說法是否正確。
+
+【想確認的說法】
+
+＿＿＿＿
+
+【競品文章全文】
+
+＿＿＿＿</div>
+        <div class="qa"><p>拿到整理結果後，記得親自點開相關文章和引用連結確認。最早發布的那篇文章可以當作追查的起點，但它也可能引用了更早的資料。如果能一路找到原始研究、政府公告或文獻，就直接回到原文確認並引用。</p>
+        <p style="margin-top:12px">如果最後只找到一篇沒有附出處的部落格文章，也找不到其他可靠資料，就先不要把這個說法寫成事實。</p></div>
+        <p class="sec-sub">（本段依產架構 Skill welly-needfirst-writer v1.1.8、產文章 Skill welly-seo-article-writer v1.1.1 整理，實際操作以團隊最新版手冊為準）</p>
+      </div>
+
+      <div class="skillcard" id="ep11-s3-3">
+        <div class="sh"><div class="num">3</div><h3>回頭看看，手上的資料真的能佐證這句話嗎？</h3></div>
+        <div class="qa"><p>確認了資料來源，也找過原始出處，最後還有一件事要決定。這些資料適合怎麼用在文章裡？</p>
+        <p style="margin-top:12px">假設你在 Dcard 上看到幾位網友分享，冬天使用某款精華液時，還需要另外擦一層乳霜。從這幾則心得中，我們可以發現，乾性肌膚的讀者可能會在意這款精華液的滋潤度，也會想知道冬天該怎麼搭配其他保養品。這就很適合延伸成文章裡的一個小標題，例如「乾性肌膚冬天使用這款精華液，還需要搭配乳霜嗎？」</p>
+        <p style="margin-top:12px">但如果直接寫成「這款精華液的保濕力不足，不適合乾性肌膚」，就超出了這幾則心得能證明的範圍。</p>
+        <p style="margin-top:12px">依照團隊目前的產架構 Skill，正式引用的來源限於文獻、政府、衛生局及研究資料，論壇和社群心得不在可引用的來源清單內，不能直接掛上連結當作佐證。法規文案 Skill 也有相關規定，使用者的個人經驗不能直接寫成普遍效果，產品本身不能宣稱的功效，也不能透過引用網友心得來表達。</p>
+        <p style="margin-top:12px"><b>簡單來說，社群心得很適合幫我們了解讀者在意什麼，但光靠這些心得，還不足以證明產品功效或整體評價。</b></p></div>
+        <div class="tblwrap">
+          <table>
+            <thead><tr><th>社群心得可以幫我們做什麼？</th><th>光靠社群心得，還無法證明什麼？</th></tr></thead>
+            <tbody>
+              <tr><th>找出讀者在意的細節，例如質地、價格、使用感受</th><td>產品功效，例如淡斑、消痘、改善體質</td></tr>
+              <tr><th>蒐集常見疑問，延伸成 FAQ 或 H3</th><td>整體評價，例如「多數使用者都認同」</td></tr>
+              <tr><th>了解不同膚質、季節和搭配方式下的使用經驗</th><td>產品排名，或「最值得推薦」等比較結論</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="qa"><p>如果手上的資料還不夠，可以先把它整理成讀者可能會有的疑問，再透過客戶提供的資料、官方資訊或實測結果來回答。美妝、保健類文章寫完後，也記得搭配法規文案 Skill 檢查，實際規則以最新版操作手冊為準。</p></div>
+        <div class="skillbox">
+          <div class="checkgroup">✅ 交稿前問自己 3 個問題（點一下打勾）</div>
+          <ul class="checks">
+            <li><span class="box"></span><span class="lbl">明明只有幾位網友這麼說，我有沒有不小心寫成「大家」或「多數人」？</span></li>
+            <li><span class="box"></span><span class="lbl">這句話有沒有透過網友的經驗，替產品宣稱原本不能宣稱的功效？</span></li>
+            <li><span class="box"></span><span class="lbl">如果客戶或審稿的同事問我「這句話是根據什麼寫的」，我找得到對應的資料嗎？</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ep11-s4">
+      <h2 class="sec"><span class="bar"></span>✍️ 實際改一次！保養品的「網友評價」可以怎麼寫？</h2>
+      <p class="sec-sub">最後，我們用一段參考 AI 摘要寫出來的保養品介紹，看看實際修改前後有什麼差別。</p>
+      <p class="sec-sub">（以下為示意範例，品牌、心得與數字皆為虛構）</p>
+      <p><b>改寫前</b></p>
+      <div class="case">這款「霧光精華」在網路上評價很好，多數網友認同用了兩週後細紋明顯變淡。有網友說「擦完隔天痘痘就消了」，也有人說「保濕力是我用過最好的」。</div>
+      <p>假設這幾句話都能在網友的心得中找到，我們就可以直接這樣寫嗎？這段話有 3 個地方需要調整：</p>
+      <ul>
+        <li><b>「多數網友認同」：</b>沒有交代參考了多少則心得，也無法確認這些心得能不能代表整體使用者。</li>
+        <li><b>「擦完隔天痘痘就消了」：</b>即使是網友的原話，放進產品介紹裡，仍可能涉及化粧品不能宣稱的醫療效能。</li>
+        <li><b>「保濕力是我用過最好的」：</b>這是個人的主觀感受，也涉及絕對化用語，不適合直接拿來強調產品表現。</li>
+      </ul>
+      <p><b>改寫後</b></p>
+      <div class="case">我們整理了近 3 個月 Dcard 和 @cosme 上提到「霧光精華」的 12 則使用心得，其中有 4 則註明是品牌試用。<br><br>有網友分享，這款精華液質地清爽，上妝前也很好推開。不過，也有幾位乾性肌膚的使用者提到，冬天單擦會覺得不夠滋潤，還需要再搭配一層乳霜。<br><br>如果你比較在意細紋，建議先看看品牌公開的使用測試說明，了解測試方式和結果，再評估是否符合自己的需求。</div>
+      <p class="sec-sub" style="margin-top:22px"><b>這段話改了哪些地方？</b></p>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>步驟</th><th>實際調整</th></tr></thead>
+          <tbody>
+            <tr><th>Step 1：確認心得來源</th><td>交代參考的平台、時間範圍、心得則數，以及其中有幾則是品牌試用。</td></tr>
+            <tr><th>Step 2：追查原始資料</th><td>針對「兩週後細紋明顯變淡」的說法，回頭找相關測試資料。尚未確認前，先不寫成產品效果。</td></tr>
+            <tr><th>Step 3：判斷哪些內容可以寫</th><td>刪除消痘、效果最好等說法，保留質地、膚質、季節和保養品搭配方式等使用經驗。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>改寫後，讀者除了知道網友喜歡這款產品的哪些地方，也能了解哪些人在什麼情況下，會覺得它不夠滋潤。比起一句「網路上評價很好」，這些資訊更能幫助讀者判斷產品適不適合自己。</p>
+    </section>
+
+    <section id="ep11-final">
+      <h2 class="sec"><span class="bar"></span>📌 最後整理：AI 幫我們整理好資料後，還要確認什麼？</h2>
+      <p class="sec-sub">下次看到 Google AI 摘要整理的評價、社群上的使用心得，或是 SERP 深度表裡很多篇競品都提到的重點，可以先花一點時間做這 3 件事。</p>
+      <div class="callout">🔸 1. <b>點開來源，看看是誰說的：</b>確認資料來自哪裡、實際有多少人這麼說，以及有沒有品牌合作或試用的情況。<br>🔸 2. <b>往回找，看看資料最初來自哪裡：</b>即使有很多篇文章都提到同一個數字，也要確認它們是不是引用了同一份資料。<br>🔸 3. <b>寫進文章前，看看自己有沒有說得太滿：</b>幾則心得可以幫我們了解讀者在意的問題，但要進一步說明產品功效或整體評價，就需要更充分的證據。</div>
+      <div class="takeaway"><span>📌</span><span>以前我們談到 AI 查證，最常問的是：「這筆資料是不是 AI 編出來的？」現在，當 AI 能附上來源連結、引述原文，甚至幫我們把十幾篇文章整理成一張表格時，我們還需要多問一句：<b>「看完這些資料，我真的可以這樣寫嗎？」</b><br><br>AI 可以幫我們省下不少搜尋、分類和比對資料的時間。至於哪些資訊值得採用、哪些說法需要再查證，以及一句話可以寫到什麼程度，仍然需要編輯來判斷。</span></div>
+    </section>
+
+    <a class="poll pollcta" id="ep11-relay" style="margin-top:44px" href="https://wellyseo.slack.com/archives/C0BE8QB42P7" target="_blank" rel="noopener">
+      <h2>🙌 本週接力：你有沒有遇過「資料找得到來源，卻不能直接參考使用」的情況？</h2>
+      <p>平常看 Google AI 摘要、社群心得或競品文章時，有沒有哪一次，你原本覺得某個說法滿合理的，仔細查過資料後，才發現好像不能這樣寫？</p>
+      <p style="margin-top:10px">可以用一句話分享你當時的經驗，例如：<b>「原本想寫『多數網友都推薦』，結果點開來源才發現只有 3 則留言，最後改成整理網友提到的使用感受。」</b></p>
+      <p style="margin-top:10px">如果還沒遇過，也可以分享你平常會怎麼判斷一篇心得是不是業配。不用想得太複雜，一句話就好，分享完記得 Tag 下一位～</p>
+      <span class="slackcta"><span class="ico">💬</span> 到 #ai-yoyo-tv 留言接力</span>
+    </a>
+
+    <section id="ep11-refs">
+      <h2 class="sec"><span class="bar"></span>📎 參考資料</h2>
+      <div class="srcs">
+        <a href="https://peec.ai/blog/top-domains-cited-by-ai-search-analysis-based-on-30m-sources" target="_blank" rel="noopener"><span class="dot">▸</span>Top domains cited by AI search: Analysis based on 30M sources（Tomek Rudzki，2026-03-31，以美國搜尋為對象）<span class="site">Peec AI</span></a>
+        <a href="https://graphite.io/research/aeo-tools" target="_blank" rel="noopener"><span class="dot">▸</span>AEO Tools（Ethan Smith 等，2026-11-20）<span class="site">Graphite</span></a>
+        <a href="https://www.searchenginejournal.com/check-whos-posting-before-you-trust-reddit-on-aeo-tools/598641/" target="_blank" rel="noopener"><span class="dot">▸</span>Report Flags Most Reddit Users Rating AEO Tools As Likely Promoters（Matt G. Southern，2026-11-23）<span class="site">Search Engine Journal</span></a>
+        <a href="https://arxiv.org/html/2610.11932v1" target="_blank" rel="noopener"><span class="dot">▸</span>From Public Posts to AI-Search Citations: Measuring the Fragility of AI Search（Qi Liu 等，復旦大學，2026-10-08，預印本）<span class="site">arXiv</span></a>
+      </div>
+      <p class="sec-sub" style="margin-top:14px"><b>內部依據</b><br>產架構 Skill（welly-needfirst-writer v1.1.8）：可引用來源白名單、資料來源規範。<br>產架構 Skill（welly-needfirst-writer v1.1.8）、產文章 Skill（welly-seo-article-writer v1.1.1）：SERP 競品資料蒐集與深度表操作流程。<br>法規文案 Skill（regulation-copywriter v1.0.0）：使用心得廣告、業配揭露及化粧品功效宣稱規範。</p>
+    </section>
+  </div>
+
+  <footer>ai-yoyo-tv · AI × 行銷知識交流站 · 知識庫</footer>
+</div>
+
+<script>
+  // 集數切換
+  var epbtns = document.querySelectorAll('.epbtn');
+  var episodes = document.querySelectorAll('.episode');
+  epbtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var ep = btn.getAttribute('data-ep');
+      epbtns.forEach(function(b){ b.classList.toggle('on', b === btn); });
+      episodes.forEach(function(e){ e.classList.toggle('on', e.getAttribute('data-ep') === ep); });
+    });
+  });
+
+  // 往期回顧展開／收合
+  var pt = document.getElementById('pasttoggle');
+  if (pt) pt.addEventListener('click', function(){
+    var nav = document.getElementById('epnav');
+    var open = nav.classList.toggle('open');
+    pt.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  // 分頁（tabs）切換
+  document.querySelectorAll('.tabs').forEach(function(group){
+    var key = group.getAttribute('data-tabs');
+    var tabs = group.querySelectorAll('.tab');
+    tabs.forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var t = tab.getAttribute('data-t');
+        tabs.forEach(function(x){ x.classList.toggle('on', x === tab); });
+        document.querySelectorAll('[data-p^="' + key + '-"]').forEach(function(p){
+          p.classList.toggle('on', p.getAttribute('data-p') === key + '-' + t);
+        });
+      });
+    });
+  });
+
+  // 打勾清單
+  document.querySelectorAll('.checks li').forEach(function(li){
+    li.addEventListener('click', function(){ li.classList.toggle('done'); });
+  });
+
+  // 閱讀進度條
+  var prog = document.getElementById('prog');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  });
+</script>
+</body>
+</html>
